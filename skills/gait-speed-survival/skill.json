@@ -1,0 +1,255 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "gait-speed-survival",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "步速",
+    "老年生存"
+  ],
+  "topic": [
+    "musculoskeletal_frailty",
+    "physical_activity"
+  ],
+  "blurb_zh": "用年龄、性别和四米平常步行用时，查同组老年人的五年、十年生存率及中位剩余生存期。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "正文表2与补充表3完整印出年龄、性别、步速分组的生存估计，可按个人测量直接查表并复现。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1001/jama.2010.1923",
+    "title": "Gait speed and survival in older adults.",
+    "title_zh": "老年人的步速与生存",
+    "journal": "JAMA",
+    "year": 2011,
+    "authors": "Studenski 等",
+    "article_url": "https://jamanetwork.com/journals/jama/fullarticle/644554",
+    "supplements": [
+      {
+        "label": "Supplementary Online Content（eTables 1–3、eFigures 1–4）",
+        "url": "https://cdn.jamanetwork.com/ama/content_public/journal/jama/8042/jwe05155_01_05_2011.pdf"
+      }
+    ],
+    "card_notes": [
+      "使用正文表2与补充表3的原始分类估计；正文、补充文件中的表1–3及图1–4说明已核对。未发现单独eMethods、代码或数据仓库链接。",
+      "补充PDF的规范CDN地址需要签名；本次通过搜索服务读取期刊补充PDF的图书馆代理地址索引文本，直接下载及截图未成功。访问记录见references/sources.md。",
+      "不重建未印出数值系数的连续Logistic或Weibull模型，不进行种族分层或中国人群校准。",
+      "正文另提图2放大版PDF，本次未取得；分类查表不依赖该图，不能据此判断放大版是否含额外信息。"
+    ],
+    "summary_zh": "这项研究合并老年人群队列发现，平常步速与随后的生存情况相关，能补充年龄和性别提供的信息。个人报告只查询相同年龄、性别和步速分组的生存率及中位剩余生存期，不预测改变步速后的延寿效果。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "four_meter_walk_time_s",
+      "label_zh": "四米步行用时",
+      "unit": "s",
+      "range": [
+        1.6,
+        400
+      ],
+      "aliases": [
+        "4-m walk time",
+        "4 meter walk time",
+        "四米平常步行时间",
+        "4米步行用时"
+      ],
+      "accept": {
+        "ms": 0.001,
+        "min": 60
+      },
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅静止起步、平常速度走4米的用时；1.6–400秒是输入合理性护栏，不是论文临床切点。不能完成步行者不适用。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        65,
+        120
+      ],
+      "aliases": [
+        "age",
+        "年龄（岁）"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "原表65–74、75–84、≥85岁组；120岁只是录入上限，不表示该年龄已单独验证。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "论文性别分组",
+      "aliases": [
+        "sex",
+        "性别"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male或female，按原论文男女分组。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "gait_speed_m_s",
+      "label_zh": "四米平常步速",
+      "unit": "m/s"
+    },
+    {
+      "key": "gait_speed_group",
+      "label_zh": "步速分组"
+    },
+    {
+      "key": "age_group",
+      "label_zh": "年龄分组"
+    },
+    {
+      "key": "survival_5y_pct",
+      "label_zh": "五年生存率",
+      "unit": "%"
+    },
+    {
+      "key": "survival_5y_lower_pct",
+      "label_zh": "五年生存率的95%置信下限",
+      "unit": "%"
+    },
+    {
+      "key": "survival_5y_upper_pct",
+      "label_zh": "五年生存率的95%置信上限",
+      "unit": "%"
+    },
+    {
+      "key": "survival_10y_pct",
+      "label_zh": "十年生存率",
+      "unit": "%"
+    },
+    {
+      "key": "survival_10y_lower_pct",
+      "label_zh": "十年生存率的95%置信下限",
+      "unit": "%"
+    },
+    {
+      "key": "survival_10y_upper_pct",
+      "label_zh": "十年生存率的95%置信上限",
+      "unit": "%"
+    },
+    {
+      "key": "median_survival_years",
+      "label_zh": "中位剩余生存期",
+      "unit": "a"
+    },
+    {
+      "key": "median_survival_lower_years",
+      "label_zh": "中位剩余生存期的95%置信下限",
+      "unit": "a"
+    },
+    {
+      "key": "median_survival_upper_years",
+      "label_zh": "中位剩余生存期的95%置信上限",
+      "unit": "a"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 2, ≥0.8 to <1.0 row; 5-year then 10-year survival; male then female, ages 65–74/75–84/≥85",
+        "quote": "≥0.8 to <1.0 85 (82-88) 75 (69-79) 54 (43-64) 93 (91-95) 89 (86-91) 73 (59-83) 67 (62-71) 43 (36-50) 14 (7-25) 80 (75-83) 62 (56-68) 39 (22-56)",
+        "values": [
+          85,
+          82,
+          88,
+          75,
+          69,
+          79,
+          54,
+          43,
+          64,
+          93,
+          91,
+          95,
+          89,
+          86,
+          91,
+          73,
+          59,
+          83,
+          67,
+          62,
+          71,
+          43,
+          36,
+          50,
+          14,
+          7,
+          25,
+          80,
+          75,
+          83,
+          62,
+          56,
+          68,
+          39,
+          22,
+          56
+        ],
+        "tolerance": "直接查原表，精确相等，无插值；引文按单元格读取顺序仅规范空白。",
+        "test": "tests/test_manifest.py::test_table_2_printed_values"
+      },
+      {
+        "locator": "eTable 3, 0.8≤Speed<1.0 row; Male then Female, age 65–74/75–84/85+",
+        "quote": "0.8≤Speed<1.0 13.1 (12.2-14.0) 8.8 (8.0-9.6) 6.0 (5.2-6.9) 17.4 (15.9-19.0) 11.4 (10.7-12.2) 9.1 (7.3-10.9)",
+        "values": [
+          13.1,
+          12.2,
+          14.0,
+          8.8,
+          8.0,
+          9.6,
+          6.0,
+          5.2,
+          6.9,
+          17.4,
+          15.9,
+          19.0,
+          11.4,
+          10.7,
+          12.2,
+          9.1,
+          7.3,
+          10.9
+        ],
+        "tolerance": "直接查原表，精确相等；不从图形数字化，不拟合连续模型。",
+        "test": "tests/test_manifest.py::test_etable_3_printed_values"
+      }
+    ]
+  }
+}
