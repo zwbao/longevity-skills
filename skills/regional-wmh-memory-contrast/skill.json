@@ -1,0 +1,172 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "regional-wmh-memory-contrast",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "脑影像与记忆"
+  ],
+  "topic": [
+    "brain_cognition"
+  ],
+  "blurb_zh": "用同一区域的两次白质高信号体积，换算研究族群间的标准化记忆关联变化之差。",
+  "intents": [
+    "imaging",
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "正文印出区域WMH的族群交互斜率及体积对数变换，可用个人同一区域的体积差计算关联变化之差；预印本暂定，不预测个人记忆。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.11.10.26367467",
+    "title": "Spatially localized racial differences in the association between white matter hyperintensities and verbal memory in cognitively unimpaired adults",
+    "title_zh": "认知正常成人白质高信号与言语记忆关联的局部族群差异",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Wu 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.11.10.26367467v1.full",
+    "supplements": [
+      {
+        "label": "内嵌补充材料：Supplementary Figures 1–3、Tables 1–3",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.10.26367467v1.full#sec-19"
+      },
+      {
+        "label": "Supplementary Table 3 图像展开页",
+        "url": "https://www.medrxiv.org/highwire/markup/1353789/expansion?width=1000&height=500&iframe=true&postprocessors=highwire_tables%2Chighwire_reclass%2Chighwire_figures%2Chighwire_math%2Chighwire_inline_linked_media%2Chighwire_embed"
+      }
+    ],
+    "card_notes": [
+      "预印本，未经同行评审；v1 于2026年11月23日发布。",
+      "采用 Results 2.2 的两位小数交互系数；只计算体积对比所对应的族群间关联变化之差。没有截距及完整协变量权重，不能计算记忆分数。",
+      "正文链接的 ANTs 是MRI预处理工具，不是本文回归模型代码；未发现本文分析成品仓库链接。EHBS、NACC、HABS-HD个体数据均须申请。",
+      "输入需为已完成质量控制的双侧 bullseye 区域WMH体积；本技能不处理原始MRI。1 mL = 1000 mm³，1 uL = 1 mm³。"
+    ],
+    "summary_zh": "这项针对认知正常老年人的观察研究发现，白质高信号与较差言语记忆的关联在部分脑区存在族群差异，但不同队列的结果并不一致。个人报告只把同一区域的体积对比换算为研究族群间的标准化记忆关联变化之差，不计算个人记忆分数、痴呆风险或治疗收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "wmh_volume_ml",
+      "label_zh": "当前区域WMH体积",
+      "aliases": [
+        "当前区域WMH体积",
+        "当前白质高信号体积",
+        "current regional WMH volume",
+        "WMH volume"
+      ],
+      "unit": "mL",
+      "accept": {
+        "uL": 0.001
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "必须为所选模型对应的同一双侧脑叶×深度层。范围是工程输入检查，不是论文切点。mm³数值可原样标为uL；cm³数值可原样标为mL。"
+    },
+    {
+      "key": "reference_wmh_volume_ml",
+      "label_zh": "参照区域WMH体积",
+      "aliases": [
+        "参照区域WMH体积",
+        "既往区域WMH体积",
+        "reference regional WMH volume",
+        "comparison WMH volume"
+      ],
+      "unit": "mL",
+      "accept": {
+        "uL": 0.001
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "必须为所选模型对应的同一双侧脑叶×深度层。范围是工程输入检查，不是论文切点。mm³数值可原样标为uL；cm³数值可原样标为mL。"
+    },
+    {
+      "key": "model",
+      "label_zh": "队列与区域模型",
+      "required": true,
+      "from": "argument",
+      "flag": "--model",
+      "note_zh": "仅接受 ehbs_frontal_layer4 或 nacc_parietal_layer3；由实际分区决定，不根据族群选择。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选上下文，仅检查输入，不参与计算；此范围不是原论文纳入年龄。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选上下文，接受male、female、男、女；不参与计算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "model",
+      "label_zh": "采用的队列与区域模型"
+    },
+    {
+      "key": "log10_volume_difference",
+      "label_zh": "当前减参照的移位常用对数体积差",
+      "unit": "1"
+    },
+    {
+      "key": "contrast_sd",
+      "label_zh": "NHA减NHW的记忆关联变化之差",
+      "unit": "score",
+      "note_zh": "队列内记忆z分数单位，不是原量表分数或个人预测。"
+    },
+    {
+      "key": "contrast_ci_low_sd",
+      "label_zh": "关联差值的系数95%区间下限",
+      "unit": "score"
+    },
+    {
+      "key": "contrast_ci_high_sd",
+      "label_zh": "关联差值的系数95%区间上限",
+      "unit": "score"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已查正文Results 2.2、Methods 4.3–4.6、Figures 1–6图注、PDF、XML及内嵌Supplementary Figures 1–3和Tables 1–3；印有交互斜率和体积变换，但未取得可复现的完整个人体积输入—输出算例。测试使用合成的一对体积核对已印出的单位对数斜率及输入检查，不把它计为论文示例；图像中的预测曲线也不能靠目测坐标构造期望值。"
+  }
+}
