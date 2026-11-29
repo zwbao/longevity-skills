@@ -1,0 +1,183 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "nonexercise-cardiorespiratory-fitness",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "临床年龄与可穿戴"
+  ],
+  "topic": [
+    "physical_activity",
+    "cardiovascular"
+  ],
+  "blurb_zh": "用年龄、性别、BMI、静息心率和活动等级估计心肺适能；完整示例未复现，暂定。",
+  "intents": [
+    "lab_meaning",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "人体研究表5公布三套完整回归系数，可从常规测量估算个人MET；因正文示例不一致保留暂定验证。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.amepre.2005.06.004",
+    "title": "Assessing cardiorespiratory fitness without performing exercise testing.",
+    "title_zh": "不进行运动测试的心肺适能评估",
+    "journal": "American Journal of Preventive Medicine",
+    "year": 2005,
+    "authors": "Jurca 等",
+    "article_url": "https://www.sciencedirect.com/science/article/pii/S0749379705002151",
+    "supplements": [],
+    "card_notes": [
+      "系数来自表5，NASA活动量表来自图1，ACLS及ADNFS量表来自表1。全文见 https://www.unm.edu/~lkravitz/Sports%20Physiology/Jurca.pdf 。",
+      "全文、图1及可读取文章记录未列出独立补充材料或公开代码；出版社直接访问遇到验证墙，详见references/contract.md。",
+      "暂定：第191页的完整算例无法用印出的系数复现，未调整系数。"
+    ],
+    "summary_zh": "这项研究在成人中发现，性别、年龄、体质指数、静息心率和自报活动等级可用于非运动测试的心肺适能估计，并在不同人群间检验了模型。个人报告只计算回归模型估计的心肺适能及输入目标情景，不计算死亡风险或个人寿命。",
+    "summary_status": "draft"
+  },
+  "population": {
+    "age_years": [
+      20,
+      70
+    ],
+    "note_zh": "NASA、ACLS及英国ADNFS成人；NASA与ACLS以非西班牙裔白人为主。NASA未用影响心率的药物且运动心电图无异常。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "unit": "kg/m^2",
+      "range": [
+        12,
+        70
+      ],
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "身体质量指数",
+        "体重指数"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "resting_hr_bpm",
+      "label_zh": "静息心率",
+      "unit": "/min",
+      "range": [
+        25,
+        150
+      ],
+      "aliases": [
+        "resting heart rate",
+        "resting HR",
+        "RHR",
+        "安静心率",
+        "静息脉搏"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "activity_level",
+      "label_zh": "活动等级",
+      "unit": "score",
+      "range": [
+        1,
+        5
+      ],
+      "aliases": [
+        "physical activity level",
+        "SR-PA level",
+        "自报体力活动等级"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "输入等级1–5，不是SR-PA-0至4的下标，也不是0.32等回归分数；须使用所选模型的活动量表。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        20,
+        70
+      ],
+      "aliases": [
+        "年龄",
+        "age",
+        "年龄（岁）"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "模型性别编码",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "性别",
+        "gender",
+        "sex"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "论文编码：女性0、男性1；也接受female/male和女/男。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "crf_met",
+      "label_zh": "估计最大心肺适能",
+      "unit": "MET"
+    },
+    {
+      "key": "vo2max_ml_kg_min",
+      "label_zh": "等价最大摄氧量估计",
+      "unit": "mL/kg/min"
+    },
+    {
+      "key": "activity_score_met",
+      "label_zh": "活动等级回归项",
+      "unit": "MET"
+    },
+    {
+      "key": "model",
+      "label_zh": "所用模型"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已查大学存档完整论文（表1–6、图1及第191页示例）、期刊文章记录和南卡罗来纳大学记录；未找到独立补充材料或代码。第191页男性45岁、87.7 kg、172 cm、静息心率72次/分、Level 2，印出9.02 MET。按表5/图1计算约9.46 MET，按193 lb、68 in及图1的703系数计算约9.51 MET，均不能复现，且无独立完整算例可校验反推常数。测试保留该示例为严格预期失败，活动项逐项核对通过不等于完整模型已复现。"
+  }
+}
