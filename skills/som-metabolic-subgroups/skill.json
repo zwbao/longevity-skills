@@ -1,0 +1,2876 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "som-metabolic-subgroups",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "代谢组与心血管"
+  ],
+  "topic": [
+    "body_weight_metabolism",
+    "cardiovascular"
+  ],
+  "blurb_zh": "把已标准化的个人代谢测量投影到七类代谢模式。",
+  "intents": [
+    "metabolomic_age",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "补充数据公开模块权重、SOM原型及区域标签，能将个人标准化测量按最小平方差映射到七组；不从原始化验值估计风险。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.eclinm.2026.104339",
+    "title": "Cardiometabolic health trajectories from birth to old age based on multi-decadal series of biochemistry and anthropometry: an epidemiological multi-cohort study.",
+    "title_zh": "从出生到老年的心血管代谢健康轨迹",
+    "journal": "EClinicalMedicine",
+    "year": 2026,
+    "authors": "Mäkinen 等",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813941/",
+    "supplements": [
+      {
+        "label": "Supplemental Data 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813941/bin/mmc1.pdf"
+      },
+      {
+        "label": "Supplemental Data 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813941/bin/mmc2.xlsx"
+      }
+    ],
+    "code_url": "https://github.com/cran/Numero",
+    "summary_zh": "这项研究整合英国和芬兰人群的重复测量，发现儿童期出现的代谢分层可持续至成年，并与晚年心血管代谢疾病相关。个人报告只把已标准化的个人测量映射到代谢模式，不计算生物年龄、疾病概率或治疗效果。",
+    "summary_status": "draft",
+    "card_notes": [
+      "仅接受按研究流程预先标准化的测量，不能用原始浓度或实验室参考区间自行换算。",
+      "本实现是单次测量在对应年龄段的非均衡最近原型投影，不重建终生轨迹；论文没有提供个人分组的独立算例。",
+      "公开 Numero 镜像是通用算法库，不是本研究的完整分析代码；研究注明1.10，可取得并核查的是1.10.1。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      0,
+      49
+    ],
+    "note_zh": "SOM训练来自英国和芬兰；年龄为采样年龄。这里只实现0至49岁单次测量投影，不外推UK Biobank老年年龄段。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "bmi_z",
+      "label_zh": "体质指数 z分数",
+      "aliases": [
+        "BMI z-score",
+        "Body mass index z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sapob_nmr_z",
+      "label_zh": "载脂蛋白B（NMR） z分数",
+      "aliases": [
+        "sAPOB.nmr z-score",
+        "Apolipoprotein B NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "schol_nmr_z",
+      "label_zh": "总胆固醇（NMR） z分数",
+      "aliases": [
+        "sCHOL.nmr z-score",
+        "Total cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sestc_nmr_z",
+      "label_zh": "酯化胆固醇（NMR） z分数",
+      "aliases": [
+        "sESTC.nmr z-score",
+        "Esterified cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sfreec_nmr_z",
+      "label_zh": "游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sFREEC.nmr z-score",
+        "Free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_c_nmr_z",
+      "label_zh": "IDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sIDL_C.nmr z-score",
+        "IDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_ce_nmr_z",
+      "label_zh": "IDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sIDL_CE.nmr z-score",
+        "IDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_fc_nmr_z",
+      "label_zh": "IDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sIDL_FC.nmr z-score",
+        "IDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_l_nmr_z",
+      "label_zh": "IDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sIDL_L.nmr z-score",
+        "IDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_p_nmr_z",
+      "label_zh": "IDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sIDL_P.nmr z-score",
+        "IDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_pl_nmr_z",
+      "label_zh": "IDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sIDL_PL.nmr z-score",
+        "IDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_c_nmr_z",
+      "label_zh": "L LDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sL_LDL_C.nmr z-score",
+        "L LDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_ce_nmr_z",
+      "label_zh": "L LDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sL_LDL_CE.nmr z-score",
+        "L LDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_fc_nmr_z",
+      "label_zh": "L LDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sL_LDL_FC.nmr z-score",
+        "L LDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_l_nmr_z",
+      "label_zh": "L LDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sL_LDL_L.nmr z-score",
+        "L LDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_p_nmr_z",
+      "label_zh": "L LDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sL_LDL_P.nmr z-score",
+        "L LDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_pl_nmr_z",
+      "label_zh": "L LDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sL_LDL_PL.nmr z-score",
+        "L LDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sldl_pl_nmr_z",
+      "label_zh": "LDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sLDL_PL.nmr z-score",
+        "LDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sldlc_nmr_z",
+      "label_zh": "低密度脂蛋白胆固醇（NMR） z分数",
+      "aliases": [
+        "sLDLC.nmr z-score",
+        "LDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_c_nmr_z",
+      "label_zh": "M LDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sM_LDL_C.nmr z-score",
+        "M LDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_ce_nmr_z",
+      "label_zh": "M LDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sM_LDL_CE.nmr z-score",
+        "M LDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_fc_nmr_z",
+      "label_zh": "M LDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sM_LDL_FC.nmr z-score",
+        "M LDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_l_nmr_z",
+      "label_zh": "M LDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sM_LDL_L.nmr z-score",
+        "M LDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_p_nmr_z",
+      "label_zh": "M LDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sM_LDL_P.nmr z-score",
+        "M LDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_pl_nmr_z",
+      "label_zh": "M LDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sM_LDL_PL.nmr z-score",
+        "M LDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "snonhdl_c_nmr_z",
+      "label_zh": "非HDL胆固醇（NMR） z分数",
+      "aliases": [
+        "sNONHDL_C.nmr z-score",
+        "Non-HDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_c_nmr_z",
+      "label_zh": "S LDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sS_LDL_C.nmr z-score",
+        "S LDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_ce_nmr_z",
+      "label_zh": "S LDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sS_LDL_CE.nmr z-score",
+        "S LDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_fc_nmr_z",
+      "label_zh": "S LDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sS_LDL_FC.nmr z-score",
+        "S LDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_l_nmr_z",
+      "label_zh": "S LDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sS_LDL_L.nmr z-score",
+        "S LDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_p_nmr_z",
+      "label_zh": "S LDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sS_LDL_P.nmr z-score",
+        "S LDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_pl_nmr_z",
+      "label_zh": "S LDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sS_LDL_PL.nmr z-score",
+        "S LDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ssm_nmr_z",
+      "label_zh": "鞘磷脂（NMR） z分数",
+      "aliases": [
+        "sSM.nmr z-score",
+        "Sphingomyelins NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_c_nmr_z",
+      "label_zh": "XS VLDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_C.nmr z-score",
+        "XS VLDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_ce_nmr_z",
+      "label_zh": "XS VLDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_CE.nmr z-score",
+        "XS VLDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_fc_nmr_z",
+      "label_zh": "XS VLDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_FC.nmr z-score",
+        "XS VLDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_l_nmr_z",
+      "label_zh": "XS VLDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_L.nmr z-score",
+        "XS VLDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_p_nmr_z",
+      "label_zh": "XS VLDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_P.nmr z-score",
+        "XS VLDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_pl_nmr_z",
+      "label_zh": "XS VLDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_PL.nmr z-score",
+        "XS VLDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdl_tg_nmr_z",
+      "label_zh": "HDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sHDL_TG.nmr z-score",
+        "HDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_c_nmr_z",
+      "label_zh": "L VLDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_C.nmr z-score",
+        "L VLDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_ce_nmr_z",
+      "label_zh": "L VLDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_CE.nmr z-score",
+        "L VLDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_fc_nmr_z",
+      "label_zh": "L VLDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_FC.nmr z-score",
+        "L VLDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_l_nmr_z",
+      "label_zh": "L VLDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_L.nmr z-score",
+        "L VLDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_p_nmr_z",
+      "label_zh": "L VLDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_P.nmr z-score",
+        "L VLDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_pl_nmr_z",
+      "label_zh": "L VLDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_PL.nmr z-score",
+        "L VLDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_vldl_tg_nmr_z",
+      "label_zh": "L VLDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sL_VLDL_TG.nmr z-score",
+        "L VLDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_tg_nmr_z",
+      "label_zh": "M HDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sM_HDL_TG.nmr z-score",
+        "M HDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_c_nmr_z",
+      "label_zh": "M VLDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_C.nmr z-score",
+        "M VLDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_ce_nmr_z",
+      "label_zh": "M VLDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_CE.nmr z-score",
+        "M VLDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_fc_nmr_z",
+      "label_zh": "M VLDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_FC.nmr z-score",
+        "M VLDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_l_nmr_z",
+      "label_zh": "M VLDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_L.nmr z-score",
+        "M VLDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_p_nmr_z",
+      "label_zh": "M VLDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_P.nmr z-score",
+        "M VLDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_pl_nmr_z",
+      "label_zh": "M VLDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_PL.nmr z-score",
+        "M VLDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_vldl_tg_nmr_z",
+      "label_zh": "M VLDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sM_VLDL_TG.nmr z-score",
+        "M VLDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "smufa_nmr_z",
+      "label_zh": "单不饱和脂肪酸（NMR） z分数",
+      "aliases": [
+        "sMUFA.nmr z-score",
+        "Monounsaturated fatty acids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_tg_nmr_z",
+      "label_zh": "S HDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sS_HDL_TG.nmr z-score",
+        "S HDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_fc_nmr_z",
+      "label_zh": "S VLDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_FC.nmr z-score",
+        "S VLDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_l_nmr_z",
+      "label_zh": "S VLDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_L.nmr z-score",
+        "S VLDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_p_nmr_z",
+      "label_zh": "S VLDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_P.nmr z-score",
+        "S VLDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_pl_nmr_z",
+      "label_zh": "S VLDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_PL.nmr z-score",
+        "S VLDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_tg_nmr_z",
+      "label_zh": "S VLDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_TG.nmr z-score",
+        "S VLDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "stg_nmr_z",
+      "label_zh": "甘油三酯（NMR） z分数",
+      "aliases": [
+        "sTG.nmr z-score",
+        "Triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "svldl_d_nmr_z",
+      "label_zh": "VLDL 颗粒直径（NMR） z分数",
+      "aliases": [
+        "sVLDL_D.nmr z-score",
+        "VLDL diameter NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "svldl_pl_nmr_z",
+      "label_zh": "VLDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sVLDL_PL.nmr z-score",
+        "VLDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "svldl_tg_nmr_z",
+      "label_zh": "VLDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sVLDL_TG.nmr z-score",
+        "VLDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxs_vldl_tg_nmr_z",
+      "label_zh": "XS VLDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sXS_VLDL_TG.nmr z-score",
+        "XS VLDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sapoa1_nmr_z",
+      "label_zh": "载脂蛋白A1（NMR） z分数",
+      "aliases": [
+        "sAPOA1.nmr z-score",
+        "Apolipoprotein A1 NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdl_d_nmr_z",
+      "label_zh": "HDL 颗粒直径（NMR） z分数",
+      "aliases": [
+        "sHDL_D.nmr z-score",
+        "HDL diameter NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdl_pl_nmr_z",
+      "label_zh": "HDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sHDL_PL.nmr z-score",
+        "HDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdl2c_nmr_z",
+      "label_zh": "HDL2胆固醇（NMR） z分数",
+      "aliases": [
+        "sHDL2C.nmr z-score",
+        "HDL2 cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdl3c_nmr_z",
+      "label_zh": "HDL3胆固醇（NMR） z分数",
+      "aliases": [
+        "sHDL3C.nmr z-score",
+        "HDL3 cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdlc_nmr_z",
+      "label_zh": "高密度脂蛋白胆固醇（NMR） z分数",
+      "aliases": [
+        "sHDLC.nmr z-score",
+        "HDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_hdl_c_nmr_z",
+      "label_zh": "L HDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sL_HDL_C.nmr z-score",
+        "L HDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_hdl_ce_nmr_z",
+      "label_zh": "L HDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sL_HDL_CE.nmr z-score",
+        "L HDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_hdl_fc_nmr_z",
+      "label_zh": "L HDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sL_HDL_FC.nmr z-score",
+        "L HDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_hdl_l_nmr_z",
+      "label_zh": "L HDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sL_HDL_L.nmr z-score",
+        "L HDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_hdl_p_nmr_z",
+      "label_zh": "L HDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sL_HDL_P.nmr z-score",
+        "L HDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_hdl_pl_nmr_z",
+      "label_zh": "L HDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sL_HDL_PL.nmr z-score",
+        "L HDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxl_hdl_c_nmr_z",
+      "label_zh": "XL HDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sXL_HDL_C.nmr z-score",
+        "XL HDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxl_hdl_ce_nmr_z",
+      "label_zh": "XL HDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sXL_HDL_CE.nmr z-score",
+        "XL HDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxl_hdl_fc_nmr_z",
+      "label_zh": "XL HDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sXL_HDL_FC.nmr z-score",
+        "XL HDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxl_hdl_l_nmr_z",
+      "label_zh": "XL HDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sXL_HDL_L.nmr z-score",
+        "XL HDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sxl_hdl_p_nmr_z",
+      "label_zh": "XL HDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sXL_HDL_P.nmr z-score",
+        "XL HDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_c_nmr_z",
+      "label_zh": "M HDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sM_HDL_C.nmr z-score",
+        "M HDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_ce_nmr_z",
+      "label_zh": "M HDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sM_HDL_CE.nmr z-score",
+        "M HDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_fc_nmr_z",
+      "label_zh": "M HDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sM_HDL_FC.nmr z-score",
+        "M HDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_l_nmr_z",
+      "label_zh": "M HDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sM_HDL_L.nmr z-score",
+        "M HDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_p_nmr_z",
+      "label_zh": "M HDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sM_HDL_P.nmr z-score",
+        "M HDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_hdl_pl_nmr_z",
+      "label_zh": "M HDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sM_HDL_PL.nmr z-score",
+        "M HDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_c_nmr_z",
+      "label_zh": "S HDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sS_HDL_C.nmr z-score",
+        "S HDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_ce_nmr_z",
+      "label_zh": "S HDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sS_HDL_CE.nmr z-score",
+        "S HDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_fc_nmr_z",
+      "label_zh": "S HDL 游离胆固醇（NMR） z分数",
+      "aliases": [
+        "sS_HDL_FC.nmr z-score",
+        "S HDL free cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_l_nmr_z",
+      "label_zh": "S HDL 总脂质（NMR） z分数",
+      "aliases": [
+        "sS_HDL_L.nmr z-score",
+        "S HDL total lipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_p_nmr_z",
+      "label_zh": "S HDL 颗粒浓度（NMR） z分数",
+      "aliases": [
+        "sS_HDL_P.nmr z-score",
+        "S HDL particle concentration NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_hdl_pl_nmr_z",
+      "label_zh": "S HDL 磷脂（NMR） z分数",
+      "aliases": [
+        "sS_HDL_PL.nmr z-score",
+        "S HDL phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sfaw6_nmr_z",
+      "label_zh": "ω6脂肪酸（NMR） z分数",
+      "aliases": [
+        "sFAW6.nmr z-score",
+        "Omega-6 fatty acids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sla_nmr_z",
+      "label_zh": "亚油酸（NMR） z分数",
+      "aliases": [
+        "sLA.nmr z-score",
+        "Linoleic acid NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "spc_nmr_z",
+      "label_zh": "磷脂酰胆碱（NMR） z分数",
+      "aliases": [
+        "sPC.nmr z-score",
+        "Phosphatidylcholines NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "spufa_nmr_z",
+      "label_zh": "多不饱和脂肪酸（NMR） z分数",
+      "aliases": [
+        "sPUFA.nmr z-score",
+        "Polyunsaturated fatty acids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ssfa_nmr_z",
+      "label_zh": "饱和脂肪酸（NMR） z分数",
+      "aliases": [
+        "sSFA.nmr z-score",
+        "Saturated fatty acids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "stotcho_nmr_z",
+      "label_zh": "总胆碱（NMR） z分数",
+      "aliases": [
+        "sTOTCHO.nmr z-score",
+        "Total cholines NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "stotfa_nmr_z",
+      "label_zh": "总脂肪酸（NMR） z分数",
+      "aliases": [
+        "sTOTFA.nmr z-score",
+        "Total fatty acids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "stotpg_nmr_z",
+      "label_zh": "总磷酸甘油酯（NMR） z分数",
+      "aliases": [
+        "sTOTPG.nmr z-score",
+        "Total phosphoglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "stotpl_nmr_z",
+      "label_zh": "总磷脂（NMR） z分数",
+      "aliases": [
+        "sTOTPL.nmr z-score",
+        "Total phospholipids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sidl_tg_nmr_z",
+      "label_zh": "IDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sIDL_TG.nmr z-score",
+        "IDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sl_ldl_tg_nmr_z",
+      "label_zh": "L LDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sL_LDL_TG.nmr z-score",
+        "L LDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sldl_tg_nmr_z",
+      "label_zh": "LDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sLDL_TG.nmr z-score",
+        "LDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sm_ldl_tg_nmr_z",
+      "label_zh": "M LDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sM_LDL_TG.nmr z-score",
+        "M LDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_ldl_tg_nmr_z",
+      "label_zh": "S LDL 甘油三酯（NMR） z分数",
+      "aliases": [
+        "sS_LDL_TG.nmr z-score",
+        "S LDL triglycerides NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sremnant_c_nmr_z",
+      "label_zh": "残余胆固醇（NMR） z分数",
+      "aliases": [
+        "sREMNANT_C.nmr z-score",
+        "Remnant cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_c_nmr_z",
+      "label_zh": "S VLDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_C.nmr z-score",
+        "S VLDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "ss_vldl_ce_nmr_z",
+      "label_zh": "S VLDL 胆固醇酯（NMR） z分数",
+      "aliases": [
+        "sS_VLDL_CE.nmr z-score",
+        "S VLDL cholesteryl esters NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "svldl_c_nmr_z",
+      "label_zh": "VLDL 胆固醇（NMR） z分数",
+      "aliases": [
+        "sVLDL_C.nmr z-score",
+        "VLDL cholesterol NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sile_nmr_z",
+      "label_zh": "异亮氨酸（NMR） z分数",
+      "aliases": [
+        "sILE.nmr z-score",
+        "Isoleucine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sleu_nmr_z",
+      "label_zh": "亮氨酸（NMR） z分数",
+      "aliases": [
+        "sLEU.nmr z-score",
+        "Leucine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sval_nmr_z",
+      "label_zh": "缬氨酸（NMR） z分数",
+      "aliases": [
+        "sVAL.nmr z-score",
+        "Valine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sdha_nmr_z",
+      "label_zh": "二十二碳六烯酸（NMR） z分数",
+      "aliases": [
+        "sDHA.nmr z-score",
+        "Docosahexaenoic acid NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sfaw3_nmr_z",
+      "label_zh": "ω3脂肪酸（NMR） z分数",
+      "aliases": [
+        "sFAW3.nmr z-score",
+        "Omega-3 fatty acids NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sacace_nmr_z",
+      "label_zh": "研究变量 sACACE.nmr z分数",
+      "aliases": [
+        "sACACE.nmr z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。补充表未逐项提供代码到化学名称的字典，此项仅接受原研究列名对应的数据，不猜测乙酸、丙酮或乙酰乙酸。"
+    },
+    {
+      "key": "sace_nmr_z",
+      "label_zh": "研究变量 sACE.nmr z分数",
+      "aliases": [
+        "sACE.nmr z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。补充表未逐项提供代码到化学名称的字典，此项仅接受原研究列名对应的数据，不猜测乙酸、丙酮或乙酰乙酸。"
+    },
+    {
+      "key": "sala_nmr_z",
+      "label_zh": "丙氨酸（NMR） z分数",
+      "aliases": [
+        "sALA.nmr z-score",
+        "Alanine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "salb_nmr_z",
+      "label_zh": "白蛋白（NMR） z分数",
+      "aliases": [
+        "sALB.nmr z-score",
+        "Albumin NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "salt_z",
+      "label_zh": "丙氨酸氨基转移酶（临床） z分数",
+      "aliases": [
+        "sALT z-score",
+        "ALT clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sast_z",
+      "label_zh": "天冬氨酸氨基转移酶（临床） z分数",
+      "aliases": [
+        "sAST z-score",
+        "AST clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sbohbut_nmr_z",
+      "label_zh": "3羟基丁酸（NMR） z分数",
+      "aliases": [
+        "sBOHBUT.nmr z-score",
+        "3-hydroxybutyrate NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sbp_z",
+      "label_zh": "收缩压 z分数",
+      "aliases": [
+        "SBP z-score",
+        "Systolic blood pressure z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "schol_z",
+      "label_zh": "总胆固醇（临床） z分数",
+      "aliases": [
+        "sCHOL z-score",
+        "Total cholesterol clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "scit_nmr_z",
+      "label_zh": "柠檬酸（NMR） z分数",
+      "aliases": [
+        "sCIT.nmr z-score",
+        "Citrate NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "screa_z",
+      "label_zh": "肌酐（临床） z分数",
+      "aliases": [
+        "sCREA z-score",
+        "Creatinine clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "screa_nmr_z",
+      "label_zh": "肌酐（NMR） z分数",
+      "aliases": [
+        "sCREA.nmr z-score",
+        "Creatinine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "scrp_z",
+      "label_zh": "C反应蛋白（临床） z分数",
+      "aliases": [
+        "sCRP z-score",
+        "C-reactive protein clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sggt_z",
+      "label_zh": "γ谷氨酰转移酶（临床） z分数",
+      "aliases": [
+        "sGGT z-score",
+        "GGT clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sgln_nmr_z",
+      "label_zh": "谷氨酰胺（NMR） z分数",
+      "aliases": [
+        "sGLN.nmr z-score",
+        "Glutamine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sgluc_z",
+      "label_zh": "葡萄糖（临床） z分数",
+      "aliases": [
+        "sGLUC z-score",
+        "Glucose clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sgluc_nmr_z",
+      "label_zh": "葡萄糖（NMR） z分数",
+      "aliases": [
+        "sGLUC.nmr z-score",
+        "Glucose NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sgly_nmr_z",
+      "label_zh": "甘氨酸（NMR） z分数",
+      "aliases": [
+        "sGLY.nmr z-score",
+        "Glycine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sgp_nmr_z",
+      "label_zh": "糖蛋白乙酰基（NMR） z分数",
+      "aliases": [
+        "sGP.nmr z-score",
+        "GlycA NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shba1c_z",
+      "label_zh": "糖化血红蛋白（临床） z分数",
+      "aliases": [
+        "sHBA1C z-score",
+        "HbA1c clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shdlc_z",
+      "label_zh": "高密度脂蛋白胆固醇（临床） z分数",
+      "aliases": [
+        "sHDLC z-score",
+        "HDL cholesterol clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "shis_nmr_z",
+      "label_zh": "组氨酸（NMR） z分数",
+      "aliases": [
+        "sHIS.nmr z-score",
+        "Histidine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sins_z",
+      "label_zh": "胰岛素（临床） z分数",
+      "aliases": [
+        "sINS z-score",
+        "Insulin clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "slac_nmr_z",
+      "label_zh": "乳酸（NMR） z分数",
+      "aliases": [
+        "sLAC.nmr z-score",
+        "Lactate NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sldl_d_nmr_z",
+      "label_zh": "LDL 颗粒直径（NMR） z分数",
+      "aliases": [
+        "sLDL_D.nmr z-score",
+        "LDL diameter NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sldlc_z",
+      "label_zh": "低密度脂蛋白胆固醇（临床） z分数",
+      "aliases": [
+        "sLDLC z-score",
+        "LDL cholesterol clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sphe_nmr_z",
+      "label_zh": "苯丙氨酸（NMR） z分数",
+      "aliases": [
+        "sPHE.nmr z-score",
+        "Phenylalanine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "spyr_nmr_z",
+      "label_zh": "丙酮酸（NMR） z分数",
+      "aliases": [
+        "sPYR.nmr z-score",
+        "Pyruvate NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "stg_z",
+      "label_zh": "甘油三酯（临床） z分数",
+      "aliases": [
+        "sTG z-score",
+        "Triglycerides clinical z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "styr_nmr_z",
+      "label_zh": "酪氨酸（NMR） z分数",
+      "aliases": [
+        "sTYR.nmr z-score",
+        "Tyrosine NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "sunsat_nmr_z",
+      "label_zh": "不饱和度（NMR） z分数",
+      "aliases": [
+        "sUNSAT.nmr z-score",
+        "Degree of unsaturation NMR z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "wher_z",
+      "label_zh": "腰高比 z分数",
+      "aliases": [
+        "WHER z-score",
+        "Waist-height ratio z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "whr_z",
+      "label_zh": "腰臀比 z分数",
+      "aliases": [
+        "WHR z-score",
+        "Waist-hip ratio z-score"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按队列、采样年龄和性别分批标准化后的值；不是原始化验浓度。该年龄段需要的全部变量必须齐全。"
+    },
+    {
+      "key": "age",
+      "label_zh": "本次采样年龄",
+      "unit": "a",
+      "range": [
+        0,
+        49
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "subgroup",
+      "label_zh": "最近原型所属代谢模式"
+    },
+    {
+      "key": "district",
+      "label_zh": "最近SOM地图区域"
+    },
+    {
+      "key": "age_band",
+      "label_zh": "采样年龄段"
+    },
+    {
+      "key": "map_x",
+      "label_zh": "地图横坐标",
+      "unit": "1"
+    },
+    {
+      "key": "map_y",
+      "label_zh": "地图纵坐标",
+      "unit": "1"
+    },
+    {
+      "key": "squared_distance",
+      "label_zh": "与最近原型的平方差和",
+      "unit": "1"
+    },
+    {
+      "key": "n_features",
+      "label_zh": "参与映射的维度数",
+      "unit": "1"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核查正式全文、Supplemental Data 1全部25页及Supplemental Data 2全部五张表。未找到个人标准化输入及其最终分组的独立印出算例。Figure S4只示范时间重排；SOM原型自匹配只是结构检查，不能充当个人结果复现。"
+  },
+  "data_files": [
+    {
+      "path": "data/modules.csv",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813941/bin/mmc2.xlsx",
+      "redistributable": "yes",
+      "license": "Numerical facts extracted from Supplemental Data 2 (article CC BY-NC-ND 4.0)",
+      "sha256": "05da10324dd8909f8095d710d9e576d31457a3111eede227411d62422c5ce9d2"
+    },
+    {
+      "path": "data/som_profiles.csv",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813941/bin/mmc2.xlsx",
+      "redistributable": "yes",
+      "license": "Numerical facts extracted from Supplemental Data 2 (article CC BY-NC-ND 4.0)",
+      "sha256": "988a8b26001a3540a6a44aaceb9080397e8ff75ba229dc64395c9691fb957f22"
+    }
+  ]
+}
