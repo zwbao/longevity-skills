@@ -1,0 +1,159 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "apoe-joint-hazard",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "认知与痴呆",
+    "遗传"
+  ],
+  "topic": [
+    "brain_cognition",
+    "genetics"
+  ],
+  "blurb_zh": "用已确认的 APOE ε4 个数和遗传祖源，估算相对于零个 ε4 者的痴呆危险比。",
+  "intents": [
+    "cognition_dementia",
+    "gene_variant"
+  ],
+  "triage": {
+    "reason_zh": "人体队列的联合纵向危险模型及补表 S1–S4 印出 APOE ε4 每等位基因总效应系数，可计算个人剂量对比的相对危险比；预印本保持 draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.11.06.26367441",
+    "title": "Joint Longitudinal Hazard Modeling Distinguishes Polygenic Effects on Dementia via Premorbid Cognitive Function and Aging-Related Decline.",
+    "title_zh": "联合纵向危险模型区分痴呆遗传关联中的病前认知与衰退路径",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Clapp Sullivan 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.11.06.26367441v1",
+    "supplements": [
+      {
+        "label": "Supplement 1：说明及图 S1–S11（media-1.docx）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13779053/bin/media-1.docx"
+      },
+      {
+        "label": "Supplement 2：表 S1–S18（media-2.xlsx）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13779053/bin/media-2.xlsx"
+      },
+      {
+        "label": "Europe PMC 补充材料下载包（实际读取来源）",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13779053/supplementaryFiles"
+      }
+    ],
+    "card_notes": [
+      "预印本，未经同行评审；即使表中危险比复现通过，验证状态仍为 draft。",
+      "仅换算 HRS 的 APOE 总效应系数，未实现需认知轨迹的完整联合模型，也不实现多基因评分或绝对风险预测。",
+      "作者研究代码链接未在所读取的全文及两个补充文件中列出；利益冲突声明未核对到，不能视为无利益冲突。"
+    ],
+    "summary_zh": "这项研究在人类纵向队列中发现，不同遗传因素与痴呆的关联可能经由病前认知水平或随年龄发生的认知衰退体现。个人报告只计算已确认的 APOE ε4 个数在对应遗传祖源组内相对于零拷贝者的危险比，不计算绝对患病概率或干预收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "apoe_e4_count",
+      "label_zh": "APOE ε4 等位基因个数",
+      "aliases": [
+        "APOE e-4 status",
+        "APOE e4 allele count",
+        "APOE ε4 allele count",
+        "APOE ε4拷贝数",
+        "载脂蛋白E ε4等位基因数"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "只接受已确认基因分型的整数个数：0、1、2；不是血浆载脂蛋白E浓度、携带概率或原始 SNP 碱基。"
+    },
+    {
+      "key": "ancestry",
+      "label_zh": "遗传祖源组",
+      "required": true,
+      "from": "argument",
+      "flag": "--ancestry",
+      "note_zh": "EUR 欧洲相似祖源、AFR 非洲相似祖源、AMR 美洲混合祖源；须来自可信遗传祖源资料，不能按国籍推断。东亚、未知或其他祖源不支持。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        50,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "另严格检查大于50岁：正文排除不超过50岁者；补表S11最小值写50，采用正文较严范围。120仅为错误防护上限，不是验证上限。年龄不进入相对危险公式。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "男/女/其他/未知或male/female/other/unknown；仅为上下文，不参与本次相同协变量条件下的相对危险计算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "total_hazard_ratio",
+      "label_zh": "相对于同组零 ε4 者的总效应危险比",
+      "unit": "1"
+    },
+    {
+      "key": "log_total_hazard_ratio",
+      "label_zh": "总效应危险比的自然对数",
+      "unit": "1"
+    },
+    {
+      "key": "reference_group",
+      "label_zh": "HRS参考祖源组",
+      "note_zh": "EUR、AFR 或 AMR。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已复现补表 S1、S3、S4 的每等位基因总效应 Beta 与 Hazard。已读取全文、Supplement 1 图 S1–S11 说明及 Supplement 2 表 S1–S18；未见个人完整预测算例或独立的双拷贝预测验证，未验证个人绝对风险或跨祖源可迁移性。",
+    "examples": [
+      {
+        "locator": "Supplement 2, Table S1 A32/B32/D32; Tables S3 and S4 A41/B41/D41; Figure 3 caption (per e4 allele)",
+        "quote": "Total Effect\nBeta\nHazard\nAPOE e-4 status\n0.683\n1.98\nAPOE e-4 status\n0.316\n1.37\nAPOE e-4 status\n0.025\n1.03",
+        "values": [
+          0.683,
+          1.98,
+          0.316,
+          1.37,
+          0.025,
+          1.03
+        ],
+        "tolerance": "Beta完全相同；exp(Beta)与Hazard相差不超过0.005，因为xlsx的Hazard单元格使用两位小数显示格式（numFmtId=2）。",
+        "test": "tests/test_manifest.py::test_printed_apoe_total_hazards"
+      }
+    ]
+  }
+}
