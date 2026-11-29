@@ -1,0 +1,220 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "gait-quantile-linear-contrast",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "肌骨功能与步速"
+  ],
+  "topic": [
+    "musculoskeletal_frailty",
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用个人BMI或平均握力，换算三年后步速条件分位数的单指标关联差。",
+  "intents": [
+    "frailty_mortality",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "正文表2公开BMI及平均握力线性系数，可按个人测量差计算关联差，并在舍入容差内复现表3第16分位的四分位距例子。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41514-026-00467-6",
+    "title": "Distribution-sensitive predictors of gait speed in adults aged 45–85 years in the CLSA",
+    "title_zh": "加拿大纵向老龄化研究中45–85岁成人步速的分布敏感预测因素",
+    "journal": "npj Aging",
+    "year": 2026,
+    "authors": "Rafiq 等",
+    "article_url": "https://www.nature.com/articles/s41514-026-00467-6",
+    "supplements": [
+      {
+        "label": "Supplementary Information：29页，Tables 1–4、Figures 1–17",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00467-6/MediaObjects/41514_2026_467_MOESM1_ESM.pdf"
+      }
+    ],
+    "card_notes": [
+      "计算常数来自正文表2；固定比较参照来自表3的Q25，不是健康目标。",
+      "表2与表3部分系数不一致；BMI第50、78分位只按表2计算，不宣称复现表3对应例子。",
+      "已核对唯一补充PDF全文；未提供研究代码仓库，CLSA个体数据须申请；不重建完整预测模型。",
+      "复现仅覆盖第16分位BMI及握力的四分位距例子；输入合理范围属于录入防错规则。"
+    ],
+    "summary_zh": "这项加拿大社区成人队列研究发现，体重、肌肉力量及生活方式与后续步行速度的关联随步速分布位置而不同。个人报告只用BMI或平均握力计算其他条件相同的单指标关联差，不估计个人未来步速或改变指标后的实际收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      45,
+      85
+    ],
+    "note_zh": "CLSA加拿大社区居住成人；基线ADL/IADL独立且两次步速均可测。未做独立外部人群验证。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "体重指数",
+        "身体质量指数"
+      ],
+      "unit": "kg/m^2",
+      "accept": {},
+      "range": [
+        10,
+        80
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "选择bmi时必填；每次只接收一个指标。合理范围为录入防错范围，不是研究验证范围。"
+    },
+    {
+      "key": "grip_kg",
+      "label_zh": "平均握力",
+      "aliases": [
+        "average grip strength",
+        "平均手握力",
+        "平均握力(kg)",
+        "mean grip strength"
+      ],
+      "unit": "kg",
+      "accept": {
+        "lb": 0.45359237
+      },
+      "range": [
+        0,
+        120
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "选择grip时必填，仅支持第16分位。必须是平均握力，不可用最大握力代替；不猜测缺失试次或手别。"
+    },
+    {
+      "key": "age",
+      "label_zh": "基线实足年龄",
+      "unit": "a",
+      "range": [
+        45,
+        85
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "只检查研究适用年龄，不改变条件对比的线性系数。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选male/female/男/女，仅作背景；同一性别下对比时性别项抵消。"
+    },
+    {
+      "key": "independent",
+      "label_zh": "社区居住且日常及工具性日常活动独立",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--independent",
+      "note_zh": "1=均符合；0=不符合。本实现仅在明确填写1时计算。"
+    },
+    {
+      "key": "predictor",
+      "label_zh": "单个对比指标",
+      "required": false,
+      "from": "argument",
+      "flag": "--predictor",
+      "note_zh": "bmi（默认）或grip；不能同时改变两个指标。"
+    },
+    {
+      "key": "quantile",
+      "label_zh": "条件分位数百分数",
+      "unit": "%",
+      "range": [
+        16,
+        78
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--quantile",
+      "note_zh": "默认16；BMI可选16、50、78，握力仅16；不是个人所属分位，也不是按步速分组。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "predictor",
+      "label_zh": "所选对比指标"
+    },
+    {
+      "key": "quantile_pct",
+      "label_zh": "模型条件分位数",
+      "unit": "%"
+    },
+    {
+      "key": "association_difference_m_s",
+      "label_zh": "当前值相对表3参照值的步速关联差",
+      "unit": "m/s"
+    },
+    {
+      "key": "coefficient_ci_low_m_s",
+      "label_zh": "由系数区间传播的关联差下限",
+      "unit": "m/s"
+    },
+    {
+      "key": "coefficient_ci_high_m_s",
+      "label_zh": "由系数区间传播的关联差上限",
+      "unit": "m/s"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 3, BMI row, Q25/Q75/IQR and 16th β/βIQR cells",
+        "quote": "BMI | 24.3 | 30.4 | 6.1 | −0.0038 | −0.0233",
+        "values": [
+          -0.0233
+        ],
+        "tolerance": "绝对误差≤0.00036 m/s；固定印出的输入差6.1，系数四位小数舍入≤6.1×0.00005，输出舍入≤0.00005，合计0.000355。未反推任何系数。",
+        "test": "tests/test_manifest.py::test_printed_bmi_iqr_example"
+      },
+      {
+        "locator": "Table 3, Average grip strength (kg) row, Q25/Q75/IQR and 16th β/βIQR cells",
+        "quote": "Average grip strength (kg) | 25.3 | 42.4 | 17.1 | 0.0011 | 0.0182",
+        "values": [
+          0.0182
+        ],
+        "tolerance": "绝对误差≤0.00091 m/s；固定印出的输入差17.1，系数舍入≤17.1×0.00005，输出舍入≤0.00005，合计0.000905。该粗精度核对不代表精确个体预测。",
+        "test": "tests/test_manifest.py::test_printed_grip_iqr_example"
+      }
+    ]
+  }
+}
