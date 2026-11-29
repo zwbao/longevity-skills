@@ -1,0 +1,268 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "brain-cpla2-lipid-ratios",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "脑脂质与认知"
+  ],
+  "topic": [
+    "brain_cognition",
+    "aging_biology"
+  ],
+  "blurb_zh": "用尸检脑组织的七项归一化脂质信号计算六个比值，不适用于血液检查。",
+  "intents": [
+    "cognition_dementia",
+    "immune_inflammation"
+  ],
+  "triage": {
+    "reason_zh": "人群研究正文及补充方法明确以归一化脑脂质峰面积计算六个比值；仅接收尸检DLPFC样本，不预测认知，未找到配对算例故为暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.ebiom.2026.106421",
+    "title": "Brain pro-resolving-to-pro-inflammatory lipids and cPLA2 activation associations with late-life cognitive trajectories.",
+    "title_zh": "脑脂质比值、cPLA2激活与晚年认知轨迹的关联",
+    "journal": "EBioMedicine",
+    "year": 2026,
+    "authors": "Yaskolka Meir 等",
+    "article_url": "https://www.sciencedirect.com/science/article/pii/S2352396426003051",
+    "supplements": [
+      {
+        "label": "Supplemental Methods S1–S4、Tables S1–S11、Figures S1–S3",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2352396426003051-mmc1.docx"
+      }
+    ],
+    "card_notes": [
+      "输入为尸检背外侧前额叶皮层的专门脂质组测量，须已完成组织重量及相应氘代内标归一化。",
+      "未提供本研究的公开代码仓库；本技能只实现正文定义的六项比值。"
+    ],
+    "summary_zh": "这项研究在有生前认知随访的人类脑组织捐献者中发现，脑内部分脂质比值和花生四烯酸相关通路活动与晚年认知变化有关。个人报告只计算同一尸检脑组织样本的六个归一化脂质信号比值，不计算认知轨迹、痴呆风险或转录组评分。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--lipids",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "aa_normalized_score",
+      "label_zh": "脑组织花生四烯酸归一化信号",
+      "aliases": [
+        "AA",
+        "arachidonic acid",
+        "花生四烯酸",
+        "AA normalized AUC",
+        "花生四烯酸归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "epa_normalized_score",
+      "label_zh": "脑组织二十碳五烯酸归一化信号",
+      "aliases": [
+        "EPA",
+        "eicosapentaenoic acid",
+        "二十碳五烯酸",
+        "EPA normalized AUC",
+        "二十碳五烯酸归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "dha_normalized_score",
+      "label_zh": "脑组织二十二碳六烯酸归一化信号",
+      "aliases": [
+        "DHA",
+        "docosahexaenoic acid",
+        "二十二碳六烯酸",
+        "DHA normalized AUC",
+        "二十二碳六烯酸归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "dpa_normalized_score",
+      "label_zh": "脑组织二十二碳五烯酸归一化信号",
+      "aliases": [
+        "DPA",
+        "docosapentaenoic acid",
+        "二十二碳五烯酸",
+        "DPA normalized AUC",
+        "二十二碳五烯酸归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "txb2_normalized_score",
+      "label_zh": "脑组织血栓烷B2归一化信号",
+      "aliases": [
+        "TXB2",
+        "thromboxane B2",
+        "血栓烷B2",
+        "TXB2 normalized AUC",
+        "血栓烷B2归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "ltb4_normalized_score",
+      "label_zh": "脑组织白三烯B4归一化信号",
+      "aliases": [
+        "LTB4",
+        "leukotriene B4",
+        "白三烯B4",
+        "LTB4 normalized AUC",
+        "白三烯B4归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "lxa4_normalized_score",
+      "label_zh": "脑组织脂氧素A4归一化信号",
+      "aliases": [
+        "LXA4",
+        "lipoxin A4",
+        "脂氧素A4",
+        "LXA4 normalized AUC",
+        "脂氧素A4归一化峰面积"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        0,
+        1000000000000.0
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限同一尸检DLPFC样本经组织重量和各自氘代内标归一化后的正信号；score是任意尺度接口标记，不是认知分数。范围仅用于数值防错，不是生理参考区间；不接受浓度换算。"
+    },
+    {
+      "key": "specimen",
+      "label_zh": "样本来源",
+      "required": true,
+      "from": "argument",
+      "flag": "--specimen",
+      "note_zh": "必须为postmortem-dlpfc，仅限尸检背外侧前额叶皮层。"
+    },
+    {
+      "key": "normalization",
+      "label_zh": "归一化状态",
+      "required": true,
+      "from": "argument",
+      "flag": "--normalization",
+      "note_zh": "必须为tissue-weight-and-internal-standard；根据实验室处理记录确认，不可默认。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "epa_aa_ratio",
+      "label_zh": "EPA/AA归一化信号比值",
+      "unit": "1",
+      "note_zh": "同一样本的归一化信号相除，无临床正常范围，不是酶活性或代谢通量。"
+    },
+    {
+      "key": "dha_aa_ratio",
+      "label_zh": "DHA/AA归一化信号比值",
+      "unit": "1",
+      "note_zh": "同一样本的归一化信号相除，无临床正常范围，不是酶活性或代谢通量。"
+    },
+    {
+      "key": "dpa_aa_ratio",
+      "label_zh": "DPA/AA归一化信号比值",
+      "unit": "1",
+      "note_zh": "同一样本的归一化信号相除，无临床正常范围，不是酶活性或代谢通量。"
+    },
+    {
+      "key": "txb2_aa_ratio",
+      "label_zh": "TXB2/AA归一化信号比值",
+      "unit": "1",
+      "note_zh": "同一样本的归一化信号相除，无临床正常范围，不是酶活性或代谢通量。"
+    },
+    {
+      "key": "ltb4_aa_ratio",
+      "label_zh": "LTB4/AA归一化信号比值",
+      "unit": "1",
+      "note_zh": "同一样本的归一化信号相除，无临床正常范围，不是酶活性或代谢通量。"
+    },
+    {
+      "key": "lxa4_aa_ratio",
+      "label_zh": "LXA4/AA归一化信号比值",
+      "unit": "1",
+      "note_zh": "同一样本的归一化信号相除，无临床正常范围，不是酶活性或代谢通量。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核查全文Table 1、Figures 1–3，以及唯一附件mmc1.docx的Methods S1–S4、Tables S1–S11、Figures S1–S3，并打开RADC及Synapse数据入口。比值定义完整，但没有同一个体分子/分母归一化信号与比值配对算例；表1是人群均值和标准差，轨迹图没有配对信号。受限队列数据未申请，不能把合成数据或均值反解作为论文复现。"
+  }
+}
