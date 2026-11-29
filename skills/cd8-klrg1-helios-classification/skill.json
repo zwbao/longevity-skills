@@ -1,0 +1,488 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "cd8-klrg1-helios-classification",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "免疫与炎症"
+  ],
+  "topic": [
+    "organ_aging"
+  ],
+  "blurb_zh": "用流式细胞检测的联合表型计数，计算 CD8+ T 细胞九类亚群及未分类细胞的比例。",
+  "intents": [
+    "immune_inflammation"
+  ],
+  "triage": {
+    "reason_zh": "图 1、图 5 印出九类联合表型规则，可按个人已完成门控的细胞计数计算亚群比例；没有可复算的完整个人比例实例，暂定 A。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1111/acel.70852",
+    "title": "KLRG1 and Helios Together With CD45RA and CD28 Nuance Classification of CD8+ T-Cell Populations, Revealing Age- and CMV-Driven Functional Remodeling.",
+    "title_zh": "联合表型细分 CD8+ T 细胞，揭示年龄及巨细胞病毒相关重塑",
+    "journal": "Aging Cell",
+    "year": 2026,
+    "authors": "Schenk 等",
+    "article_url": "https://onlinelibrary.wiley.com/doi/10.1111/acel.70852",
+    "supplements": [
+      {
+        "label": "补图 1–7（PPTX）：联合表型、门控、功能与频率",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70852&file=acel70852-sup-0001-Figures.pptx"
+      },
+      {
+        "label": "补表 1–2（DOCX）：供者与 VITAL 参与者",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70852&file=acel70852-sup-0002-Tables.docx"
+      }
+    ],
+    "summary_zh": "这项研究在人体血液样本中发现，联合细胞表面标志物及胞内标志物可细分功能不同的免疫细胞群，其组成与年龄和巨细胞病毒状态相关。个人报告只计算该次样本的细胞亚群比例及未分类部分，不计算免疫年龄或个人疫苗反应概率。",
+    "summary_status": "draft",
+    "card_notes": [
+      "正文及两份补充文件已从 Europe PMC 核对；未提供公开代码仓库，原始数据需向通讯作者合理申请。",
+      "分群采用正文及图 1、图 5 一致定义；补图 3a 的 CD28 分支标签有冲突，见 references/contract.md。",
+      "尚无完整个人联合计数与最终比例的印出算例；不将群体均值、父门比例或图中折线读数作为个人验证。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "cd8_nnnn_count",
+      "label_zh": "CD45RA阴性、CD28阴性、KLRG1阴性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28- KLRG1- Helios-",
+        "CD45RA-CD28-KLRG1-Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_nnnp_count",
+      "label_zh": "CD45RA阴性、CD28阴性、KLRG1阴性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28- KLRG1- Helios+",
+        "CD45RA-CD28-KLRG1-Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_nnpn_count",
+      "label_zh": "CD45RA阴性、CD28阴性、KLRG1阳性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28- KLRG1+ Helios-",
+        "CD45RA-CD28-KLRG1+Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_nnpp_count",
+      "label_zh": "CD45RA阴性、CD28阴性、KLRG1阳性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28- KLRG1+ Helios+",
+        "CD45RA-CD28-KLRG1+Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_npnn_count",
+      "label_zh": "CD45RA阴性、CD28阳性、KLRG1阴性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28+ KLRG1- Helios-",
+        "CD45RA-CD28+KLRG1-Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_npnp_count",
+      "label_zh": "CD45RA阴性、CD28阳性、KLRG1阴性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28+ KLRG1- Helios+",
+        "CD45RA-CD28+KLRG1-Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_nppn_count",
+      "label_zh": "CD45RA阴性、CD28阳性、KLRG1阳性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28+ KLRG1+ Helios-",
+        "CD45RA-CD28+KLRG1+Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_nppp_count",
+      "label_zh": "CD45RA阴性、CD28阳性、KLRG1阳性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA- CD28+ KLRG1+ Helios+",
+        "CD45RA-CD28+KLRG1+Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_pnnn_count",
+      "label_zh": "CD45RA阳性、CD28阴性、KLRG1阴性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28- KLRG1- Helios-",
+        "CD45RA+CD28-KLRG1-Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_pnnp_count",
+      "label_zh": "CD45RA阳性、CD28阴性、KLRG1阴性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28- KLRG1- Helios+",
+        "CD45RA+CD28-KLRG1-Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_pnpn_count",
+      "label_zh": "CD45RA阳性、CD28阴性、KLRG1阳性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28- KLRG1+ Helios-",
+        "CD45RA+CD28-KLRG1+Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_pnpp_count",
+      "label_zh": "CD45RA阳性、CD28阴性、KLRG1阳性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28- KLRG1+ Helios+",
+        "CD45RA+CD28-KLRG1+Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_ppnn_count",
+      "label_zh": "CD45RA阳性、CD28阳性、KLRG1阴性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28+ KLRG1- Helios-",
+        "CD45RA+CD28+KLRG1-Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_ppnp_count",
+      "label_zh": "CD45RA阳性、CD28阳性、KLRG1阴性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28+ KLRG1- Helios+",
+        "CD45RA+CD28+KLRG1-Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_pppn_count",
+      "label_zh": "CD45RA阳性、CD28阳性、KLRG1阳性、Helios阴性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28+ KLRG1+ Helios-",
+        "CD45RA+CD28+KLRG1+Helios-"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "cd8_pppp_count",
+      "label_zh": "CD45RA阳性、CD28阳性、KLRG1阳性、Helios阳性细胞事件数",
+      "aliases": [
+        "CD45RA+ CD28+ KLRG1+ Helios+",
+        "CD45RA+CD28+KLRG1+Helios+"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1000000000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一未刺激样本、活单细胞淋巴细胞中的 CD3+ CD8+ T 细胞，四项均已由实验室判定阴阳性；单位 1 指无量纲整数事件数，不接受比例或浓度。零也须显式填写。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "年龄",
+        "Age"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1
+      },
+      "range": [
+        0,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "note_zh": "可选上下文；不改变分群。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "Sex"
+      ],
+      "required": false,
+      "from": "profile",
+      "note_zh": "可选上下文；不改变分群。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "total_cd8_count",
+      "label_zh": "全部已完成联合表型判定的 CD8+ 细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_a_count",
+      "label_zh": "A 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_a_percent",
+      "label_zh": "A 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_b_count",
+      "label_zh": "B 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_b_percent",
+      "label_zh": "B 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_c_count",
+      "label_zh": "C 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_c_percent",
+      "label_zh": "C 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_d_count",
+      "label_zh": "D 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_d_percent",
+      "label_zh": "D 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_e_count",
+      "label_zh": "E 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_e_percent",
+      "label_zh": "E 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_f_count",
+      "label_zh": "F 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_f_percent",
+      "label_zh": "F 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_g_count",
+      "label_zh": "G 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_g_percent",
+      "label_zh": "G 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_h_count",
+      "label_zh": "H 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_h_percent",
+      "label_zh": "H 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "population_i_count",
+      "label_zh": "I 亚群细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "population_i_percent",
+      "label_zh": "I 亚群占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    },
+    {
+      "key": "unclassified_count",
+      "label_zh": "未分类细胞事件数",
+      "unit": "1"
+    },
+    {
+      "key": "unclassified_percent",
+      "label_zh": "未分类占全部 CD8+ 细胞比例",
+      "unit": "%",
+      "note_zh": "分母包含未分类事件；不是占父门比例或临床正常范围。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对正文图 1–5、补图 1–7 和补表 1–2。图 1、图 5 提供完整定性分群；补图 1c 提供 81 个细分群体的平均百分比和计数，但未提供可配对的个人总计数；补图 4、5 印出父门百分比，未印最终 A–I 的完整输入与输出。图 5 是组均值与倍数，不能复现个人分群比例。原始数据按请求提供，没有公开可执行代码。测试核对定性表型、印出计数的路由及输入安全，不宣称数值实例已复现。"
+  }
+}
