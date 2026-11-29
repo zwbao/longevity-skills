@@ -1,0 +1,185 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "kfre-four-variable",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "肾脏"
+  ],
+  "topic": [
+    "organ_aging"
+  ],
+  "blurb_zh": "用年龄、性别、eGFR 和尿白蛋白/肌酐比估计已确诊慢性肾病患者的 2 年及 5 年肾衰竭风险，区分北美与非北美校准。",
+  "intents": [
+    "kidney_function",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体多队列验证；补充附录 2 完整印出四变量 KFRE 的系数、中心值及地区基线生存率，可计算个人风险，但缺少个人输入—预测值示例。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1001/jama.2015.18202",
+    "title": "Multinational Assessment of Accuracy of Equations for Predicting Risk of Kidney Failure: A Meta-analysis.",
+    "title_zh": "预测肾衰竭风险方程准确性的跨国评估：荟萃分析",
+    "journal": "JAMA",
+    "year": 2016,
+    "authors": "Tangri 等",
+    "article_url": "https://jamanetwork.com/journals/jama/fullarticle/2481005",
+    "supplements": [
+      {
+        "label": "Supplement：eAppendices 1–4、eTables 1–10、eFigures 1–11；公式见 PDF 第 9 页 eAppendix 2",
+        "url": "https://cdn.jamanetwork.com/ama/content_public/journal/jama/934847/joi150162supp1_prod.pdf"
+      }
+    ],
+    "card_notes": [
+      "只实现 eAppendix 2 加粗推荐的四变量原始方程（北美）和非北美校准方程；不实现六变量、八变量、pooled 或北美再校准版本。",
+      "研究使用 CKD-EPI 2009 肌酐 eGFR；不从肌酐重算，不自动接受 CKD-EPI 2021 或方法未知的 eGFR。",
+      "原始文章于 2016-01-25 更正版本；以期刊当前正文及其 44 页补充附件为依据。论文未链接可下载的分析代码或个体数据。",
+      "未找到完整个人输入及其预测概率的印出示例；Table 2 的相对危险度测试不能验证绝对风险，因此保持 draft。"
+    ],
+    "summary_zh": "这项研究在多个国家的慢性肾病人群中发现，既有肾衰竭风险方程能较好地区分后续结局，而部分地区需要重新校准。个人报告只按年龄、性别和肾脏化验估计指定时间内接受透析或肾移植的风险及输入情景变化，不判断是否患病或何时需要治疗。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "egfr_ml_min_1_73m2",
+      "label_zh": "估算肾小球滤过率",
+      "aliases": [
+        "eGFR",
+        "estimated glomerular filtration rate",
+        "肾小球滤过率估计值",
+        "估计肾小球滤过率",
+        "CKD-EPI eGFR"
+      ],
+      "unit": "mL/min/1.73m²",
+      "range": [
+        0.01,
+        60
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "必须为按 1.73 m² 标准化的 CKD-EPI 2009 肌酐 eGFR；不能用 mL/min 的未标准化清除率。程序另行严格要求 <60，上端 60 不纳入。"
+    },
+    {
+      "key": "uacr_mg_g",
+      "label_zh": "尿白蛋白/肌酐比",
+      "aliases": [
+        "UACR",
+        "ACR",
+        "uACR",
+        "urine albumin-to-creatinine ratio",
+        "albumin/creatinine ratio",
+        "尿白蛋白肌酐比",
+        "尿微量白蛋白/肌酐",
+        "尿微量白蛋白肌酐比",
+        "尿微量白蛋白/肌酐比值",
+        "尿白蛋白/肌酐比值",
+        "尿微量白蛋白/尿肌酐"
+      ],
+      "unit": "mg/g",
+      "accept": {
+        "mg/mmol": 8.84
+      },
+      "range": [
+        0.01,
+        30000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "必须是正的尿白蛋白/肌酐比，不能以尿白蛋白浓度、总蛋白/肌酐比或试纸分档替代。mg/mmol 乘 8.84 转成 mg/g；未检出或小于检出限的值不可当作 0。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "age",
+        "年龄"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "本实现限定成人；18–120 为输入合理性检查，不是论文宣称的完整验证年龄范围。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "按论文男性=1、女性=0；接受 male/m/男 与 female/f/女。"
+    },
+    {
+      "key": "region",
+      "label_zh": "适用地区",
+      "required": true,
+      "from": "argument",
+      "flag": "--region",
+      "note_zh": "仅 north-america 或 non-north-america；按适用医疗地区选择，不按族裔或语言推断。"
+    },
+    {
+      "key": "eligible",
+      "label_zh": "适用人群确认",
+      "required": true,
+      "from": "argument",
+      "flag": "--eligible",
+      "note_zh": "仅 yes：已有 CKD G3–G5 诊断且尚未透析或肾移植；未确认或不适用则不计算。"
+    },
+    {
+      "key": "egfr_method",
+      "label_zh": "eGFR 计算方法",
+      "required": true,
+      "from": "argument",
+      "flag": "--egfr-method",
+      "note_zh": "仅 ckd-epi-2009；应核对化验报告方法，不能猜测。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "kidney_failure_2y_pct",
+      "label_zh": "2 年透析或肾移植风险估计",
+      "unit": "%"
+    },
+    {
+      "key": "kidney_failure_5y_pct",
+      "label_zh": "5 年透析或肾移植风险估计",
+      "unit": "%"
+    },
+    {
+      "key": "calibration",
+      "label_zh": "采用的地区校准",
+      "unit": ""
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对 JAMA 当前全文 Tables 1–2、Figures 1–4，以及全部 44 页 Supplement（eAppendices 1–4、eTables 1–10、eFigures 1–11）。eAppendix 2 第 9 页印出全部四变量公式常数，但没有完整个人输入—预测概率示例；第 11 页是未公开个体数据的分组平均风险，Figure 4 是性别取群体均值的中心化基线图，不能作为个人示例。Table 2 的 HR 可由系数复现，仍不足以验证绝对风险；未拟合或反推任何常数。"
+  }
+}
