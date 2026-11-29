@@ -1,0 +1,238 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "diabetes-transfer-relative-odds",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "代谢与糖尿病"
+  ],
+  "topic": [
+    "body_weight_metabolism",
+    "organ_aging",
+    "tobacco_alcohol"
+  ],
+  "blurb_zh": "用年龄、吸烟等比较糖尿病人群自报疼痛或视力问题的相对优势。",
+  "intents": [
+    "lab_meaning",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "补充表S11–S12提供分组OR，可按个人年龄、性别、吸烟等计算同一模型下的条件相对优势比；预印本保持draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.11.24.26368865",
+    "title": "Improving Prediction of Patient-Reported Health Outcomes Among Older Adults With Diabetes Across Diverse Populations Through Transfer Learning",
+    "title_zh": "迁移学习预测糖尿病老年人的自报健康结局",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Wang 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368865v1",
+    "supplements": [
+      {
+        "label": "Supplementary Material，Tables S1–S12（使用S11–S12）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/11/25/2026.11.24.26368865/DC1/embed/media-1.pdf?download=true"
+      }
+    ],
+    "code_url": "https://github.com/Xuzhi-Wang/Diabetes-Transfer-Learning",
+    "card_notes": [
+      "预印本，未经同行评审；2026年11月25日发布v1。",
+      "只计算同一目标分组、其余协变量相同的条件优势比。完整个人预测实例和截距未发布，单项OR核对不等于个人模型验证。",
+      "仅使用S11–S12公布的OR；不复训模型，不重现论文AUC。作者的模型推断脚本与性能评估脚本对惩罚参数的设置存在差异，详见references/claims.md。"
+    ],
+    "summary_zh": "这项研究在患糖尿病的老年人群中发现，借用其他人群的信息可能改善对自报健康问题的预测，改善程度随人群而异。个人报告只比较同一分组模型下两份资料在年龄、性别和吸烟等方面差异对应的条件相对优势，不计算绝对患病概率或干预收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "age_years",
+      "label_zh": "年龄（岁）",
+      "aliases": [
+        "age",
+        "Age",
+        "年龄",
+        "实足年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "range": [
+        55,
+        110
+      ],
+      "required": true,
+      "from": "measurements",
+      "flag": "--age",
+      "note_zh": "55岁下限来自Gateway入选条件；本技能保守统一限55岁以上，110岁为输入防错上限而非已验证年龄上限。"
+    },
+    {
+      "key": "female",
+      "label_zh": "女性编码",
+      "aliases": [
+        "Female",
+        "女性",
+        "女性编码"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "flag": "--sex",
+      "note_zh": "论文二元性别编码：男0、女1；CSV只接受整数。"
+    },
+    {
+      "key": "smoking_status",
+      "label_zh": "吸烟状态",
+      "aliases": [
+        "Smoking status",
+        "quit_smoking",
+        "吸烟",
+        "吸烟情况"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0目前、1既往、2从不；Gateway把目前和既往归为Ever Smoked。"
+    },
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "BMI（kg/m²）",
+      "aliases": [
+        "BMI",
+        "bmi",
+        "体质指数",
+        "身体质量指数"
+      ],
+      "unit": "kg/m^2",
+      "range": [
+        10,
+        80
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅HRS四个分组必填；Gateway不接受。"
+    },
+    {
+      "key": "education",
+      "label_zh": "教育程度",
+      "aliases": [
+        "Education",
+        "教育",
+        "学历"
+      ],
+      "unit": "1",
+      "range": [
+        1,
+        5
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅HRS必填：1未高中毕业，2 GED，3高中毕业，4部分大学，5大学及以上；不可自动换算中国学历。"
+    },
+    {
+      "key": "model",
+      "label_zh": "目标分组模型",
+      "required": true,
+      "from": "argument",
+      "flag": "--model",
+      "note_zh": "gateway-charls/hrs/klosa/lasi/mhas/haalsi/share/elsa 或 hrs-black/hispanic/other/white；前缀不可省略。"
+    },
+    {
+      "key": "reference",
+      "label_zh": "明确的比较资料CSV",
+      "required": true,
+      "from": "argument",
+      "flag": "--reference",
+      "note_zh": "与当前资料相同列及适用输入；模型其余协变量假定两者相同。"
+    },
+    {
+      "key": "diabetes",
+      "label_zh": "已确诊糖尿病",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--diabetes",
+      "note_zh": "确认已确诊填1；不估计新发糖尿病。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "relative_odds_ratio",
+      "label_zh": "当前资料相对比较资料的条件优势比",
+      "unit": "1"
+    },
+    {
+      "key": "log_odds_difference",
+      "label_zh": "对数优势差",
+      "unit": "1"
+    },
+    {
+      "key": "model",
+      "label_zh": "目标分组模型"
+    },
+    {
+      "key": "outcome",
+      "label_zh": "该模型的自报结局"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已核查正文11页、唯一补充PDF的S1–S12及公开代码。仅复现S11–S12单项单位/类别对比的OR，未找到完整个人输入对应的预测实例；没有可用截距及协方差，不能验证绝对概率或组合置信区间。",
+    "examples": [
+      {
+        "locator": "Supplementary Table S11, p9, CHARLS, OR column (single-term contrasts)",
+        "quote": "Age 0.987 0.972-0.995 Yes Female 1.643 1.373-2.281 Yes Ever Smoked 1.023 0.837-1.306 No",
+        "values": [
+          0.987,
+          1.643,
+          1.023
+        ],
+        "tolerance": "绝对误差1e-12，仅检验对已印出且舍入至三位的OR的单位对比运算，不宣称完整个人示例复现。",
+        "test": "tests/test_manifest.py::test_s11_charls_printed_single_terms"
+      },
+      {
+        "locator": "Supplementary Table S12, p10, White, OR column (single-term contrasts)",
+        "quote": "Smoking: Former 0.530 0.374-0.987 Yes Smoking: Never 0.471 0.333-0.877 Yes BMI 0.997 0.980-1.012 No",
+        "values": [
+          0.53,
+          0.471,
+          0.997
+        ],
+        "tolerance": "绝对误差1e-12；表中相对当前吸烟的类别OR，以及BMI每kg/m²的OR。测试锚点不是论文患者。",
+        "test": "tests/test_manifest.py::test_s12_white_printed_single_terms"
+      }
+    ]
+  }
+}
