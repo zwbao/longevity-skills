@@ -1,0 +1,292 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "mcsa-ptau217-risk-lookup",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "认知",
+    "痴呆",
+    "血浆标志物"
+  ],
+  "topic": [
+    "brain_cognition",
+    "genetics"
+  ],
+  "blurb_zh": "按血浆p-tau217、年龄、性别及APOE ε4查5年和10年认知进展风险，仅支持原表印出的36组组合。",
+  "intents": [
+    "cognition_dementia",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体队列的eTable 7完整印出36组个人输入对应的风险和置信区间，严格查表可逐格复现；不重建连续模型。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1001/jamaneurol.2026.4292",
+    "title": "Absolute Risk of Progression to Cognitive Impairment Based on Plasma Phosphorylated Tau 217, Age, Sex, and APOE ε4.",
+    "title_zh": "基于血浆磷酸化tau217、年龄、性别和APOE ε4的认知受损进展绝对风险",
+    "journal": "JAMA Neurology",
+    "year": 2026,
+    "authors": "Algeciras-Schimnich 等",
+    "article_url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2856722",
+    "supplements": [
+      {
+        "label": "Supplement 1: eMethods、eTables 1–10、eFigures 1–9；使用eTable 7，PDF第14页",
+        "url": "https://cdn.jamanetwork.com/ama/content_public/journal/neur/0/noi260079supp1_prod_1794234212.15845.pdf"
+      },
+      {
+        "label": "Supplement 2: Nonauthor collaborators",
+        "url": "https://cdn.jamanetwork.com/ama/content_public/journal/neur/0/noi260079supp2_prod_1794234212.17345.pdf"
+      },
+      {
+        "label": "Supplement 3: Data sharing statement",
+        "url": "https://cdn.jamanetwork.com/ama/content_public/journal/neur/0/noi260079supp3_prod_1794234212.17845.pdf"
+      }
+    ],
+    "card_notes": [
+      "全文及三个补充PDF已于2026-11-30读取；补充文件需从文章页获取有效签名链接。仅转录eTable 7数值，原始PDF未收入仓库。",
+      "这是eTable 7严格查表版：年龄65/75/85岁，浓度0.072/0.124/0.324 pg/mL。未重建连续多状态方程，未实现p-tau217/Aβ42比值模型。",
+      "作者在线工具为https://rtools.mayo.edu/CACR/，不是公开源码仓库；本实现不依赖该服务。原始数据需按Supplement 3申请。"
+    ],
+    "summary_zh": "这项人群队列研究发现，在认知未受损的老年人中，较高的血浆磷酸化tau水平和较大年龄与后续认知受损风险升高相关。个人报告只按原表列出的检测值、年龄、性别和遗传状态匹配认知进展风险及其置信区间，不估算未列出的组合或干预获益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      60,
+      90
+    ],
+    "note_zh": "MCSA认知未受损者，绝对风险仅源于Olmsted County人群；本查表进一步限制为65、75、85岁及三种印出浓度。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "ptau217_pg_ml",
+      "label_zh": "血浆磷酸化tau217",
+      "unit": "pg/mL",
+      "range": [
+        0.05,
+        1.16
+      ],
+      "aliases": [
+        "p-tau217",
+        "plasma p-tau217",
+        "P-tau217",
+        "血浆p-tau217",
+        "磷酸化Tau217",
+        "血浆磷酸化Tau蛋白217"
+      ],
+      "accept": {
+        "ng/L": 1,
+        "ng/mL": 1000
+      },
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "Fujirebio Lumipulse G1200、G p-tau217 plasma RUO version 2。范围为MCSA观察范围；查表仅接受0.072、0.124、0.324 pg/mL，不取整或插值。"
+    },
+    {
+      "key": "apoe_e4_carrier",
+      "label_zh": "APOE ε4携带状态",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "APOE ε4 carrier",
+        "APOE e4 carrier",
+        "APOE ε4携带者",
+        "ε4携带状态"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=不携带；1=携带至少一个ε4等位基因。不是等位基因个数；未知不能填0。"
+    },
+    {
+      "key": "cognitively_unimpaired",
+      "label_zh": "采血时认知未受损已确认",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "cognitively unimpaired",
+        "CU",
+        "认知未受损"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "适用性确认，必须为1；0或未知不出结果。按临床评估确认，不能仅凭无主诉或单次问卷推定。"
+    },
+    {
+      "key": "lumipulse_ruo_v2",
+      "label_zh": "Lumipulse RUO v2平台已确认",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "Fujirebio Lumipulse RUO v2 confirmed",
+        "Lumipulse RUO v2已确认"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "适用性确认，必须为1：Fujirebio Lumipulse G1200、G p-tau217 plasma RUO version 2；其他平台或版本不能代入。"
+    },
+    {
+      "key": "age",
+      "label_zh": "采血时年龄",
+      "unit": "a",
+      "range": [
+        60,
+        90
+      ],
+      "aliases": [
+        "age",
+        "年龄",
+        "年龄（岁）",
+        "baseline age"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "源队列纳入60–90岁，查表仅接受65、75、85岁，不能把其他年龄取整。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "论文性别分组",
+      "aliases": [
+        "sex",
+        "性别"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female或male，按论文女性/男性分组。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "mci_5y_pct",
+      "label_zh": "5年内发生轻度认知障碍（MCI）的表列风险",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "mci_5y_pct_ci_low",
+      "label_zh": "5年内发生轻度认知障碍（MCI）的95%置信区间下端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "mci_5y_pct_ci_high",
+      "label_zh": "5年内发生轻度认知障碍（MCI）的95%置信区间上端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "dementia_5y_pct",
+      "label_zh": "5年内发生全因痴呆的表列风险",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "dementia_5y_pct_ci_low",
+      "label_zh": "5年内发生全因痴呆的95%置信区间下端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "dementia_5y_pct_ci_high",
+      "label_zh": "5年内发生全因痴呆的95%置信区间上端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "mci_10y_pct",
+      "label_zh": "10年内发生轻度认知障碍（MCI）的表列风险",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "mci_10y_pct_ci_low",
+      "label_zh": "10年内发生轻度认知障碍（MCI）的95%置信区间下端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "mci_10y_pct_ci_high",
+      "label_zh": "10年内发生轻度认知障碍（MCI）的95%置信区间上端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "dementia_10y_pct",
+      "label_zh": "10年内发生全因痴呆的表列风险",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "dementia_10y_pct_ci_low",
+      "label_zh": "10年内发生全因痴呆的95%置信区间下端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    },
+    {
+      "key": "dementia_10y_pct_ci_high",
+      "label_zh": "10年内发生全因痴呆的95%置信区间上端",
+      "unit": "%",
+      "note_zh": "原表整数按数字输出；原表<0.5保留为字符串\"<0.5\"，不可当作0或0.5。"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Supplement 1, eTable 7, PDF p.14, Female ε4−, p-tau217 0.324 pg/mL, age 75; columns 5-year MCI, 5-year dementia, 10-year MCI, 10-year dementia",
+        "quote": "Female ε4− 0.324 75 16 (12, 21) 4 (2, 6) 35 (26, 43) 16 (9, 23)",
+        "values": [
+          16,
+          12,
+          21,
+          4,
+          2,
+          6,
+          35,
+          26,
+          43,
+          9,
+          23
+        ],
+        "tolerance": "严格等于原表印出值；查表无数值拟合。另测试全部36行的144个风险值，保留<0.5界限。",
+        "test": "tests/test_manifest.py::test_etable7_female_noncarrier_75_high"
+      }
+    ]
+  }
+}
