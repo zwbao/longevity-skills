@@ -1,0 +1,183 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "angptl8-concentration-context",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human",
+    "mouse",
+    "cell_line"
+  ],
+  "evidence": "animal",
+  "domains": [
+    "ANGPTL8",
+    "脂肪衰老"
+  ],
+  "topic": [
+    "biological_age",
+    "body_weight_metabolism",
+    "aging_biology"
+  ],
+  "blurb_zh": "用自己的 ANGPTL8 血液浓度，探索性比较论文约略参考位置；不预测年龄或死亡概率。",
+  "intents": [
+    "proteomic_organ_age"
+  ],
+  "triage": {
+    "reason_zh": "人体部分印出约 250 pg/mL 的偏依赖效应增强位置，可用个人绝对浓度作探索性比较；非临床验证切点，未复现个人算例，验证暂为 draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1111/acel.70671",
+    "title": "An ANGPTL8-AKT2-mTOR Axis Drives Adipose Senescence and Aging-Related Functional Decline.",
+    "title_zh": "ANGPTL8–AKT2–mTOR 轴驱动脂肪衰老及年龄相关功能下降",
+    "journal": "Aging Cell",
+    "year": 2026,
+    "authors": "He 等",
+    "article_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/acel.70671",
+    "supplements": [
+      {
+        "label": "FigureS1",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0001-FigureS1.tif"
+      },
+      {
+        "label": "FigureS2",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0002-FigureS2.pdf"
+      },
+      {
+        "label": "FigureS3",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0003-FigureS3.pdf"
+      },
+      {
+        "label": "FigureS4",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0004-FigureS4.pdf"
+      },
+      {
+        "label": "FigureS5",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0005-FigureS5.pdf"
+      },
+      {
+        "label": "TableS1",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0006-TableS1.xlsx"
+      },
+      {
+        "label": "TableS2",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0007-TableS2.docx"
+      },
+      {
+        "label": "TableS3",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0008-TableS3.xlsx"
+      },
+      {
+        "label": "TableS4",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0009-TableS4.xlsx"
+      },
+      {
+        "label": "TableS5",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0010-TableS5.xlsx"
+      },
+      {
+        "label": "TableS6",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70671&file=acel70671-sup-0011-TableS6.docx"
+      }
+    ],
+    "summary_zh": "这项研究结合人体观察、小鼠和细胞实验，发现血液中的 ANGPTL8 与衰老相关，并在小鼠和脂肪细胞中揭示其促进衰老的信号通路。个人报告只比较你的该蛋白浓度与研究描述的约略参考位置，不计算生物年龄、死亡概率或改变浓度的获益。",
+    "summary_status": "draft",
+    "card_notes": [
+      "本报告中的血管生成素样蛋白特指 ANGPTL8；人体结果为观察性关联。",
+      "已核查补充图 S1–S5、表 S1–S6；论文未提供公开代码链接，补充材料不足以独立重建完整生物年龄和死亡概率模型。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "validation": {
+    "status": "draft",
+    "gap_zh": "正文 Results 3.1 和图 2D 印出约 250 pg/mL 的效应增强位置；表 S3 与正文有参与者浓度及完整模型年龄，但未印出本浓度位置比较的个人分档输出。已核查全文、图 S1–S5、表 S1–S6（含 S5 全部七个工作表）及所引转录组数据记录。S5 有 MLP 权重/偏置，却缺输入行名映射、预处理/缩放参数，XGB 仅有超参数而无树结构，未复现年龄或死亡概率示例；浓度回显和位置比较的接口测试不算模型复现。"
+  },
+  "inputs": [
+    {
+      "key": "angptl8_pg_ml",
+      "label_zh": "血管生成素样蛋白8",
+      "aliases": [
+        "ANGPTL8",
+        "Angiopoietin-like protein 8",
+        "Angiopoietin like protein 8",
+        "血管生成素样蛋白-8",
+        "血清ANGPTL8",
+        "Serum ANGPTL8",
+        "Circulating ANGPTL8"
+      ],
+      "unit": "pg/mL",
+      "accept": {
+        "ng/mL": 1000,
+        "ng/L": 1
+      },
+      "range": [
+        0,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 ANGPTL8 绝对质量浓度，不能输入复合物浓度、NPX/RFU 或表达量。范围为软件防录入错误，不是正常值或论文适用范围；人体检测平台可比性未确认。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄上下文",
+      "aliases": [
+        "年龄",
+        "Age"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "成人软件合理范围；只提示与研究总体23–98岁范围的差异，不改变比较结果。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别上下文",
+      "aliases": [
+        "性别",
+        "Sex"
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "male/female/男/女，可省略，不参与计算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "angptl8_pg_ml",
+      "label_zh": "换算后的ANGPTL8浓度",
+      "unit": "pg/mL"
+    },
+    {
+      "key": "reference_pg_ml",
+      "label_zh": "论文约略参考位置",
+      "unit": "pg/mL",
+      "note_zh": "约略位置，不是精确临床切点。"
+    },
+    {
+      "key": "reference_position",
+      "label_zh": "相对约略参考位置",
+      "note_zh": "below/at_reference/above 仅表示数值比较；不是风险类别。"
+    }
+  ]
+}
