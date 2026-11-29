@@ -1,0 +1,216 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "clinicalage-gap-category",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "method",
+  "domains": [
+    "生物年龄",
+    "电子病历"
+  ],
+  "topic": [
+    "biological_age"
+  ],
+  "blurb_zh": "将已有 ClinicalAge 年龄值或差值按实际年龄节点分为四组，仅支持40、45、50、55、60、65岁。",
+  "intents": [
+    "biological_age"
+  ],
+  "triage": {
+    "reason_zh": "正文定义四组闭开区间，附表23印出六个年龄节点的全部切点，可对已有ClinicalAge结果离线分档；不生成原模型年龄。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.landig.2026.101060",
+    "title": "ClinicalAge, a framework for modelling ageing trajectories from longitudinal electronic health records in the UK: a model development and validation study.",
+    "title_zh": "ClinicalAge：用英国纵向电子健康记录建模衰老轨迹的开发与验证研究",
+    "journal": "The Lancet Digital Health",
+    "year": 2026,
+    "authors": "Lian 等",
+    "article_url": "https://ora.ox.ac.uk/objects/uuid:40645978-acd3-4e8b-ac66-11bbfd0c450a",
+    "supplements": [
+      {
+        "label": "Supplementary appendix，附表23（第67页）",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S258975002600083X-mmc1.pdf"
+      }
+    ],
+    "code_url": "https://github.com/SereneLian/ClinicalAge",
+    "card_notes": [
+      "本技能仅复现附表23的切点查表及分档，不复现从电子病历生成ClinicalAge的模型；作者未公开原模型权重和词表。",
+      "按正式PDF、出版社API及Crossref采用2026年在线发表年份；所给PubMed的2027年与这些原始来源不一致，尚无已核实的卷期年份。"
+    ],
+    "summary_zh": "这项研究在人类英国队列中开发并验证了基于纵向电子病历的衰老指标，发现其与身体功能、疾病发生和死亡有关。个人报告只将已有的该指标年龄值或差值按对应年龄节点分档，不从病历估算年龄或计算个人疾病风险。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      40,
+      65
+    ],
+    "note_zh": "CPRD Aurum轨迹队列；仅40、45、50、55、60、65岁六个节点，男女合并。原模型只使用截至该节点的纵向病历；不对中间年龄插值，也没有中国人群校准。"
+  },
+  "inputs_status": "verified",
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Appendix Table 23, p 67 (PDF page 68), threshold cells; Methods p 5 for inclusive upper endpoints",
+        "quote": "Threshold               40         45        50        55      60       65\nGroup 1 and 2:\nMean-std             -2.634    -2.773    -2.799    -2.888   -2.892   -2.776\nGroup 2 and 3:\nMean                 -1.891    -1.921    -1.803    -1.726   -1.526   -1.273\nGroup 3 and 4:\nMean+std             -1.148    -1.069    -0.806    -0.564    -0.16    0.23",
+        "values": [
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          -2.634,
+          -2.773,
+          -2.799,
+          -2.888,
+          -2.892,
+          -2.776,
+          -1.891,
+          -1.921,
+          -1.803,
+          -1.726,
+          -1.526,
+          -1.273,
+          -1.148,
+          -1.069,
+          -0.806,
+          -0.564,
+          -0.16,
+          0.23
+        ],
+        "tolerance": "Exact equality to the printed lookup cells. This validates the age-specific threshold lookup and defined boundaries, not the unavailable EHR model or its unrounded cohort assignments.",
+        "test": "tests/test_manifest.py::test_appendix_table_23_printed_lookup"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "key": "clinicalage_years",
+      "label_zh": "ClinicalAge年龄值",
+      "aliases": [
+        "ClinicalAge",
+        "Clinical age",
+        "ClinicalAge 年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1,
+        "岁": 1
+      },
+      "range": [
+        0,
+        150
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "与差值二选一，仅接受Lian等本文原模型的年龄值。0–150岁为录入核对范围，不是论文适用范围；不可用PhenoAge、KDM或其他时钟替代。"
+    },
+    {
+      "key": "clinicalage_gap_years",
+      "label_zh": "ClinicalAge差值",
+      "aliases": [
+        "ClinicalAge gap",
+        "ClinicalAge Gap",
+        "ClinicalAge年龄差"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1,
+        "岁": 1
+      },
+      "range": [
+        -40,
+        100
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "与年龄值二选一；原模型ClinicalAge减去同次实际年龄，不能用其他时钟差值或自行残差化的分数。范围仅用于排查录入错误。"
+    },
+    {
+      "key": "age_years",
+      "label_zh": "该次模型结果对应的实际年龄",
+      "aliases": [
+        "Chronological age",
+        "实际年龄",
+        "实足年龄"
+      ],
+      "unit": "a",
+      "range": [
+        40,
+        65
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "仅接受40、45、50、55、60、65；不取整、不插值。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别上下文",
+      "aliases": [
+        "Sex",
+        "性别"
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "male/female/男/女/other/unknown；不参与分档，使用男女合并切点。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "clinicalage_years",
+      "label_zh": "已有ClinicalAge年龄值（或由已有差值还原）",
+      "unit": "a"
+    },
+    {
+      "key": "clinicalage_gap_years",
+      "label_zh": "ClinicalAge减去实际年龄",
+      "unit": "a"
+    },
+    {
+      "key": "clinicalage_group",
+      "label_zh": "ClinicalAge四组编号",
+      "unit": "1",
+      "note_zh": "编号1至4；非四分位数，不是诊断或个人风险等级。"
+    },
+    {
+      "key": "clinicalage_group_label",
+      "label_zh": "ClinicalAge分组名称"
+    },
+    {
+      "key": "lower_cutoff_years",
+      "label_zh": "第一与第二组之间切点（均值减标准差）",
+      "unit": "a"
+    },
+    {
+      "key": "mean_cutoff_years",
+      "label_zh": "第二与第三组之间切点（均值）",
+      "unit": "a"
+    },
+    {
+      "key": "upper_cutoff_years",
+      "label_zh": "第三与第四组之间切点（均值加标准差）",
+      "unit": "a"
+    }
+  ]
+}
