@@ -1,0 +1,90 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "inflammatory-burden-index",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human", "mouse"],
+  "evidence": "cross_sectional",
+  "domains": ["临床年龄与可穿戴"],
+  "topic": ["aging_biology", "musculoskeletal_frailty"],
+  "blurb_zh": "用C反应蛋白和血常规的两种细胞计数计算炎症负担指数及探索性分层。",
+  "intents": ["lab_meaning"],
+  "triage": {
+    "reason_zh": "人体横断面研究印出IBI公式、CRP单位及探索性切点，可由个人常规化验计算；未找到完整个人输入与输出示例，保留草稿验证状态。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41514-026-00459-6",
+    "title": "Programmatic adaptive failure in myeloid cells: a hypothesis-generating framework linking frailty to accelerated epigenetic aging",
+    "title_zh": "髓系细胞程序性适应失败：连接衰弱与表观遗传衰老的探索性框架",
+    "journal": "npj Aging",
+    "year": 2026,
+    "authors": "Wang 等",
+    "article_url": "https://www.nature.com/articles/s41514-026-00459-6",
+    "supplements": [{
+      "label": "Supplementary Information（Fig. S1–S8、File S1）",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00459-6/MediaObjects/41514_2026_459_MOESM1_ESM.pdf"
+    }],
+    "card_notes": [
+      "仅实现正文 IBI 公式和补充图 S4 的分层；CRP 按正文明确标注的 mg/L 使用。",
+      "切点推导的原始数据单位尺度尚未核实；分组仅按论文印刷定义复述，不能视为已验证的个人判定。",
+      "未发现完整个人计算示例，验证状态为 draft；作者分析代码需向通讯作者索取，FIRE-AI 网页不等于公开源代码。",
+      "未实现 B3 基因分数、FI、DunedinPACE 或网络药理推荐。"
+    ],
+    "summary_zh": "这项研究在人群横断面数据中发现衰弱、全身炎症与表观遗传衰老相关，并结合遗传分析及人和小鼠的转录组数据提出髓系细胞适应失败的假说。个人报告只计算化验值对应的炎症负担指数及其探索性分层，不计算生物年龄、衰老速度或基因分数。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--biomarkers",
+    "measurements_header": ["marker", "value", "unit"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "crp_mg_l", "label_zh": "C反应蛋白",
+      "aliases": ["CRP", "C-reactive protein", "C反应蛋白测定", "C-反应蛋白", "超敏C反应蛋白", "hs-CRP", "hsCRP"],
+      "unit": "mg/L", "accept": {"mg/dL": 10, "μg/mL": 1},
+      "range": [0, 1000], "unit_required": true, "required": true, "from": "measurements",
+      "note_zh": "使用同一次采血的数值；mg/dL 必须换算成 mg/L。小于检出限的文本不能当作精确数值。"
+    },
+    {
+      "key": "neutrophils_10e9_l", "label_zh": "中性粒细胞计数",
+      "aliases": ["中性粒细胞绝对值", "中性粒细胞绝对计数", "NEUT#", "NEU#", "ANC", "Neutrophil count", "Absolute neutrophil count"],
+      "unit": "10^9/L", "accept": {"10^3/μL": 1, "/μL": 0.001},
+      "range": [0, 300], "unit_required": true, "required": true, "from": "measurements",
+      "note_zh": "需要绝对计数，不接受 NEUT% 或中性粒细胞百分比。"
+    },
+    {
+      "key": "lymphocytes_10e9_l", "label_zh": "淋巴细胞计数",
+      "aliases": ["淋巴细胞绝对值", "淋巴细胞绝对计数", "LYMPH#", "LYM#", "ALC", "Lymphocyte count", "Absolute lymphocyte count"],
+      "unit": "10^9/L", "accept": {"10^3/μL": 1, "/μL": 0.001},
+      "range": [0.001, 300], "unit_required": true, "required": true, "from": "measurements",
+      "note_zh": "需要大于零的绝对计数；不接受 LYMPH% 或淋巴细胞百分比。范围是输入检查范围，不是临床参考区间。"
+    },
+    {
+      "key": "age", "label_zh": "实足年龄", "unit": "a", "range": [0, 120],
+      "required": false, "from": "argument", "flag": "--age",
+      "note_zh": "可选，仅用于提示研究人群为50岁及以上成人，不参与公式。"
+    },
+    {
+      "key": "sex", "label_zh": "性别", "required": false, "from": "argument", "flag": "--sex",
+      "note_zh": "可选，男、女、其他、未知或对应英文；不参与公式。"
+    }
+  ],
+  "outputs": [
+    {"key": "nlr", "label_zh": "中性粒细胞与淋巴细胞比值", "unit": "1"},
+    {"key": "ibi_mg_l", "label_zh": "炎症负担指数", "unit": "mg/L", "note_zh": "CRP以mg/L计，乘以无量纲NLR；未作对数或Z分数变换。"},
+    {"key": "ibi_stratum", "label_zh": "按印刷单位定义的IBI探索性分组（未验证）", "note_zh": "low：IBI<1.496；high：IBI≥1.496。切点推导的原始单位尺度尚未核实，不能视为已验证的个人判定，也不是诊断或治疗阈值。"}
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对正文Methods的IBI公式、Table 1、完整补充文件Fig. S1–S8及File S1、作者FIRE-AI网页和GEO数据记录；未发现同一个人的CRP、中性粒细胞数、淋巴细胞数与对应IBI打印输出。正文和网页明确标mg/L，但群体汇总不一致，切点推导的原始单位尺度仍未核实；分析代码仅按需提供。边界及代数测试不算完整论文示例复现，分组仅按印刷定义复述。"
+  }
+}
