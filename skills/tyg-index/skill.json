@@ -1,0 +1,162 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "tyg-index",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "血糖与血脂"
+  ],
+  "topic": [
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用空腹血糖和甘油三酯计算 TyG 连续指数；原论文公式与切点尺度未对齐，暂不分档。",
+  "intents": [
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体研究印出两项常规化验的完整公式，可计算个人连续读数；原文切点尺度和个人算例尚未复现，保留为 A 类草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1089/met.2008.0034",
+    "title": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects.",
+    "title_zh": "空腹血糖与甘油三酯组成的 TyG 指数",
+    "journal": "Metabolic Syndrome and Related Disorders",
+    "year": 2008,
+    "authors": "Simental-Mendía 等",
+    "article_url": "https://doi.org/10.1089/met.2008.0034",
+    "supplements": [],
+    "card_notes": [
+      "仍在验证：按第 300 页印出的 ln(TG × FPG / 2) 计算；表格与 4.65 切点的尺度未能对齐，本报告不分档。",
+      "已读作者公开的六页全文；正文和可访问文章页未列补充材料或代码数据链接。未发现个人输入与输出算例。"
+    ],
+    "summary_zh": "这项研究在墨西哥成年人中发现，空腹血糖和甘油三酯组成的指数与反映胰岛素抵抗的另一项指标有关。个人报告只计算连续指数和输入情景下的变化，不判断是否患有胰岛素抵抗，也不计算患病概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      18,
+      65
+    ],
+    "note_zh": "墨西哥 Durango 表观健康成人，含正常糖耐量和新发现糖调节异常者；排除妊娠及糖尿病、肾病、恶性肿瘤等慢性病。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "fasting_glucose_mg_dl",
+      "label_zh": "空腹血糖",
+      "aliases": [
+        "FPG",
+        "FBG",
+        "GLU",
+        "空腹葡萄糖",
+        "空腹血浆葡萄糖",
+        "葡萄糖",
+        "fasting glucose",
+        "fasting plasma glucose"
+      ],
+      "unit": "mg/dL",
+      "accept": {
+        "mmol/L": 18.016,
+        "mg/L": 0.1
+      },
+      "molar_mass": 180.16,
+      "range": [
+        10,
+        1500
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "两项应来自同一次空腹采血；论文为隔夜空腹 10–12 小时。范围是防误填范围，不是健康或验证范围。"
+    },
+    {
+      "key": "triglycerides_mg_dl",
+      "label_zh": "甘油三酯",
+      "aliases": [
+        "TG",
+        "Trig",
+        "TRIG",
+        "triglyceride",
+        "triglycerides",
+        "fasting triglycerides",
+        "空腹甘油三酯",
+        "三酰甘油"
+      ],
+      "unit": "mg/dL",
+      "accept": {
+        "mmol/L": 88.57,
+        "mg/L": 0.1
+      },
+      "molar_mass": 885.7,
+      "range": [
+        5,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "需空腹采血；范围是软件防误填范围，不是论文验证范围。"
+    },
+    {
+      "key": "age_years",
+      "label_zh": "采样时年龄",
+      "aliases": [
+        "age",
+        "年龄"
+      ],
+      "unit": "a",
+      "range": [
+        0,
+        120
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "可选，只用于提示是否超出研究年龄，不进入指数。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "可选背景，不进入公式；接受 female、male、other、unknown。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "tyg_index",
+      "label_zh": "TyG 连续指数（原文括号）",
+      "unit": "score"
+    },
+    {
+      "key": "interpretation_status",
+      "label_zh": "解释状态",
+      "note_zh": "固定为 scale_unresolved_no_classification，表示尺度未核准、不分档。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已查作者公开全文第 299–304 页、Definitions、Table 1–2、Figure 1 及出版社可访问文章页，未列补充材料或代码数据。公式印为 ln(TG×FPG/2)，表格 TyG 约为 4–5，Figure 1 切点为 4.65；无个人输入输出算例。群体均值不能作为个人算例，也不足以确认括号应改成 ln(TG×FPG)/2。保留印刷公式的连续读数，不套用切点，不声称复现。"
+  }
+}
