@@ -1,0 +1,96 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "arm-leg-phase-locking",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cross_sectional",
+  "domains": ["步态", "臂腿协调", "衰弱"],
+  "topic": ["musculoskeletal_frailty", "physical_activity"],
+  "blurb_zh": "用已处理的摆臂角与对侧足俯仰角时序计算步行片段的臂腿协调值。",
+  "intents": ["frailty_mortality"],
+  "triage": {
+    "reason_zh": "人体研究正文5.2.4完整给出无拟合系数的Hilbert相位与PLV公式，可从个人已处理运动学时序计算片段协调值；不覆盖原始IMU重建或常模。",
+    "reviewed": true
+  },
+  "paper": {
+    "doi": "10.64898/2026.08.03.26359452",
+    "title": "Is Lower Limb Movement Enough? Quantifying Overground Arm Swing Kinematics and Coordination to Assess Ageing Decline in Older Adults",
+    "title_zh": "只测下肢够吗：用地面步行摆臂与臂腿协调评估老年功能变化",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Tan 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.08.03.26359452v1.full",
+    "supplements": [{
+      "label": "Appendix A，表A1–A4（全文PDF第31–33页，已核查）",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.08.03.26359452v1.full.pdf"
+    }],
+    "code_url": "https://github.com/kaizedi/arm-swing-imu",
+    "card_notes": [
+      "预印本，未经同行评审；本技能只实现正文5.2.4的片段PLV计算。",
+      "已核查全文、正文表及附录A1–A4；代码仓库克隆为空，研究腕部数据不公开。",
+      "未找到逐样本输入与对应PLV的印出数值示例；软件测试不等于复现作者的个人数据。",
+      "需已完成姿态重建、同步和直线步行分段的角度记录，普通腕表汇总不够。"
+    ],
+    "summary_zh": "这项研究在人的横断面步行记录中发现，臂腿协调与步态稳定性相关，并提供了摆臂之外的运动功能信息。个人报告只根据本人同步的摆臂角和对侧足俯仰角计算片段相位一致性，不给出疾病诊断、年龄排名或跌倒概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "runtime": "scientific",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["time_s", "arm_swing_rad", "foot_pitch_rad"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "time_s", "label_zh": "片段相对时间",
+      "aliases": ["Time", "时间戳", "Relative time"],
+      "unit": "s", "accept": {}, "range": [0, 3600],
+      "required": true, "from": "measurements",
+      "note_zh": "宽表每行一个时点，从0秒开始；同步等间隔100或200Hz。3600秒是文件合理性上限，不是研究阈值。"
+    },
+    {
+      "key": "arm_swing_rad", "label_zh": "摆臂角（弧度）",
+      "aliases": ["Arm Swing Angle", "Arm Swing Trajectory", "摆臂角度"],
+      "unit": "1", "accept": {}, "range": [-3.141592653589793, 3.141592653589793],
+      "required": true, "from": "measurements",
+      "note_zh": "数值必须是弧度，SI量纲为1；是相对行进矢状面的有符号前臂角，不是原始腕部pitch或瞬时相位。CSV使用带单位后缀的key作为表头。"
+    },
+    {
+      "key": "foot_pitch_rad", "label_zh": "对侧足俯仰角（弧度）",
+      "aliases": ["Contralateral foot pitch", "Foot pitch", "对侧足部俯仰角"],
+      "unit": "1", "accept": {}, "range": [-3.141592653589793, 3.141592653589793],
+      "required": true, "from": "measurements",
+      "note_zh": "数值必须是弧度，SI量纲为1；左臂配右足或右臂配左足，与摆臂角同步，不能用同侧足或已经算好的相位替代。"
+    },
+    {
+      "key": "age", "label_zh": "年龄", "aliases": ["Age", "实足年龄"],
+      "unit": "a", "accept": {}, "range": [18, 120],
+      "required": false, "from": "argument", "flag": "--age",
+      "note_zh": "可选背景，不进入公式；18–120是成人输入范围，不是经验证的年龄常模范围。"
+    },
+    {
+      "key": "sex", "label_zh": "性别", "required": false, "from": "argument", "flag": "--sex",
+      "note_zh": "可选male/female/男/女，仅为背景，不参与计算。"
+    },
+    {
+      "key": "protocol", "label_zh": "已核实的时序来源",
+      "required": true, "from": "argument", "flag": "--protocol",
+      "note_zh": "核实同步、对侧配对、已处理角度和单个连续直线步行片段后填写processed-contralateral-straight-bout。不能自动假定。"
+    }
+  ],
+  "outputs": [
+    {"key": "arm_leg_plv", "label_zh": "该片段臂腿相位锁定值", "unit": "1"},
+    {"key": "sample_count", "label_zh": "同步采样点数", "unit": "1"},
+    {"key": "elapsed_time_s", "label_zh": "首末采样点间时长", "unit": "s"}
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已核查全文5.2.4、图1–5、表1–5和PDF附录A1–A4，未找到逐样本角度输入及对应PLV的印出数值示例。图2仅有示意轨迹和数学端点，A3为队列汇总；GitHub克隆为空，研究数据未公开。仅实现已处理角度到PLV的独立步骤，未复现作者原始IMU流程。"
+  }
+}
