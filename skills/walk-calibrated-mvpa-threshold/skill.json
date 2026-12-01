@@ -1,0 +1,95 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "walk-calibrated-mvpa-threshold",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cohort",
+  "domains": ["运动与身体功能"],
+  "topic": ["physical_activity", "musculoskeletal_frailty"],
+  "blurb_zh": "用惯常步行测试的净活动能耗率，换算个人中高强度活动阈值，并与研究的固定阈值比较。",
+  "intents": ["wearable_sleep", "frailty_mortality"],
+  "triage": {
+    "reason_zh": "人体纵向研究正文印出个人步行 PAEE×142/187 的完整阈值换算；补充材料已读，个人阈值算例未印出，故保留验证草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1093/gerona/glag219",
+    "title": "Association between physical activity bout length and physical functioning in older adults using absolute and relative intensity thresholds: a longitudinal cohort study.",
+    "title_zh": "采用绝对和相对强度阈值评估老年人体力活动持续时长与身体功能的关联：纵向队列研究",
+    "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+    "year": 2026,
+    "authors": "Hyvärinen 等",
+    "article_url": "https://academic.oup.com/biomedgerontology/article/81/10/glag219/8782782",
+    "supplements": [
+      {
+        "label": "glag219_supplementary_data.docx：eTables 1–3、eFigures 1–3，已通过 Europe PMC 附件 ZIP 核对",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13626715/supplementaryFiles"
+      }
+    ],
+    "card_notes": [
+      "全文同时可从 PMC13626715 获取；论文没有链接研究专用公开代码仓库。个体 AGNES 数据须申请，不用于本工具。",
+      "输入是已按研究方法处理的净步行活动能耗率；不支持从步数、心率或手表热量直接换算。"
+    ],
+    "summary_zh": "这项研究在社区老年人中发现，相对于个人能力定义的中高强度活动总能耗与较少步行功能下降相关，活动段持续时长未显示相同的独立关联。个人报告只换算惯常步行校准的活动强度阈值并显示固定绝对阈值，不预测个人功能变化或指定运动目标。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["marker", "value", "unit"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [75, 85],
+    "note_zh": "芬兰社区居住者，基线仅 75、80、85 岁三个年龄组；连续范围内的其他年龄未单独验证。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "walk_paee_j_kg_min",
+      "label_zh": "惯常步行净活动能耗率",
+      "aliases": ["步行测试净活动能耗率", "六分钟惯常步行PAEE", "walk-test-derived PAEE", "walking PAEE", "self-paced walking PAEE"],
+      "unit": "J/kg/min",
+      "accept": {"kJ/kg/min": 1000},
+      "range": [1, 2000],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "来自室内惯常速度改良六分钟步行测试、同研究口径的净 PAEE，不含基础代谢；不是总能耗、步数、心率或步行距离。范围是输入错误防护，不是论文参考区间。"
+    },
+    {
+      "key": "age",
+      "label_zh": "测量时年龄",
+      "aliases": ["年龄", "age"],
+      "unit": "a",
+      "accept": {},
+      "range": [75, 85],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅限定使用人群，不进入公式；论文基线为 75、80、85 岁三个年龄组。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "relative_threshold_j_kg_min",
+      "label_zh": "个人相对 MVPA 阈值",
+      "unit": "J/kg/min",
+      "note_zh": "惯常步行净 PAEE 乘以原研究固定校准比值；不是运动目标或安全界限。"
+    },
+    {
+      "key": "absolute_threshold_j_kg_min",
+      "label_zh": "研究固定绝对 MVPA 阈值",
+      "unit": "J/kg/min",
+      "note_zh": "研究使用的固定比较阈值，不是个人估计结果。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已读 PMC 全文、Europe PMC XML、完整补充 DOCX 的 eTables 1–3 和 eFigures 1–3。Exposure 印出 142 与 187 及换算规则，但没有个人步行 PAEE→个人阈值算例；均值 187→142 仅作公式自洽核对。eFigure 3 的重分配预测属于另一输出，不能冒充本阈值方法的验证。"
+  }
+}
