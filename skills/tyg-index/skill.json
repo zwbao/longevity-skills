@@ -1,0 +1,171 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "tyg-index",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "血糖与代谢"
+  ],
+  "topic": [
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用空腹血糖和甘油三酯计算 TyG 原文公式数值；公式与切点不一致，暂不分档。",
+  "intents": [
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面研究印出完整 TyG 公式，但切点量级不一致且无个人算例，按原文公式提供不分档的暂定个人读出。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1089/met.2008.0034",
+    "title": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects.",
+    "title_zh": "空腹血糖与甘油三酯的 TyG 指数",
+    "journal": "Metabolic Syndrome and Related Disorders",
+    "year": 2008,
+    "authors": "Simental-Mendía 等",
+    "article_url": "https://doi.org/10.1089/met.2008.0034",
+    "supplements": [],
+    "card_notes": [
+      "仍在验证：第 300 页公式把除以 2 放在对数内，表格和第 302 页的 4.65 切点量级不一致；不修正公式、不套用切点。",
+      "已读取作者上传的六页期刊全文；未发现补充文件或代码数据链接，出版社补充入口无法访问，不能保证其不存在。"
+    ],
+    "summary_zh": "这项研究在墨西哥表面健康成人中发现，空腹血糖和甘油三酯组合的指标与胰岛素抵抗参照指标有关，但区分能力有限。个人报告只计算原文印出的组合公式数值及输入情景变化，不给出胰岛素抵抗分档或患病概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      18,
+      65
+    ],
+    "note_zh": "墨西哥 Durango 表面健康成人；非妊娠，排除已知糖尿病、肾病、恶性肿瘤等。原研究空腹 10–12 小时采血。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "fasting_glucose_mg_dl",
+      "label_zh": "空腹血糖",
+      "aliases": [
+        "FPG",
+        "FBG",
+        "GLU",
+        "glucose",
+        "fasting glucose",
+        "fasting plasma glucose",
+        "fasting blood glucose",
+        "空腹葡萄糖",
+        "空腹血葡萄糖",
+        "葡萄糖"
+      ],
+      "unit": "mg/dL",
+      "accept": {
+        "mmol/L": 18.016,
+        "mg/L": 0.1
+      },
+      "molar_mass": 180.16,
+      "range": [
+        20,
+        700
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "需要与甘油三酯同次空腹采血的结果；范围为软件防误填范围，不是正常值。"
+    },
+    {
+      "key": "fasting_triglycerides_mg_dl",
+      "label_zh": "空腹甘油三酯",
+      "aliases": [
+        "TG",
+        "triglycerides",
+        "fasting triglycerides",
+        "甘油三酯",
+        "三酰甘油",
+        "甘油三酯(TG)"
+      ],
+      "unit": "mg/dL",
+      "accept": {
+        "mmol/L": 88.57,
+        "mg/L": 0.1
+      },
+      "molar_mass": 885.7,
+      "range": [
+        5,
+        5000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "需要与血糖同次空腹采血的结果；范围为软件防误填范围，不是正常值。"
+    },
+    {
+      "key": "age_years",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "age",
+        "年龄"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        65
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "用于限制在原研究年龄范围内，不进入公式。"
+    },
+    {
+      "key": "fasting_hours",
+      "label_zh": "采血前空腹时长",
+      "aliases": [
+        "fasting hours",
+        "空腹时长"
+      ],
+      "unit": "h",
+      "range": [
+        10,
+        12
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--fasting-hours",
+      "note_zh": "报告本次采血前已空腹的时长；按原研究采样条件限制，不是延长禁食的建议。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "tyg_literal_index",
+      "label_zh": "TyG 原文公式数值（待验证）",
+      "unit": "score",
+      "note_zh": "ln(TG[mg/dL] × FPG[mg/dL] / 2)，不与论文 4.65 切点比较。"
+    },
+    {
+      "key": "classification_status",
+      "label_zh": "分档状态",
+      "note_zh": "固定为 withheld_formula_cutoff_mismatch；表示未提供诊断分档。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已读作者上传的期刊全文第 299–304 页、表 1–2 和图 1 图注：第 300 页公式是 ln(TG×FPG/2)，但表格均值和图 1 的 4.65 切点量级不一致。没有个人输入与输出配对算例，群体均值不能代替个人输入；未取得原始数据或印出的中间项来验证括号修正。出版社文章页仅摘要，补充入口不可访问；全文未点名补充材料、代码或数据，Europe PMC/OpenAlex 未列开放附件。保留字面公式，不改为 ln(TG×FPG)/2，也不移植切点；软件契约测试不算论文示例复现。"
+  }
+}
