@@ -1,0 +1,325 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "bioage-phenoage",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "method",
+  "domains": [
+    "临床年龄与可穿戴"
+  ],
+  "topic": [
+    "biological_age"
+  ],
+  "blurb_zh": "用九项血检和实足年龄计算 BioAge 数据版本的表型年龄。",
+  "intents": [
+    "biological_age",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体方法论文引用的公开代码列出九项 PhenoAge 基准版全部系数与转换常数，可直接读取个人血检；没有论文印出的完整个人算例，保留 draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-021-00480-5",
+    "title": "A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge.",
+    "title_zh": "从血液生化与器官功能测量计算生物年龄的工具集",
+    "journal": "GeroScience",
+    "year": 2021,
+    "authors": "Kwon 与 Belsky",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/",
+    "supplements": [
+      {
+        "label": "补充文件 1：图 S1.1–S2.3、表 S1.1–S2.3",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-021-00480-5/MediaObjects/11357_2021_480_MOESM1_ESM.pdf"
+      }
+    ],
+    "code_url": "https://github.com/dayoonkwon/BioAge",
+    "card_notes": [
+      "本技能限定为作者代码的九项 PhenoAge 基准版（phenoage0），不是 CALERIE V1/V2 重拟合版，不计算 KDM 或 HD。",
+      "CRP 按 mg/dL 输入，使用作者 NHANES 数据处理的 log(1+CRP)；不可与 log(CRP) 版本混用。",
+      "尚未复现论文印出的个人算例；与作者发布数据的核对属于软件回归检查。"
+    ],
+    "summary_zh": "这项研究在人类调查数据中构建并比较了常规生化指标的生物年龄测量方法，并在热量限制试验的二次分析中观察到部分年龄指标变化减慢。个人报告只计算九项血检基准版表型年龄及其与实足年龄的差，不预测个人寿命或干预效果。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--biomarkers",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "albumin_g_l",
+      "label_zh": "白蛋白",
+      "aliases": [
+        "albumin_gl",
+        "albumin",
+        "ALB",
+        "血清白蛋白",
+        "白蛋白(ALB)"
+      ],
+      "unit": "g/L",
+      "accept": {
+        "g/dL": 10
+      },
+      "range": [
+        5,
+        65
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit_required": true
+    },
+    {
+      "key": "creatinine_umol_l",
+      "label_zh": "肌酐",
+      "aliases": [
+        "creatinine_umol",
+        "creatinine",
+        "CREA",
+        "Cr",
+        "Scr",
+        "血肌酐",
+        "肌酐(CREA)"
+      ],
+      "unit": "umol/L",
+      "accept": {
+        "mg/dL": 88.4017
+      },
+      "molar_mass": 113.12,
+      "range": [
+        5,
+        2500
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit_required": true,
+      "note_zh": "采用作者代码中的固定换算系数 88.4017。"
+    },
+    {
+      "key": "glucose_mmol_l",
+      "label_zh": "血糖",
+      "aliases": [
+        "glucose",
+        "GLU",
+        "FPG",
+        "葡萄糖",
+        "空腹血糖",
+        "空腹葡萄糖",
+        "fasting glucose",
+        "空腹血葡萄糖",
+        "FBG"
+      ],
+      "unit": "mmol/L",
+      "accept": {
+        "mg/dL": 0.0555
+      },
+      "molar_mass": 180.16,
+      "range": [
+        0.5,
+        60
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit_required": true,
+      "note_zh": "采用作者数据字段 glucose_mmol（血清葡萄糖）；不做 NHANES 不同年份的仪器校正。"
+    },
+    {
+      "key": "crp_mg_dl",
+      "label_zh": "C反应蛋白",
+      "aliases": [
+        "CRP",
+        "hs-CRP",
+        "C-reactive protein",
+        "超敏C反应蛋白",
+        "C反应蛋白(CRP)",
+        "C-反应蛋白",
+        "高敏C反应蛋白"
+      ],
+      "unit": "mg/dL",
+      "accept": {
+        "mg/L": 0.1
+      },
+      "range": [
+        0,
+        50
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "输入原始浓度，不输入已取对数的值；脚本先换成 mg/dL 再取 log(1+CRP)。低于检出限的 < 数值不能当作实测值。"
+    },
+    {
+      "key": "lymphocyte_pct",
+      "label_zh": "淋巴细胞百分比",
+      "aliases": [
+        "lymph%",
+        "lymphocyte %",
+        "LYM%",
+        "LY%",
+        "淋巴细胞%",
+        "淋巴细胞比率",
+        "Lymphocyte percentage"
+      ],
+      "unit": "%",
+      "range": [
+        0,
+        100
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "这里要淋巴细胞百分比（%），不是淋巴细胞绝对计数（×10⁹/L）。",
+      "unit_required": true
+    },
+    {
+      "key": "mcv_fl",
+      "label_zh": "平均红细胞体积",
+      "aliases": [
+        "mcv",
+        "MCV(平均红细胞体积)",
+        "30428-7",
+        "Mean corpuscular volume"
+      ],
+      "unit": "fL",
+      "range": [
+        40,
+        160
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "rdw_pct",
+      "label_zh": "红细胞分布宽度",
+      "aliases": [
+        "rdw",
+        "RDW-CV",
+        "红细胞分布宽度-CV",
+        "红细胞体积分布宽度",
+        "红细胞体积分布宽度-CV",
+        "红细胞分布宽度-变异系数",
+        "30385-9",
+        "Red cell distribution width"
+      ],
+      "unit": "%",
+      "range": [
+        5,
+        40
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "化验单上常同时有 RDW-CV（%）和 RDW-SD（fL），这里要 RDW-CV。",
+      "unit_required": true
+    },
+    {
+      "key": "alp_u_l",
+      "label_zh": "碱性磷酸酶",
+      "aliases": [
+        "alp",
+        "AKP",
+        "alkaline phosphatase"
+      ],
+      "unit": "U/L",
+      "accept": {
+        "ukat/L": 60
+      },
+      "range": [
+        5,
+        5000
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "wbc_10e3_ul",
+      "label_zh": "白细胞",
+      "aliases": [
+        "wbc",
+        "白细胞计数",
+        "白细胞数",
+        "leukocytes",
+        "White blood cell count"
+      ],
+      "unit": "10^3/uL",
+      "accept": {
+        "10^9/L": 1
+      },
+      "range": [
+        0.1,
+        200
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        20,
+        90
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "from": "profile",
+      "flag": "--sex",
+      "required": false,
+      "note_zh": "兼容个人助手的可选上下文，不进入这一基准版公式。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "bioage_phenoage",
+      "label_zh": "BioAge 表型年龄（log1p CRP）",
+      "unit": "a"
+    },
+    {
+      "key": "bioage_phenoage_advance",
+      "label_zh": "BioAge 表型年龄减实足年龄",
+      "unit": "a"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核查正文公式 1.1–4、表 1–2、图 1–3，完整补充文件的表 S1.1–S2.3 与图 S1.1–S2.3，以及作者仓库 README、vignette、手册、源码和三个 R 数据文件；未发现个人九项血检及年龄与对应表型年龄的印刷算例。群体均值、相关系数和干预效应不能作为个人算例。作者 NHANES3.rda 的 phenoage0 可供软件回归测试，但不是论文印出的示例，故保持 draft。CALERIE 数据入口返回 Service unavailable，未取得该试验个体数据。"
+  },
+  "related_not_same": [
+    "accelerated-biological-aging-risk",
+    "phenoage-eight-component"
+  ],
+  "data_files": [
+    {
+      "path": "tests/upstream_examples.json",
+      "source_url": "https://github.com/dayoonkwon/BioAge/blob/b1f9fc02f086cd4aa74185f2335ab1366082e7fe/data/NHANES3.rda",
+      "license": "GPL-3.0",
+      "redistributable": "yes",
+      "sha256": "618e9b66daf60b58410335829f0e2d12062cdf88552437596909ee4a4fe0d594"
+    }
+  ],
+  "population": {
+    "age_years": [
+      20,
+      84
+    ],
+    "note_zh": "作者生成 NHANES III 基准列的年龄子集为 20–84 岁，并要求空腹至少 8 小时；20–90 岁录入范围不代表所有年龄均有同等验证。"
+  }
+}
