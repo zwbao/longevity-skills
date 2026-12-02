@@ -1,0 +1,301 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "ftc-lifestyle-cox-contrast",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "生活方式与死亡关联"
+  ],
+  "topic": [
+    "tobacco_alcohol",
+    "physical_activity",
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用性别、活动问卷、BMI、饮酒、吸烟和教育资料，计算相对指定参照的条件死亡危险比。",
+  "intents": [
+    "frailty_mortality",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "补充表S12 Model 8给出无遗传项Cox模型全部固定效应HR，可计算同年龄时间尺度、同家庭随机效应条件下的个人资料对照比。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02422-5",
+    "title": "Genetic predisposition to longer lifespan, lifestyle factors, and all-cause mortality: a 17-year prospective cohort study.",
+    "title_zh": "长寿遗传倾向、生活方式与全因死亡：十七年前瞻性队列研究",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Tynkkynen 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02422-5",
+    "supplements": [
+      {
+        "label": "Supplementary Material File 1：Supplementary methods、Table S12 Model 8",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02422-5/MediaObjects/11357_2026_2422_MOESM1_ESM.docx"
+      }
+    ],
+    "card_notes": [
+      "采用补充表S12 Model 8的无遗传项模型，含家庭随机截距；不混用正文Table 2的含PLS模型。",
+      "已核对逐项条件对照，未复现多因素组合的个人预测示例；文章没有公布此类示例。",
+      "活动量按1990问卷编码计算，单波次资料近似原研究多波次均值。"
+    ],
+    "summary_zh": "这项研究在芬兰双生子人群中发现，长寿遗传倾向与较低全因死亡危险有关，吸烟和性别的关联更强。个人报告只用生活方式和人口学资料计算相对指定参照的条件危险比，不计算遗传评分、死亡概率或寿命。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "walking_h_week",
+      "label_zh": "每周步行问卷编码时长",
+      "aliases": [
+        "walking"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        4
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每周问卷编码时长，不是直接填实际运动时长；1990版编码仅接受0、0.25、0.75、2.5、4小时。同一结构用于当前和参照CSV。"
+    },
+    {
+      "key": "brisk_walking_h_week",
+      "label_zh": "每周快走问卷编码时长",
+      "aliases": [
+        "brisk walking"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        4
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每周问卷编码时长，不是直接填实际运动时长；1990版编码仅接受0、0.25、0.75、2.5、4小时。同一结构用于当前和参照CSV。"
+    },
+    {
+      "key": "jogging_h_week",
+      "label_zh": "每周慢跑问卷编码时长",
+      "aliases": [
+        "jogging"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        4
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每周问卷编码时长，不是直接填实际运动时长；1990版编码仅接受0、0.25、0.75、2.5、4小时。同一结构用于当前和参照CSV。"
+    },
+    {
+      "key": "running_h_week",
+      "label_zh": "每周跑步问卷编码时长",
+      "aliases": [
+        "running"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        4
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每周问卷编码时长，不是直接填实际运动时长；1990版编码仅接受0、0.25、0.75、2.5、4小时。同一结构用于当前和参照CSV。"
+    },
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "身体质量指数"
+      ],
+      "unit": "kg/m^2",
+      "range": [
+        10,
+        80
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原研究使用1981 BMI，缺失时补1990值。范围是输入防错范围，不是经过验证的预测范围。"
+    },
+    {
+      "key": "alcohol_g_day",
+      "label_zh": "每日纯酒精摄入量",
+      "aliases": [
+        "alcohol consumption",
+        "纯乙醇",
+        "纯酒精"
+      ],
+      "unit": "g/d",
+      "range": [
+        0,
+        300
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "纯酒精克数，不是酒液毫升。原研究使用1981或1990最近可用值。"
+    },
+    {
+      "key": "education_years",
+      "label_zh": "教育年限编码",
+      "aliases": [
+        "education level",
+        "years of education",
+        "受教育年限"
+      ],
+      "unit": "a",
+      "range": [
+        3,
+        16
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按芬兰问卷教育类别编码，只接受3、6、7、9、10、12、13、16；外国学历对应关系需明确，不能猜测。"
+    },
+    {
+      "key": "smoking_category",
+      "label_zh": "吸烟类别编码",
+      "aliases": [
+        "smoking behavior",
+        "smoking status",
+        "吸烟状态"
+      ],
+      "unit": "score",
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0从未；1偶尔；2既往；3当前1–9支/日；4当前10–19支/日；5当前≥20支/日。编码仅为标签，不是连续分值。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "当前资料性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male或female，对应论文分类。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅作为背景记录；年龄是时间尺度，不加入HR公式。"
+    },
+    {
+      "key": "reference_file",
+      "label_zh": "参照资料CSV",
+      "required": true,
+      "from": "argument",
+      "flag": "--reference",
+      "note_zh": "与当前测量CSV相同的全部8项输入、单位、范围、别名和编码；逐项用skillkit校验。必须由用户明确选择，不能暗设健康标准人。"
+    },
+    {
+      "key": "reference_sex",
+      "label_zh": "参照资料性别",
+      "required": true,
+      "from": "argument",
+      "flag": "--reference-sex",
+      "note_zh": "male或female；家庭随机效应和年龄时间尺度假定与当前资料相同。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "conditional_hr",
+      "label_zh": "当前资料相对参照资料的条件危险比",
+      "unit": "1"
+    },
+    {
+      "key": "ltpa_met_h_week",
+      "label_zh": "当前资料活动量（MET-h/wk）",
+      "note_zh": "四档活动的MET×每周问卷编码小时之和，单位MET-h/wk。",
+      "unit": "MET-h/wk"
+    },
+    {
+      "key": "reference_ltpa_met_h_week",
+      "label_zh": "参照资料活动量（MET-h/wk）",
+      "note_zh": "与当前资料使用相同的活动量定义。",
+      "unit": "MET-h/wk"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Supplementary Table S12, Model 8, Smoking behavior rows",
+        "quote": "Never 1.000 (ref.)\nOccasional 1.265(0.896–1.786)\nFormer 1.297**(1.113–1.512)\nLight 1.693***(1.286–2.229)\nMedium 2.166***(1.784–2.629)\nHeavy 3.392***(2.792–4.122)",
+        "values": [
+          1.0,
+          1.265,
+          1.297,
+          1.693,
+          2.166,
+          3.392
+        ],
+        "tolerance": "1e-12浮点误差；复现表中逐项条件HR，原文保留三位小数。其他协变量差值为零，不代表论文印有完整个人资料。",
+        "test": "tests/test_manifest.py::test_printed_s12_smoking_contrasts"
+      },
+      {
+        "locator": "Supplementary Table S12 Model 8 Sex/LTPA; Supplementary methods, Leisure-time physical activity",
+        "quote": "Sex 0.678***(0.597–0.770)\nLTPA (MET-h/wk) 0.968*(0.941–0.995)\nThese duration responses were coded as: 0 hours, 0.25 hours, 0.75 hours, 2.5 hours, and 4 hours.",
+        "values": [
+          0.678,
+          0.968
+        ],
+        "tolerance": "1e-12浮点误差；女性相对男性、LTPA增加1 MET-h/wk的逐项条件对照。活动问卷印出0.25小时及4 METs。",
+        "test": "tests/test_manifest.py::test_printed_sex_and_activity_contrasts"
+      }
+    ]
+  },
+  "data_files": [
+    {
+      "path": "references/s12-model8.csv",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02422-5/MediaObjects/11357_2026_2422_MOESM1_ESM.docx",
+      "license": "CC-BY-4.0",
+      "redistributable": "yes",
+      "sha256": "10c160d4824cb5c864c8ed5cfd65d16db4772ad155e592d767b972ad3c25c944"
+    }
+  ]
+}
