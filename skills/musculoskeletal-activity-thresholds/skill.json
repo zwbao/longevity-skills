@@ -1,0 +1,155 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "musculoskeletal-activity-thresholds",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "身体活动",
+    "肌少症",
+    "骨质疏松"
+  ],
+  "topic": [
+    "physical_activity",
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "把来源可比的整体活动加速度，分别与肌少症和骨质疏松研究的印出阈值作数值比较。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "正文2.6印出两个活动加速度阈值，可分别计算个人同定义数值的位置和差值；无个人算例，验证暂为draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1111/acel.70617",
+    "title": "Bidirectional Relationship and Shared Mechanisms Between Sarcopenia and Osteoporosis: An Observational Study Integrating Genomic, Proteomic, and Metabolomic Data.",
+    "title_zh": "肌少症与骨质疏松的双向关联及共同机制：整合基因组、蛋白组和代谢组的观察性研究",
+    "journal": "Aging Cell",
+    "year": 2026,
+    "authors": "Xu 等",
+    "article_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/acel.70617",
+    "supplements": [
+      {
+        "label": "补图 S1–S7",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70617&file=acel70617-sup-0001-FiguresS1-S7.docx"
+      },
+      {
+        "label": "补表 S1–S61（核查 S56）",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70617&file=acel70617-sup-0002-TablesS1-S61.xlsx"
+      }
+    ],
+    "code_url": "https://github.com/siqixu/sar-ost",
+    "summary_zh": "这项研究在英国生物样本库的人群中发现肌少症与骨质疏松存在双向关联，并观察到两者共享部分遗传、循环标志物和生活方式关联。个人报告只比较同定义的整体活动加速度与两条研究阈值的位置和差值，不计算个人患病概率或改变活动后的获益。",
+    "summary_status": "draft",
+    "card_notes": [
+      "正文2.6给出阈值；补图、补表已通过Europe PMC取得并读取。补表S56报告的是分层人群关联，不是个人预测表。",
+      "论文未完整描述加速度的设备处理协议或给出个人算例；本工具不处理原始加速度，不默认不同设备结果可比。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "activity_gravity_ratio",
+      "label_zh": "整体活动加速度与重力加速度之比",
+      "aliases": [
+        "Physical activity (fraction of gravity)",
+        "Overall activity acceleration / gravity",
+        "活动加速度重力比"
+      ],
+      "unit": "1",
+      "accept": {
+        "%": 0.01
+      },
+      "range": [
+        0,
+        0.3
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "必须为同定义的整体活动加速度汇总。以milli-gravity记录时先精确除以1000；这里1表示无量纲比值，不接受质量单位mg或g。0至0.3是输入防错范围，不是临床正常值。"
+    },
+    {
+      "key": "protocol",
+      "label_zh": "测量可比性确认",
+      "from": "argument",
+      "flag": "--protocol",
+      "required": true,
+      "note_zh": "只有来源明确确认与论文整体活动加速度定义可比时才能填paper-comparable；不得根据mg单位或UKB常见字段猜测。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄上下文",
+      "from": "argument",
+      "flag": "--age",
+      "required": false,
+      "note_zh": "不参与计算，不作年龄特异预测。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别上下文",
+      "from": "argument",
+      "flag": "--sex",
+      "required": false,
+      "note_zh": "不参与计算，不作性别特异预测。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "activity_milligravity",
+      "label_zh": "整体活动加速度",
+      "unit": "milli-gravity"
+    },
+    {
+      "key": "osteoporosis_cutoff_milligravity",
+      "label_zh": "骨质疏松印出阈值",
+      "unit": "milli-gravity"
+    },
+    {
+      "key": "osteoporosis_position",
+      "label_zh": "骨质疏松阈值位置"
+    },
+    {
+      "key": "osteoporosis_difference_milligravity",
+      "label_zh": "输入减骨质疏松阈值",
+      "unit": "milli-gravity"
+    },
+    {
+      "key": "sarcopenia_cutoff_milligravity",
+      "label_zh": "肌少症印出阈值",
+      "unit": "milli-gravity"
+    },
+    {
+      "key": "sarcopenia_position",
+      "label_zh": "肌少症阈值位置"
+    },
+    {
+      "key": "sarcopenia_difference_milligravity",
+      "label_zh": "输入减肌少症阈值",
+      "unit": "milli-gravity"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对正文2.6的34.2与38.8 milli-gravity，并读取全文、图6A、补图S1–S7和补表S1–S61（尤其S56）、作者代码及Lifestyle_Disease.csv；没有个人输入对应分档或差值的印出算例。常数核对和软件边界测试不冒称复现；不重拟合样条、不计算个体风险。"
+  }
+}
