@@ -1,0 +1,388 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "autogaita",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human",
+    "mouse",
+    "drosophila"
+  ],
+  "evidence": "method",
+  "domains": [
+    "步态与身体功能"
+  ],
+  "topic": [
+    "musculoskeletal_frailty",
+    "physical_activity"
+  ],
+  "blurb_zh": "用已标定的行走录像关节坐标，测量个人单步周期的步幅、髋上下振幅与膝踝角度，并统一曲线长度；需影像追踪和离地标注。",
+  "intents": [
+    "frailty_mortality",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "人体部分的描述性步态运算可由个人影像坐标完成，全文、附录与公开代码定义齐全；复现正文周期归一化示例，限于实测运动学，不使用缺参数的推进力相关回归。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1073/pnas.2534093123",
+    "title": "Cross-species identification of conserved and divergent locomotor kinematic strategies using AutoGaitA",
+    "title_zh": "利用 AutoGaitA 识别跨物种共有与不同的行走运动学策略",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2026,
+    "authors": "Hosseini 等",
+    "article_url": "https://www.pnas.org/doi/10.1073/pnas.2534093123",
+    "supplements": [
+      {
+        "label": "SI Appendix（方法与图 S1–S8）",
+        "url": "https://www.pnas.org/doi/suppl/10.1073/pnas.2534093123/suppl_file/pnas.2534093123.sapp.pdf"
+      },
+      {
+        "label": "全部补充材料（S1–S39、Movie S1，Europe PMC ZIP）",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13535145/supplementaryFiles"
+      }
+    ],
+    "code_url": "https://github.com/mahan-hosseini/AutoGaitA",
+    "card_notes": [
+      "本文为方法开发研究，结合人体年龄组比较与小鼠、果蝇实验；人群行走部分有 29 名年轻与 18 名较年长参与者，不能据此建立个人年龄或临床风险评分。",
+      "本技能限定单周期二维描述性读出，需自己的标定坐标与人工离地标注。复现的是正文周期归一化算例，不是完整人体病例或临床有效性验证。",
+      "人体步幅回归缺少完整截距与时间项参数，因此不用于预测。未实际测量推进力，不能把运动学变化写成个人力学结论。",
+      "公开算法核对版本：GitHub 784a2e2a175042fffc180bf59717fc8e6cc73c92；本文所引 Zenodo 15373063 对应 v1.3.1。作者声明无利益冲突。"
+    ],
+    "summary_zh": "这项在人、小鼠和果蝇中开展的方法研究发现，行走时关节配合存在物种差异，也存在共同的运动速度分布及随年龄变化的运动学特征。个人报告只从已标定的行走坐标测量一个步周期的步幅、髋上下振幅和膝踝角度，并统一曲线长度，不估算推进力、衰老年龄或跌倒风险。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      21,
+      85
+    ],
+    "note_zh": "原研究人体年轻组 21–36 岁、较年长组 46–85 岁，无影响运动的神经/精神或运动系统疾病。几何运算不是经这些人验证的临床分层；只处理已追踪、已标定的单侧成人二维地面直线行走坐标（imaging 数据）。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "time_s",
+      "label_zh": "采样时间戳",
+      "aliases": [
+        "Time",
+        "Timestamp",
+        "时间戳",
+        "Time (s)"
+      ],
+      "unit": "s",
+      "accept": {
+        "ms": 0.001
+      },
+      "range": [
+        0,
+        86400
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每帧一个；须等间隔、严格递增，末帧为下次同侧离地。"
+    },
+    {
+      "key": "hip_x_mm",
+      "label_zh": "髋水平坐标",
+      "aliases": [
+        "Hip x",
+        "hip x-coordinate",
+        "髋x坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -10000,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "hip_y_mm",
+      "label_zh": "髋垂直坐标",
+      "aliases": [
+        "Hip y",
+        "hip y-coordinate",
+        "髋y坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -2000,
+        4000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "knee_x_mm",
+      "label_zh": "膝水平坐标",
+      "aliases": [
+        "Knee x",
+        "knee x-coordinate",
+        "膝x坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -10000,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "knee_y_mm",
+      "label_zh": "膝垂直坐标",
+      "aliases": [
+        "Knee y",
+        "knee y-coordinate",
+        "膝y坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -2000,
+        4000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "ankle_x_mm",
+      "label_zh": "踝水平坐标",
+      "aliases": [
+        "Ankle x",
+        "ankle x-coordinate",
+        "踝x坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -10000,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "ankle_y_mm",
+      "label_zh": "踝垂直坐标",
+      "aliases": [
+        "Ankle y",
+        "ankle y-coordinate",
+        "踝y坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -2000,
+        4000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "midfoot_x_mm",
+      "label_zh": "足中点水平坐标",
+      "aliases": [
+        "Midfoot x",
+        "midfoot x-coordinate",
+        "足中点x坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -10000,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "midfoot_y_mm",
+      "label_zh": "足中点垂直坐标",
+      "aliases": [
+        "Midfoot y",
+        "midfoot y-coordinate",
+        "足中点y坐标"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10,
+        "m": 1000
+      },
+      "range": [
+        -2000,
+        4000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一条腿的已标定侧视坐标；x 沿前进方向增大，y 竖直向上，固定地面基线。像素、左右腿混合、跑台或转弯数据不适用。"
+    },
+    {
+      "key": "bins",
+      "label_zh": "归一化分箱数",
+      "unit": "1",
+      "range": [
+        2,
+        1000
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--bins",
+      "note_zh": "默认 25 来自正文；范围只是资源限制，不是临床切点。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "只作背景记录，不更改测量。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female、male、other 或 unknown；仅记录，不改变测量。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "stride_length_mm",
+      "label_zh": "实测步幅（到足端最大前进位置）",
+      "unit": "mm"
+    },
+    {
+      "key": "stride_to_peak_s",
+      "label_zh": "从离地到足端最大前进位置的时间",
+      "unit": "s"
+    },
+    {
+      "key": "cycle_duration_s",
+      "label_zh": "完整步周期时长",
+      "unit": "s"
+    },
+    {
+      "key": "hip_oscillation_first_half_mm",
+      "label_zh": "周期前半段髋上下振幅",
+      "unit": "mm"
+    },
+    {
+      "key": "ankle_angle_min_deg",
+      "label_zh": "周期内踝内角最小值",
+      "unit": "deg"
+    },
+    {
+      "key": "ankle_angle_max_deg",
+      "label_zh": "周期内踝内角最大值",
+      "unit": "deg"
+    },
+    {
+      "key": "knee_angle_min_deg",
+      "label_zh": "周期内膝内角最小值",
+      "unit": "deg"
+    },
+    {
+      "key": "knee_angle_max_deg",
+      "label_zh": "周期内膝内角最大值",
+      "unit": "deg"
+    },
+    {
+      "key": "normalized_bins",
+      "label_zh": "归一化曲线分箱数",
+      "unit": "1"
+    },
+    {
+      "key": "sample_frames",
+      "label_zh": "周期内原始采样帧数",
+      "unit": "1"
+    },
+    {
+      "key": "normalized_profile_csv",
+      "label_zh": "归一化曲线文件",
+      "unit": "",
+      "note_zh": "相对输出目录路径。CSV 含 cycle_percent、四点标准化 x_mm/地面标定 y_mm、knee_angle_deg、ankle_angle_deg；按单周期归一化，不是人群平均。"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Methods — Normalization of Segmented Data：5→10 周期重采样索引示例（仅此算法步骤）",
+        "quote": "1, 1, 2, 2, … 5, 5 = normalized data at cycle-bins 1, 2, 3, 4, … 9, 10",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "tolerance": "整数样本映射完全一致；只验证周期归一化，不表示复现任何人体完整步态结果或临床验证。",
+        "test": "tests/test_manifest.py::test_printed_cycle_extension"
+      }
+    ]
+  }
+}
