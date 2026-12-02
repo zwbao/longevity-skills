@@ -1,0 +1,386 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "nhats-hba1c-regression",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "糖代谢",
+    "心理与社会因素"
+  ],
+  "topic": [
+    "body_weight_metabolism",
+    "mental_social"
+  ],
+  "blurb_zh": "按年龄、心理和生活问卷计算老年糖尿病人群的两个 HbA1c 关联模型估计值，暂未复现完整个人算例。",
+  "intents": [
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面研究表5及附录表8公开截距与全部回归系数，可由个人问卷输入计算；没有印出的完整个人预测算例，保留暂定状态。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02388-4",
+    "title": "Homebound status and glycemic control among older adults: results from a national survey.",
+    "title_zh": "老年人居家受限状态与血糖控制：全国调查结果",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Iregbu 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02388-4",
+    "supplements": [
+      {
+        "label": "正文表5：三分类居家受限模型",
+        "url": "https://link.springer.com/article/10.1007/s11357-026-02388-4/tables/5"
+      },
+      {
+        "label": "内嵌附录表6–8；表8为二分类模型",
+        "url": "https://link.springer.com/content/pdf/10.1007/s11357-026-02388-4.pdf#page=12"
+      }
+    ],
+    "card_notes": [
+      "同行评审原创研究；2026年7月2日在线发表。正文表1–5及内嵌附录表6–8已核对，文章页无单独补充文件或作者代码仓库链接。",
+      "使用两位小数的印出系数；表5居家受限行的排版错位按同页结果正文解释。没有完整个人预测算例，验证状态为暂定。",
+      "NHATS 个体数据须注册；仅核对数据来源入口，未下载受使用条件限制的个体数据，未重拟合或验证模型。"
+    ],
+    "summary_zh": "这项研究在美国社区居住的老年糖尿病人群中发现，调整其他因素后居家受限状态与糖化血红蛋白未见独立关联，而心理和社会因素与其有关。个人报告只按问卷计算两个关联模型的糖化血红蛋白估计及假设情景，不估计干预疗效或血糖目标。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "homebound_code",
+      "label_zh": "居家受限类别",
+      "unit": "1",
+      "range": [
+        0,
+        2
+      ],
+      "aliases": [
+        "homebound status",
+        "居家受限"
+      ],
+      "note_zh": "整数编码：0=不受限，1=半受限，2=完全受限。过去一个月不外出或每周至多一次为完全受限；否则从不独自外出或有困难为半受限；其余为不受限。编码数字是接口约定，不是原始 NHATS 编码。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "race_code",
+      "label_zh": "研究族群类别",
+      "unit": "1",
+      "range": [
+        0,
+        3
+      ],
+      "aliases": [
+        "race ethnicity",
+        "种族族裔"
+      ],
+      "note_zh": "整数编码：0=非西班牙裔白人，1=非西班牙裔黑人，2=西班牙裔，3=其他。其他含亚洲人，但不能据此认为适用于中国人群；不可猜测类别。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "partnered",
+      "label_zh": "已婚或与伴侣同住",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "married or living with a partner"
+      ],
+      "note_zh": "1=已婚或与伴侣同住；0=未婚、分居、离婚、丧偶或从未结婚。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "ssi",
+      "label_zh": "领取美国补充保障收入",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "supplemental security income",
+        "SSI"
+      ],
+      "note_zh": "1=领取美国 Supplemental Security Income；0=没有。不能把中国低保自动当作 SSI。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "medicaid",
+      "label_zh": "美国 Medicaid 保险",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "Medicaid coverage"
+      ],
+      "note_zh": "1=有 Medicaid；0=没有。不能用中国医保替代。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "network_ge2",
+      "label_zh": "重要事务讨论对象至少两人",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "social network at least 2",
+        "社交网络至少两人"
+      ],
+      "note_zh": "1=可分享或讨论重要事务的对象至少2人；0=0至1人。不是联系频率或社交平台好友数。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "lives_with_others",
+      "label_zh": "与他人同住",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "lives with others"
+      ],
+      "note_zh": "1=与他人同住；0=独居。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "cohesion_score",
+      "label_zh": "邻里凝聚力总分",
+      "unit": "score",
+      "range": [
+        3,
+        9
+      ],
+      "aliases": [
+        "neighborhood social cohesion"
+      ],
+      "note_zh": "熟悉、互助、信任三个条目，每项1至3分，总分3至9，整数；越高表示凝聚力越强。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "adl_help_count",
+      "label_zh": "需要帮助的日常活动项数",
+      "unit": "1",
+      "range": [
+        0,
+        4
+      ],
+      "aliases": [
+        "number of ADL help",
+        "ADL帮助项数"
+      ],
+      "note_zh": "进食、洗澡、穿衣、如厕四项需要帮助的项数，整数0至4。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "comorbidity_count",
+      "label_zh": "论文所列共病数量",
+      "unit": "1",
+      "range": [
+        0,
+        6
+      ],
+      "aliases": [
+        "number of comorbid conditions",
+        "共病数"
+      ],
+      "note_zh": "按正文列举的心肌梗死、心脏病、高血压、关节炎、骨质疏松、肺病、卒中、痴呆、癌症计数。表中范围为0至6；为避免对6以上的编码或外推作猜测，接口仅接受0至6，不将更多疾病截为6。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "phq2_score",
+      "label_zh": "研究口径 PHQ-2 总分",
+      "unit": "score",
+      "range": [
+        0,
+        6
+      ],
+      "aliases": [
+        "PHQ-2",
+        "抑郁两项总分"
+      ],
+      "note_zh": "过去一个月兴趣减退与情绪低落两项，每项0至3分，总分至少3对应论文的抑郁指示变量；不同回顾期的量表不能静默替代，不等于诊断。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "gad2_score",
+      "label_zh": "GAD-2 总分",
+      "unit": "score",
+      "range": [
+        0,
+        6
+      ],
+      "aliases": [
+        "GAD-2",
+        "焦虑两项总分"
+      ],
+      "note_zh": "紧张及无法控制担忧两项，每项0至3分，总分至少3对应焦虑指示变量；正文未单独明确 GAD-2 回顾期，不擅自补写。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "food_stamps",
+      "label_zh": "领取食物券",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "food assistance",
+        "food stamps",
+        "食物券"
+      ],
+      "note_zh": "1=领取食物券；0=没有。按方法部分 food stamp use 定义，不把送餐或任意食物帮助归为1。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "housing_insecurity",
+      "label_zh": "住房费用困难",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "housing insecurity"
+      ],
+      "note_zh": "过去一年没有足够钱支付房租或房贷=1，否则0。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "utility_needs",
+      "label_zh": "水电燃气费用困难",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "utility needs"
+      ],
+      "note_zh": "过去一年没有足够钱支付燃气或电费=1，否则0。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "medical_bill_difficulty",
+      "label_zh": "支付医疗或处方账单困难",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "difficulty paying medical prescription bills"
+      ],
+      "note_zh": "支付医疗或处方账单困难=1，否则0；不是是否接受用药帮助。",
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        65,
+        120
+      ],
+      "aliases": [
+        "年龄",
+        "age"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "研究纳入65岁及以上，按65–74、75–84、85及以上编码；120仅为接口保护上限，不是论文样本最大年龄。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "模型性别编码",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "性别",
+        "gender"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/女/0=女性；male/男/1=男性。"
+    },
+    {
+      "key": "eligible",
+      "label_zh": "确认研究适用条件",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "研究适用条件"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--eligible",
+      "note_zh": "1=已确认年龄至少65岁、已诊断糖尿病、社区居住而非养老院或辅助生活机构、美国 Medicare 受益人；0或不确定不计算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "hba1c_table5_pct",
+      "label_zh": "表5模型估计HbA1c",
+      "unit": "%"
+    },
+    {
+      "key": "hba1c_table8_pct",
+      "label_zh": "表8模型估计HbA1c",
+      "unit": "%"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已查出版方全文HTML、18页PDF、正文表1–5及内嵌附录表6–8和NHATS数据来源入口。未发现完整个人输入对应的预测值、逐项得分或计算示例；表2为分组实测均值，不能验证多变量预测。没有另附补充文件或作者代码链接。测试仅核对印出的系数差值及输入处理，不能算作个人预测复现。"
+  }
+}
