@@ -1,0 +1,310 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "nfl-oldest-old-survival-lookup",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "血浆NfL",
+    "高龄生存",
+    "神经轴突损伤"
+  ],
+  "topic": [
+    "brain_cognition",
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "用血浆神经丝轻链查高龄队列的生存概率与窗口内平均生存时间，仅接受补充表已印出的浓度点。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "补充表8印出个人血浆NfL浓度对应的三个高龄队列生存概率、RMST及区间，可在其余协变量固定时精确查表；预印本保留draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.10.17.26365798",
+    "title": "PLASMA NEUROFILAMENT LIGHT LINKS MORTALITY TO NEUROAXONAL INJURY BEYOND CLINICAL DECLINE AND ALZHEIMER DISEASE PLASMA BIOMARKERS: A MULTI-COHORT STUDY OF OLDEST OLD INDIVIDUALS.",
+    "title_zh": "血浆神经丝轻链与极高龄人群死亡：超越临床衰退及阿尔茨海默病标志物的关联",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Lorenz 等",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13738850/",
+    "supplements": [
+      {
+        "label": "Supplement 1：Extended Methods、Tables 1–10、Figures 1–3；使用Table 8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13738850/bin/media-1.docx"
+      },
+      {
+        "label": "Europe PMC补充材料包（实际下载来源）",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13738850/supplementaryFiles"
+      }
+    ],
+    "card_notes": [
+      "预印本，未经同行评审；2026年10月19日v1。年龄、性别和日常活动能力固定为各队列均值，不能个体化调整。",
+      "全文及唯一补充DOCX已核对；运行使用内置表8数值，无需联网。作者分析代码及个体数据仅按请求提供，没有公开代码仓库链接。",
+      "仅支持印出的浓度和时间窗口。表中的0.0%是舍入值，置信区间属于研究模型，不是个人寿命区间。"
+    ],
+    "summary_zh": "这项人群队列研究发现，极高龄老人血浆神经丝轻链与死亡风险相关，且该关联不能完全由认知和日常活动能力下降解释。个人报告只将血浆神经丝轻链匹配到论文已印出的浓度点，展示固定协变量下的队列生存概率与限制平均生存时间，不计算个体化剩余寿命或干预获益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      92,
+      107
+    ],
+    "note_zh": "研究总体年龄92–107岁；荷兰自报认知健康百岁老人及丹麦百岁、九十多岁队列。年龄仅作适用范围检查，表8协变量固定为队列均值，非个人校准。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "nfl_pg_ml",
+      "label_zh": "血浆神经丝轻链",
+      "aliases": [
+        "NfL",
+        "NFL",
+        "血浆NfL",
+        "神经丝轻链",
+        "神经丝轻链蛋白",
+        "血浆神经丝轻链蛋白",
+        "plasma NfL",
+        "neurofilament light",
+        "neurofilament light chain",
+        "plasma neurofilament light chain"
+      ],
+      "unit": "pg/mL",
+      "accept": {
+        "ng/L": 1,
+        "ng/mL": 1000
+      },
+      "range": [
+        0,
+        10000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "Simoa血浆浓度，不能替换为血清或脑脊液。0–10000仅为工具输入检查范围；还须精确匹配所选队列在表8中的点，其他值不插值或取整。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        92,
+        107
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "须在研究总体92–107岁内；百岁参照须≥100岁，九十多岁参照须<100岁。此分组仅为工具适用性检查，非论文风险切点，不参与查表调整。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别背景",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选male/female；性别固定为研究队列均值，不按个人性别校准。"
+    },
+    {
+      "key": "cohort",
+      "label_zh": "参照队列",
+      "required": true,
+      "from": "argument",
+      "flag": "--cohort",
+      "note_zh": "明确选择dutch_centenarians、danish_centenarians或danish_nonagenarians；不按国籍推断。"
+    },
+    {
+      "key": "horizon_years",
+      "label_zh": "时间窗口",
+      "unit": "a",
+      "range": [
+        1,
+        6
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--horizon",
+      "note_zh": "百岁队列只接受1、2、3年；九十多岁队列只接受2、4、6年，从采血起算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "cohort",
+      "label_zh": "参照队列"
+    },
+    {
+      "key": "nfl_pg_ml",
+      "label_zh": "已匹配血浆NfL",
+      "unit": "pg/mL"
+    },
+    {
+      "key": "reference_nfl_pg_ml",
+      "label_zh": "队列中位数参照NfL",
+      "unit": "pg/mL"
+    },
+    {
+      "key": "horizon_years",
+      "label_zh": "从采血起的时间窗口",
+      "unit": "a"
+    },
+    {
+      "key": "rmst_years",
+      "label_zh": "窗口内限制平均生存时间",
+      "unit": "a"
+    },
+    {
+      "key": "rmst_ci_lower_years",
+      "label_zh": "RMST的95%置信区间下限",
+      "unit": "a"
+    },
+    {
+      "key": "rmst_ci_upper_years",
+      "label_zh": "RMST的95%置信区间上限",
+      "unit": "a"
+    },
+    {
+      "key": "rmst_difference_months",
+      "label_zh": "相对队列NfL中位数的RMST差",
+      "unit": "mo"
+    },
+    {
+      "key": "survival_percent",
+      "label_zh": "固定协变量的队列存活概率",
+      "unit": "%"
+    },
+    {
+      "key": "survival_ci_lower_percent",
+      "label_zh": "存活概率95%置信区间下限",
+      "unit": "%"
+    },
+    {
+      "key": "survival_ci_upper_percent",
+      "label_zh": "存活概率95%置信区间上限",
+      "unit": "%"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已复现扩展数据表8中三个队列100 pg/mL的全部窗口及荷兰中位数示例；这只验证印出点的查表一致性。全文、扩展方法1.4.3及表1–10未给出完整生存样条模型系数和基线函数，代码及个体数据仅按请求提供，因此不能重建连续曲线或调整个人年龄、性别、ADL；正式发表后须重核。",
+    "examples": [
+      {
+        "locator": "Extended Data Table 8, Dutch centenarians; 100 pg/mL; 1, 2, 3 years",
+        "quote": "100 | 0.80 (0.76, 0.84) | -0.4 | 63.3 (57.1, 69.6) | 1.29 (1.19, 1.39) | -1.3 | 33.3 (26.8, 39.7) | 1.50 (1.36, 1.65) | -2.3 | 12.6 (7.9, 17.3)",
+        "values": [
+          100.0,
+          0.8,
+          0.76,
+          0.84,
+          -0.4,
+          63.3,
+          57.1,
+          69.6,
+          1.29,
+          1.19,
+          1.39,
+          -1.3,
+          33.3,
+          26.8,
+          39.7,
+          1.5,
+          1.36,
+          1.65,
+          -2.3,
+          12.6,
+          7.9,
+          17.3
+        ],
+        "tolerance": "与表中印出值精确相等：RMST两位小数，月差和百分数一位小数；不重建模型，不由舍入的RMST重新算月差。",
+        "test": "tests/test_manifest.py::test_table8_printed_100"
+      },
+      {
+        "locator": "Extended Data Table 8, Danish centenarians; 100 pg/mL; 1, 2, 3 years",
+        "quote": "100 | 0.88 (0.83, 0.92) | -0.4 | 68.1 (59.8, 76.4) | 1.37 (1.25, 1.48) | -1.9 | 32.5 (23.2, 41.8) | 1.58 (1.40, 1.76) | -3.6 | 12.5 (6.2, 18.8)",
+        "values": [
+          100.0,
+          0.88,
+          0.83,
+          0.92,
+          -0.4,
+          68.1,
+          59.8,
+          76.4,
+          1.37,
+          1.25,
+          1.48,
+          -1.9,
+          32.5,
+          23.2,
+          41.8,
+          1.58,
+          1.4,
+          1.76,
+          -3.6,
+          12.5,
+          6.2,
+          18.8
+        ],
+        "tolerance": "与表中印出值精确相等：RMST两位小数，月差和百分数一位小数；不重建模型，不由舍入的RMST重新算月差。",
+        "test": "tests/test_manifest.py::test_table8_printed_100"
+      },
+      {
+        "locator": "Extended Data Table 8, Danish nonagenarians; 100 pg/mL; 2, 4, 6 years",
+        "quote": "100 | 1.69 (1.60, 1.79) | -1.0 | 66.7 (58.9, 74.4) | 2.66 (2.41, 2.91) | -3.6 | 32.1 (23.5, 40.7) | 3.08 (2.70, 3.45) | -6.3 | 12.1 (5.9, 18.2)",
+        "values": [
+          100.0,
+          1.69,
+          1.6,
+          1.79,
+          -1.0,
+          66.7,
+          58.9,
+          74.4,
+          2.66,
+          2.41,
+          2.91,
+          -3.6,
+          32.1,
+          23.5,
+          40.7,
+          3.08,
+          2.7,
+          3.45,
+          -6.3,
+          12.1,
+          5.9,
+          18.2
+        ],
+        "tolerance": "与表中印出值精确相等：RMST两位小数，月差和百分数一位小数；不重建模型，不由舍入的RMST重新算月差。",
+        "test": "tests/test_manifest.py::test_table8_printed_100"
+      }
+    ]
+  },
+  "data_files": [
+    {
+      "path": "data/table8.csv",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13738850/supplementaryFiles",
+      "license": "Numeric factual cells transcribed from Extended Data Table 8; source article CC BY-NC-ND 4.0; no full article or DOCX redistributed.",
+      "sha256": "ae4750b4d8e257e75416c1412f98ede3cc8d0b59afa6461c1a7e74b9ed03672a",
+      "redistributable": "yes"
+    }
+  ]
+}
