@@ -1,0 +1,37 @@
+{
+  "source": "Supplementary Table S21, rows 6–9; cross-checked with S20 rows 4–7",
+  "models": {
+    "prs11": {
+      "ancestry": "AFR",
+      "ancestry_zh": "非洲遗传祖源",
+      "gwas": "Bellenguez et al., 2022",
+      "algorithm": "MegaPRS",
+      "hyperparameters": {"ldak_model": 179},
+      "threshold": -0.217
+    },
+    "prs12": {
+      "ancestry": "AMR",
+      "ancestry_zh": "美洲混合遗传祖源",
+      "gwas": "Kunkle et al., 2019",
+      "algorithm": "Lassosum",
+      "hyperparameters": {"s": 1, "lambda": 0.003360},
+      "threshold": -0.103
+    },
+    "prs13": {
+      "ancestry": "EAS",
+      "ancestry_zh": "东亚遗传祖源",
+      "gwas": "Jansen et al., 2019",
+      "algorithm": "DBSLMM",
+      "hyperparameters": {"heritability_factor": 1.2},
+      "threshold": -0.146
+    },
+    "prs14": {
+      "ancestry": "EUR",
+      "ancestry_zh": "欧洲遗传祖源",
+      "gwas": "Kunkle et al., 2019",
+      "algorithm": "LDpred2 no sparse",
+      "hyperparameters": {"p": 0.056, "h2": 0.07},
+      "threshold": -0.082
+    }
+  }
+}
