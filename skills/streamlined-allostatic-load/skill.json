@@ -1,0 +1,249 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "streamlined-allostatic-load",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "应激负荷",
+    "心理健康",
+    "临床生化"
+  ],
+  "blurb_zh": "用血压、血糖、炎症、体重和胆固醇指标计算五项精简应激负荷，列出每项得分。",
+  "intents": [
+    "lab_meaning",
+    "before_after"
+  ],
+  "topic": [
+    "mental_social",
+    "body_weight_metabolism",
+    "cardiovascular"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面研究公开逐项阈值及加分规则，可用个人完整测量计算精简应激负荷；总分复现因材料矛盾暂为 draft。",
+    "reviewed": true
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02451-0",
+    "title": "Prioritizing clinical utility to use allostatic load as a biomarker of the consequences of stress.",
+    "title_zh": "优先考虑临床实用性：用应激负荷衡量压力的生理后果",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Walts 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02451-0",
+    "supplements": [
+      {
+        "label": "Supplementary file1（S Tables 1–6，已核对）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02451-0/MediaObjects/11357_2026_2451_MOESM1_ESM.docx"
+      }
+    ],
+    "card_notes": [
+      "仍在验证：正文五项定义与补充表 5 的总分范围不一致，尚未复现完整个人示例；具体差异见技能合同。",
+      "本实现限完整实测输入；SCCS 个体数据需申请，SAS 程序需联系作者，本文未链接公开代码。"
+    ],
+    "summary_zh": "这项研究在美国成年人中发现，抑郁与较高的应激负荷相关，采用较少临床指标的精简评分也观察到这一关联。个人报告只按公开规则计算完整测量的精简应激负荷及分组，不估计个人抑郁或癌症发生概率。",
+    "summary_status": "draft"
+  },
+  "population": {
+    "age_years": [
+      40,
+      79
+    ],
+    "note_zh": "美国 SCCS 入组成年人，黑人及低收入人群占比较高；分析来自结直肠癌巢式病例对照样本的基线横断面测量。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "sbp_mmhg",
+      "label_zh": "收缩压",
+      "aliases": [
+        "SBP",
+        "systolic blood pressure",
+        "高压"
+      ],
+      "unit": "mmHg",
+      "range": [
+        50,
+        300
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "dbp_mmhg",
+      "label_zh": "舒张压",
+      "aliases": [
+        "DBP",
+        "diastolic blood pressure",
+        "低压"
+      ],
+      "unit": "mmHg",
+      "range": [
+        20,
+        200
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "hba1c_pct",
+      "label_zh": "糖化血红蛋白",
+      "aliases": [
+        "HbA1c",
+        "glycated hemoglobin",
+        "hemoglobin A1c",
+        "糖化血红蛋白A1c"
+      ],
+      "unit": "%",
+      "range": [
+        2,
+        25
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit_required": true,
+      "note_zh": "仅接受 NGSP/DCCT 百分数；mmol/mol 与百分数的换算有截距，不用单一倍数转换。请提供报告上的百分数。"
+    },
+    {
+      "key": "crp_mg_dl",
+      "label_zh": "C反应蛋白",
+      "aliases": [
+        "CRP",
+        "C-reactive protein",
+        "hs-CRP",
+        "超敏C反应蛋白"
+      ],
+      "unit": "mg/dL",
+      "range": [
+        0,
+        100
+      ],
+      "required": true,
+      "from": "measurements",
+      "accept": {
+        "mg/L": 0.1
+      },
+      "unit_required": true
+    },
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "体重指数"
+      ],
+      "unit": "kg/m^2",
+      "range": [
+        10,
+        100
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "tc_mg_dl",
+      "label_zh": "总胆固醇",
+      "aliases": [
+        "TC",
+        "TCHO",
+        "CHOL",
+        "total cholesterol",
+        "血清总胆固醇"
+      ],
+      "unit": "mg/dL",
+      "range": [
+        30,
+        1000
+      ],
+      "required": true,
+      "from": "measurements",
+      "accept": {
+        "mg/L": 0.1,
+        "mmol/L": 38.665
+      },
+      "unit_required": true,
+      "molar_mass": 386.65
+    },
+    {
+      "key": "age",
+      "label_zh": "测量时年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "不参与计分，仅判断是否超出研究入组年龄 40–79 岁。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选背景，精简评分无性别系数；接受 male/female/other/unknown/男/女。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "allostatic_load_score",
+      "label_zh": "精简应激负荷总分",
+      "unit": "score",
+      "note_zh": "按正文五项定义计算；与补充表报告范围不一致，仍在验证。"
+    },
+    {
+      "key": "load_category",
+      "label_zh": "表 2 应激负荷分组"
+    },
+    {
+      "key": "blood_pressure_point",
+      "label_zh": "血压得分",
+      "unit": "score"
+    },
+    {
+      "key": "hba1c_point",
+      "label_zh": "糖化血红蛋白得分",
+      "unit": "score"
+    },
+    {
+      "key": "crp_point",
+      "label_zh": "C反应蛋白得分",
+      "unit": "score"
+    },
+    {
+      "key": "bmi_point",
+      "label_zh": "体质指数得分",
+      "unit": "score"
+    },
+    {
+      "key": "cholesterol_point",
+      "label_zh": "总胆固醇得分",
+      "unit": "score"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对全文、表1–3、图1–3及唯一补充文件中的S Tables 1–6。表1阈值及0/1逐项得分、表2的≥3分界已写测试；没有完整个人输入对应总分的印出示例。正文规定血压合并且含总胆固醇的五项评分，表1星号未标总胆固醇，S Table 5却报告精简分数0–6；无法用正文五项定义复现该范围。按正文五项定义及表2明确分界实现，保留draft，不推断作者实际SAS算法。"
+  }
+}
