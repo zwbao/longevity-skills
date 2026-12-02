@@ -1,0 +1,312 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "mhas-frailty-trajectory-contrast",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "衰弱与身体功能"
+  ],
+  "topic": [
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "用基线年龄、健康资料和随访时间计算相对指定参照人的衰弱指数差值。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "人群纵向模型表 S6 公布固定效应系数，可在相同时间和财富条件下计算个人资料相对指定参照人的 FI 差值。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.06.25.26356559",
+    "title": "Sex differences in frailty trajectories among older adults in Mexico: a 17-year longitudinal cohort study",
+    "title_zh": "墨西哥老年人衰弱轨迹的性别差异",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Brunetti 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.06.25.26356559v1.full",
+    "supplements": [
+      {
+        "label": "补充方法、表 S1–S7 及图 S1–S2（Word）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/07/06/2026.06.25.26356559/DC1/embed/media-1.docx?download=true"
+      }
+    ],
+    "code_url": "https://github.com/aleixopbrunetti/mhas-frailty-sex-differences",
+    "card_notes": [
+      "预印本，未经同行评审；仅用表 S6 的多重插补纵向模型。",
+      "固定效应差值通过同时间、同财富的相减消除截距及中心化常数；不输出绝对 FI、终末衰弱或死亡风险。"
+    ],
+    "summary_zh": "这项研究在墨西哥中老年人随访队列中发现，女性的衰弱负担较高，男女差距随随访扩大。个人报告只计算给定年龄和健康资料相对指定参照人的模型衰弱差值，不计算绝对衰弱指数或个人寿命。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      50,
+      105
+    ],
+    "note_zh": "墨西哥 MHAS，基线 2001 年、随访至 2018 年；未对中国或其他人群做外部验证。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "age",
+      "label_zh": "基线年龄",
+      "unit": "a",
+      "range": [
+        50,
+        105
+      ],
+      "aliases": [
+        "baseline age",
+        "基线岁数"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "profile",
+      "note_zh": "基线时的年龄；不是随访时年龄。",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "论文性别编码",
+      "unit": "1",
+      "range": [
+        1,
+        2
+      ],
+      "aliases": [
+        "biological sex",
+        "生物学性别"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "profile",
+      "note_zh": "male/男/1，female/女/2。",
+      "flag": "--sex"
+    },
+    {
+      "key": "reference_age_years",
+      "label_zh": "参照基线年龄",
+      "unit": "a",
+      "range": [
+        50,
+        105
+      ],
+      "aliases": [
+        "reference age",
+        "参照年龄"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "由用户指定比较年龄；不是论文样本均值。"
+    },
+    {
+      "key": "time_years",
+      "label_zh": "基线后年数",
+      "unit": "a",
+      "range": [
+        0,
+        17
+      ],
+      "aliases": [
+        "years since baseline",
+        "随访年数"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "两组比较使用同一时间；原研究波次为 0、2、11、14、17 年，中间时点为模型插值。"
+    },
+    {
+      "key": "education",
+      "label_zh": "学历编码",
+      "unit": "1",
+      "range": [
+        1,
+        3
+      ],
+      "aliases": [
+        "education",
+        "educ",
+        "学历"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=高中以下，2=高中或职业教育，3=高等教育。"
+    },
+    {
+      "key": "rural",
+      "label_zh": "农村居住",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "rural residence",
+        "农村"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=城市，1=农村。"
+    },
+    {
+      "key": "vigorous_activity",
+      "label_zh": "每周至少三次剧烈活动",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "vigorous physical activity",
+        "vigact",
+        "剧烈活动"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=否，1=是；表 S2 定义为每周至少三次。"
+    },
+    {
+      "key": "smoking",
+      "label_zh": "吸烟状态编码",
+      "unit": "1",
+      "range": [
+        0,
+        2
+      ],
+      "aliases": [
+        "smoking status",
+        "smoke_status",
+        "吸烟状态"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=从不吸烟，1=既往吸烟，2=目前吸烟；按作者代码。"
+    },
+    {
+      "key": "self_rated_health",
+      "label_zh": "健康自评编码",
+      "unit": "1",
+      "range": [
+        1,
+        5
+      ],
+      "aliases": [
+        "self-rated health",
+        "srh",
+        "自评健康"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=极好，2=很好，3=好，4=一般，5=差。"
+    },
+    {
+      "key": "drinking",
+      "label_zh": "目前饮酒",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "drinking status",
+        "drink_status",
+        "当前饮酒"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=目前不饮酒，1=目前饮酒；S6 标签为 Never/Current，但作者清洗代码将已停止饮酒者也归入 0。"
+    },
+    {
+      "key": "insurance",
+      "label_zh": "政府医保",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "government health insurance",
+        "higov",
+        "政府医疗保险"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=无，1=有；原研究为墨西哥政府医保。"
+    },
+    {
+      "key": "cognition",
+      "label_zh": "认知状态编码",
+      "unit": "1",
+      "range": [
+        1,
+        4
+      ],
+      "aliases": [
+        "cognitive status",
+        "cogstat",
+        "认知状态"
+      ],
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=正常，2=认知正常伴工具性日常活动障碍，3=认知损害但无痴呆，4=痴呆；需已有评估，不能由本工具诊断。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "fi_contrast",
+      "label_zh": "相对指定参照人的固定效应 FI 差值",
+      "unit": "1"
+    },
+    {
+      "key": "female_male_gap",
+      "label_zh": "相同资料下女性减男性的 FI 差值",
+      "unit": "1"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已用表 S6 系数复现正文随访 2 年与 17 年的女性–男性差值。全文、补充方法及表 S1–S7 未提供具有完整个人输入的绝对 FI 示例；精确中心化均值未直接印出，故仅实现均值可抵消的同时间、同财富条件差值，未验证完整个人轨迹或外部人群。",
+    "examples": [
+      {
+        "locator": "Results — Difference in frailty trajectories across sex",
+        "quote": "increasing from 0.016 FI units at 2 years to 0.029 FI units at 17 years.",
+        "values": [
+          0.016,
+          0.029
+        ],
+        "tolerance": "绝对误差不超过 0.0005 FI；正文输出保留三位小数，表 S6 系数按印出精度使用。",
+        "test": "tests/test_manifest.py::test_printed_sex_contrasts"
+      }
+    ]
+  }
+}
