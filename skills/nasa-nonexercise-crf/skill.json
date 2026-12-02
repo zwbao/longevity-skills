@@ -1,0 +1,170 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "nasa-nonexercise-crf",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "心肺适能",
+    "体力活动"
+  ],
+  "topic": [
+    "physical_activity"
+  ],
+  "blurb_zh": "用年龄、性别、BMI、静息心率与活动等级估算心肺适能；论文示例尚未复现。",
+  "intents": [
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "原始人体研究表5与图1给出完整NASA非运动心肺适能公式，能计算个人MET估计值，但印刷系数不能复现正文示例，暂列A类草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.amepre.2005.06.004",
+    "title": "Assessing cardiorespiratory fitness without performing exercise testing.",
+    "title_zh": "无需运动测试的心肺适能估算",
+    "journal": "American Journal of Preventive Medicine",
+    "year": 2005,
+    "authors": "Jurca 等",
+    "article_url": "https://doi.org/10.1016/j.amepre.2005.06.004",
+    "supplements": [],
+    "summary_zh": "这项研究对成年人既有队列资料作横断面分析，发现年龄、性别、体质指数、静息心率和自报活动水平可用于估算心肺适能。个人报告只按论文公式估算最大代谢当量及对应摄氧量，不计算个人死亡风险或运动干预效果。",
+    "summary_status": "draft",
+    "card_notes": [
+      "采用表 5 NASA 列及图 1 工作表；系数完整，但尚未复现第 191 页示例，当前为暂定实现。",
+      "已读新墨西哥大学公开的完整期刊PDF（正文表1–6、图1）；正文未指向补充文件或代码，出版社网页受访问限制，不能确认网页附件清单。全文链接与核验记录见 references/contract.md。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      20,
+      70
+    ],
+    "note_zh": "三个队列均为20–70岁成人；本技能采用NASA方程，其推导对象以非西班牙裔白人为主，未使用影响心率的药物且运动心电图无异常。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "体重指数"
+      ],
+      "unit": "kg/m^2",
+      "accept": {},
+      "range": [
+        10,
+        70
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用实测体重kg除以身高m的平方；范围为输入防错范围，不代表研究验证覆盖。"
+    },
+    {
+      "key": "resting_hr_bpm",
+      "label_zh": "静息心率",
+      "aliases": [
+        "RHR",
+        "resting HR",
+        "resting heart rate",
+        "静息脉搏"
+      ],
+      "unit": "/min",
+      "accept": {},
+      "range": [
+        25,
+        180
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "论文是在卧位休息5分钟后以心电图测量；其他设备测量与该协议不完全相同。"
+    },
+    {
+      "key": "activity_level",
+      "label_zh": "活动等级",
+      "aliases": [
+        "physical activity level",
+        "SR-PA level",
+        "体力活动等级"
+      ],
+      "unit": "1",
+      "range": [
+        1,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "图1的Level 1–5整数，不能输入活动加分值或0–4的SR-PA虚拟变量编码。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "age",
+        "年龄"
+      ],
+      "unit": "a",
+      "range": [
+        20,
+        70
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "模型使用的性别",
+      "aliases": [
+        "sex",
+        "gender",
+        "性别"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male/男/1，female/女/0；沿用论文二元编码。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "estimated_crf_mets",
+      "label_zh": "非运动模型估计心肺适能",
+      "unit": "MET"
+    },
+    {
+      "key": "estimated_vo2_ml_kg_min",
+      "label_zh": "对应最大摄氧量估计值",
+      "unit": "ml/kg/min"
+    },
+    {
+      "key": "activity_score_mets",
+      "label_zh": "活动等级对公式的加分",
+      "unit": "MET"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对完整期刊PDF表1–6、图1和第191页示例。45岁男性，193 lb、68 in、静息心率72、Level 2，原文印9.02 METs；用图1 BMI=193×703/68²及表5 NASA系数得约9.5118，括号公制87.7 kg、172 cm得约9.4605，均不在两位小数舍入容差0.005内。无逐项中间值或独立个体示例可支持推导更精确常数，保留全部原始系数。正文未点名补充材料或代码，出版社网页附件清单因访问限制未核验。"
+  }
+}
