@@ -1,0 +1,428 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "smartme-you-global-performance",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "认知游戏表现"
+  ],
+  "topic": [
+    "brain_cognition"
+  ],
+  "blurb_zh": "用同一轮七项SmartMe&You游戏的正确率和反应时计算总体表现。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体研究明确规定七项游戏正确率与反应时分别等权平均，补充表S11至正文表3可核对该计算。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02417-2",
+    "title": "Performance of the SmartMe&You serious video games for home telemonitoring is related to cognitive status and resting-state electroencephalographic markers in healthy and Parkinson's disease participants.",
+    "title_zh": "SmartMe&You居家远程监测认知游戏表现与健康及帕金森病参与者的认知状态和静息脑电指标相关",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Del Percio 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02417-2",
+    "supplements": [
+      {
+        "label": "ESM 1：表S1–S20、图S1–S13（计算核对用表S11）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02417-2/MediaObjects/11357_2026_2417_MOESM1_ESM.docx"
+      }
+    ],
+    "card_notes": [
+      "核对为表S11逐任务组均值至表3总体组均值的算术关系，并非个人原始记录复现。",
+      "本工具只接收平台已有的逐任务汇总值；正文与补充表的任务名称不完全一致，以任务编号对应。",
+      "正文与补充材料未链接本研究可下载源码；个体数据须向通讯作者合理申请。"
+    ],
+    "summary_zh": "这项研究发现，认知未受损老年人及帕金森病相关认知受损者的认知游戏表现与认知测验和静息脑电活动相关。个人报告只汇总同一轮游戏的总体正确率与反应时，不诊断认知障碍或预测认知下降。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      55,
+      90
+    ],
+    "note_zh": "年龄范围为PDCD组的纳入条件，并非健康组已报告的年龄极值；研究含认知未受损老年人和PD相关轻度认知障碍或轻中度痴呆者。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "task_1_accuracy_pct",
+      "label_zh": "任务1正确率",
+      "aliases": [
+        "Task #01 accuracy",
+        "Task 1 accuracy",
+        "第1项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_1_reaction_time_ms",
+      "label_zh": "任务1反应时",
+      "aliases": [
+        "Task #01 reaction time",
+        "Task 1 reaction time",
+        "第1项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "task_2_accuracy_pct",
+      "label_zh": "任务2正确率",
+      "aliases": [
+        "Task #02 accuracy",
+        "Task 2 accuracy",
+        "第2项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_2_reaction_time_ms",
+      "label_zh": "任务2反应时",
+      "aliases": [
+        "Task #02 reaction time",
+        "Task 2 reaction time",
+        "第2项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "task_3_accuracy_pct",
+      "label_zh": "任务3正确率",
+      "aliases": [
+        "Task #03 accuracy",
+        "Task 3 accuracy",
+        "第3项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_3_reaction_time_ms",
+      "label_zh": "任务3反应时",
+      "aliases": [
+        "Task #03 reaction time",
+        "Task 3 reaction time",
+        "第3项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "task_4_accuracy_pct",
+      "label_zh": "任务4正确率",
+      "aliases": [
+        "Task #04 accuracy",
+        "Task 4 accuracy",
+        "第4项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_4_reaction_time_ms",
+      "label_zh": "任务4反应时",
+      "aliases": [
+        "Task #04 reaction time",
+        "Task 4 reaction time",
+        "第4项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "task_5_accuracy_pct",
+      "label_zh": "任务5正确率",
+      "aliases": [
+        "Task #05 accuracy",
+        "Task 5 accuracy",
+        "第5项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_5_reaction_time_ms",
+      "label_zh": "任务5反应时",
+      "aliases": [
+        "Task #05 reaction time",
+        "Task 5 reaction time",
+        "第5项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "task_6_accuracy_pct",
+      "label_zh": "任务6正确率",
+      "aliases": [
+        "Task #06 accuracy",
+        "Task 6 accuracy",
+        "第6项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_6_reaction_time_ms",
+      "label_zh": "任务6反应时",
+      "aliases": [
+        "Task #06 reaction time",
+        "Task 6 reaction time",
+        "第6项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "task_7_accuracy_pct",
+      "label_zh": "任务7正确率",
+      "aliases": [
+        "Task #07 accuracy",
+        "Task 7 accuracy",
+        "第7项正确率"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务汇总值；0–100%，无量纲比例unit=1乘100。"
+    },
+    {
+      "key": "task_7_reaction_time_ms",
+      "label_zh": "任务7反应时",
+      "aliases": [
+        "Task #07 reaction time",
+        "Task 7 reaction time",
+        "第7项反应时"
+      ],
+      "unit": "ms",
+      "accept": {
+        "s": 1000
+      },
+      "range": [
+        0,
+        60000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原平台同一轮逐任务反应时汇总值；秒乘1000；必须大于0且不超过60000毫秒，上限仅为输入检查，不是论文诊断切点。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "年龄",
+        "age"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        0,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅提示论文PDCD组55–90岁纳入范围，不参与平均。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可省略；不参与平均或性别校正。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "global_accuracy_pct",
+      "label_zh": "总体正确率",
+      "unit": "%",
+      "note_zh": "七项正确率等权算术平均。"
+    },
+    {
+      "key": "global_reaction_time_ms",
+      "label_zh": "总体反应时",
+      "unit": "ms",
+      "note_zh": "七项反应时等权算术平均。"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Supplementary Table S11 Healthy column → Table 3 Healthy column (group-mean arithmetic)",
+        "quote": "Healthy\n87.9 ± 2.6 SE\n92.6 ± 2.1 SE\n97.9 ± 0.8 SE\n88.4 ± 2.2 SE\n91.7 ± 1.9 SE\n93.5 ± 2.1 SE\n91.9 ± 1.4SE\n339 ± 23 SE\n340 ± 22 SE\n282 ± 15 SE\n276 ± 12 SE\n275 ± 11 SE\n270 ± 10 SE\n282 ± 12 SE\nAccuracy (%)\n92.0 ± 1.2 SE\nReaction time (ms)\n295 ± 12 SE",
+        "values": [
+          92.0,
+          295
+        ],
+        "tolerance": "正确率绝对误差≤0.1个百分点，反应时≤1毫秒；输入组均值与输出组均值分别取一位小数或整数，允许两次舍入误差。",
+        "test": "tests/test_manifest.py::test_s11_to_table3_healthy"
+      },
+      {
+        "locator": "Supplementary Table S11 PDCD column → Table 3 PDCD column (group-mean arithmetic)",
+        "quote": "PDCD\n59.1 ± 3.7 SE\n64.7 ± 3.3 SE\n69.7 ± 3.4 SE\n55.5 ± 3.9 SE\n56.7 ± 3.9 SE\n62.6 ± 4.0 SE\n67.6 ± 3.0 SE\n425 ± 20 SE\n450 ± 18 SE\n392 ± 19 SE\n362 ± 17 SE\n366 ± 18 SE\n357 ± 17 SE\n421 ± 17 SE\nAccuracy (%)\n62.3 ± 2.8 SE\nReaction time (ms)\n396 ± 14 SE",
+        "values": [
+          62.3,
+          396
+        ],
+        "tolerance": "正确率绝对误差≤0.1个百分点，反应时≤1毫秒；两阶段打印舍入的误差界限，不使用标准误作为容差。",
+        "test": "tests/test_manifest.py::test_s11_to_table3_pdcd"
+      }
+    ]
+  }
+}
