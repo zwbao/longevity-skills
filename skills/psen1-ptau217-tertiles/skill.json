@@ -1,0 +1,195 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "psen1-ptau217-tertiles",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "rct_secondary",
+  "domains": [
+    "脑、认知与痴呆"
+  ],
+  "topic": [
+    "brain_cognition",
+    "genetics"
+  ],
+  "blurb_zh": "把已确认的 PSEN1 E280A 携带者血浆 pTau217 检测值对到哥伦比亚家系队列的三分位区间。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体试验二次分析印出第二代血浆 pTau217 的三分位界值，可用同平台个人测量分档。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.ebiom.2026.106390",
+    "title": "Baseline and placebo-related imaging, cerebrospinal fluid, plasma biomarker, and cognitive findings in unimpaired PSEN1 E280A mutation carriers and non-carriers in the Alzheimer's Prevention Initiative Autosomal Dominant Alzheimer's Disease Colombia Trial.",
+    "title_zh": "哥伦比亚阿尔茨海默病预防试验：认知未受损家系成员的生物标志物与认知变化",
+    "journal": "EBioMedicine",
+    "year": 2026,
+    "authors": "Bittner 等",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13400256/",
+    "supplements": [
+      {
+        "label": "Supplementary Appendix（方法、表 S1–S2、图 S1）",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2352396426002744-mmc1.docx"
+      },
+      {
+        "label": "Study Protocol v11",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/41/NCT01998841/Prot_000.pdf"
+      },
+      {
+        "label": "Statistical Analysis Plan v2",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/41/NCT01998841/SAP_001.pdf"
+      }
+    ],
+    "card_notes": [
+      "适用范围：哥伦比亚 PSEN1 E280A 家系、已确认携带该变异、测量时 30–60 岁且未达到 MCI 或痴呆诊断；使用论文中的 Roche Elecsys 第二代研究用血浆 pTau217 检测。不能仅凭同为 Roche 品牌认定检测一致。",
+      "这是三分位区间比较，不是 pTau217 阴性／中间／阳性诊断；图 4b 的双阈值策略另有单位表述冲突，本技能不实现。",
+      "原试验包括 85 名治疗组携带者、84 名安慰剂组携带者和 83 名非携带者。图 4d 的 156 名携带者合并两个治疗组，不是纯安慰剂自然史。",
+      "验证为 draft：已核对全文、补充附录、方案及统计计划，但未找到同时印出个人 pTau217 数值及预期分层结果的独立算例。",
+      "多名作者受雇于 Roche／Genentech，部分持股；Roche 参与资助，部分作者披露检测及预防研究相关专利或商业关系。"
+    ],
+    "summary_zh": "这项研究对哥伦比亚遗传性阿尔茨海默病家系成员的预防试验开展二次分析，发现认知尚未受损的突变携带者中，基线血浆标志物分组与随后认知障碍进展相关。个人报告只把同一检测方法得到的血浆测量值对到该队列的三分位区间，不计算个人发病概率或治疗获益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      30,
+      60
+    ],
+    "note_zh": "哥伦比亚 PSEN1 E280A 家系中认知未受损的已确认携带者；要求第二代研究用检测一致。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "ptau217_pg_ml",
+      "label_zh": "血浆 pTau217",
+      "aliases": [
+        "pTau217",
+        "p-tau217",
+        "plasma pTau217",
+        "plasma p-tau217",
+        "血浆磷酸化tau217",
+        "血浆磷酸化 tau 蛋白217",
+        "血浆p-tau217"
+      ],
+      "unit": "pg/mL",
+      "accept": {
+        "ng/L": 1,
+        "ng/mL": 1000
+      },
+      "unit_required": true,
+      "range": [
+        0,
+        1000
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限论文 Roche Elecsys 第二代研究用血浆检测的原始浓度；不接受对数、比例、血清或其他平台。范围仅为录入检查。"
+    },
+    {
+      "key": "age",
+      "label_zh": "检测时年龄",
+      "unit": "a",
+      "range": [
+        30,
+        60
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "按基线血浆采样时年龄判断适用性。"
+    },
+    {
+      "key": "psen1_e280a_carrier",
+      "label_zh": "已确认 PSEN1 E280A 携带状态",
+      "aliases": [
+        "PSEN1 E280A carrier",
+        "PSEN1 Glu280Ala carrier",
+        "PSEN1 E280A携带者"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=已有明确携带结果；0=非携带者。未知请留空，不能根据 pTau217 反推基因。"
+    },
+    {
+      "key": "cognitively_unimpaired",
+      "label_zh": "采样时认知未受损",
+      "aliases": [
+        "cognitively unimpaired",
+        "认知未受损"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=专业评估未达到 MCI 或痴呆标准；0=已有认知障碍。不能由单个 CDR 或自我感觉替代。"
+    },
+    {
+      "key": "colombian_kindred_member",
+      "label_zh": "哥伦比亚 PSEN1 E280A 家系成员",
+      "aliases": [
+        "Colombian PSEN1 E280A kindred member",
+        "哥伦比亚E280A家系成员"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=该家系成员；0=不是。未知请留空。"
+    },
+    {
+      "key": "roche_second_generation_assay",
+      "label_zh": "检测方法与论文第二代研究用方法一致",
+      "aliases": [
+        "Roche Elecsys second-generation pTau217 assay",
+        "Roche第二代pTau217研究用检测"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=实验室已确认与论文第二代研究用血浆方法一致；0=不一致。仅写 Elecsys、cobas 或 pTau217 不足以确认。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "ptau217_tertile",
+      "label_zh": "相对论文队列的血浆 pTau217 三分位区间",
+      "unit": "",
+      "note_zh": "lower / middle / upper；只表示论文区间，不是诊断或个人概率。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "正文 Results 的 Prognostic value 段及图 4d 印出三分位界值与最高组五年进展率，但没有同时列出某个人浓度及预期分层的独立算例；已核对全文、mmc1.docx（表 S1/S2、图 S1）、注册方案及统计计划。边界测试只核对规则，未重建 Kaplan–Meier 曲线。"
+  }
+}
