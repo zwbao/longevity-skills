@@ -1,0 +1,182 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "ancestry-specific-extreme-prs",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "case_control",
+  "domains": [
+    "阿尔茨海默病",
+    "多基因风险评分"
+  ],
+  "topic": [
+    "brain_cognition",
+    "genetics"
+  ],
+  "blurb_zh": "把已按论文相同模型和参考口径计算的个人阿尔茨海默病多基因评分，对到对应遗传祖源的极端阈值；不计算患病概率。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "正文表 3 印出四个祖源的模型、超参数和极端阈值，可对已计算且口径一致的个人 PRS 分层；预印本保持 draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.08.26362504",
+    "title": "Rare extreme polygenic risk scores strongly indicate Alzheimer's disease risk.",
+    "title_zh": "罕见极端多基因评分与阿尔茨海默病风险的关联",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Ward 等",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13622773/",
+    "supplements": [
+      {
+        "label": "Supplement 1：样本筛选及 JRip 规则工作簿（已核查；个人计算只使用正文表 3）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13622773/bin/media-1.xlsx"
+      }
+    ],
+    "code_url": "https://github.com/jmillerlab/prs_comparisons",
+    "card_notes": [
+      "预印本，未经同行评审；使用 2026 年 9 月 9 日版本。",
+      "输入必须是表 3 指定模型、指定祖源及同一参考标准化口径的已有 PRS；普通 PRS、百分位或自行标准化结果不能直接使用。",
+      "本文没有独立前瞻性验证。本技能只做阈值对照，不运行基因型评分、JRip 组合规则或终生风险模型。",
+      "作者代码仓库来源于本文引用的前序模型比较研究；核查了阈值 ≥ 的实现，但未运行受控 ADSP 原始数据分析。"
+    ],
+    "summary_zh": "这项研究在人类遗传病例对照样本中发现，特定祖源和评分模型下极端的多基因评分与阿尔茨海默病病例富集有关，部分非高风险载脂蛋白基因型携带者也会出现这一特征。个人报告只判断已有且计算口径一致的多基因评分是否达到相应研究阈值，不计算个人患病概率或作出诊断。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "prs_z",
+      "label_zh": "论文对应模型参考标准化 PRS",
+      "aliases": [
+        "参考标准化多基因风险评分",
+        "reference-standardized PRS",
+        "standardized PRS",
+        "PRS z-score"
+      ],
+      "unit": "1",
+      "range": [
+        -10,
+        10
+      ],
+      "unit_required": true,
+      "accept": {},
+      "required": true,
+      "from": "measurements",
+      "note_zh": "无量纲参考标准化分数，不接受原始 PRS 或百分位。[-10,10] 仅为录入校验界限，不是研究最大最小值；不得截断数值。模型与祖源必须另行核对。"
+    },
+    {
+      "key": "age",
+      "label_zh": "当前年龄",
+      "aliases": [
+        "Age",
+        "年龄"
+      ],
+      "unit": "a",
+      "range": [
+        65,
+        120
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "研究仅纳入末次接触年龄至少65岁者；本技能保守限制当前至少65岁。120岁为录入校验上限，不是论文最大年龄；年龄不参与阈值计算。"
+    },
+    {
+      "key": "ancestry",
+      "label_zh": "遗传推断祖源",
+      "aliases": [
+        "genetic ancestry",
+        "遗传祖源"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--ancestry",
+      "note_zh": "分类输入：AMR/AFR/EAS/EUR，接受小写。需遗传推断结果，不能以国籍或自报族裔推断。无连续单位。"
+    },
+    {
+      "key": "model",
+      "label_zh": "PRS模型标识",
+      "aliases": [
+        "PRS configuration",
+        "Optimal GWAS source and PRS"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--model",
+      "note_zh": "分类输入：仅接受 SKILL.md 列出的四个模型标识且必须与祖源匹配；它们是表3模型的本地名称，不是论文发布的PGS编号。需原评分报告证明GWAS、算法及超参数一致。"
+    },
+    {
+      "key": "standardization",
+      "label_zh": "参考标准化口径核实",
+      "aliases": [
+        "score standardization",
+        "分数标准化"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--standardization",
+      "note_zh": "分类输入仅 paper-reference：须已有来源证明确认与本文GenoPred参考标准化一致；不能仅看到z-score标签就填写。标识不是对原始数据的自动验证。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "prs_z",
+      "label_zh": "输入的参考标准化PRS",
+      "unit": "1"
+    },
+    {
+      "key": "threshold_z",
+      "label_zh": "表3该祖源极端阈值",
+      "unit": "1"
+    },
+    {
+      "key": "threshold_membership",
+      "label_zh": "相对论文阈值的分类",
+      "unit": "",
+      "note_zh": "at_or_above 表示 ≥ 阈值；below 表示 < 阈值。不是确诊、排除或风险概率。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；正文讨论中 AMR 与 EAS 对照者的已给定 PRS 极端分类已复现，例证保留如下。已核查全文表3、全部补充工作表及作者代码；未重算基因型到PRS、未复现受控ADSP全队列、未验证外部个体的评分口径或临床预测效能。",
+    "examples": [
+      {
+        "locator": "Discussion, AMR control with extreme PRS",
+        "quote": "Although the AMR control with extreme PRS was age 90+, they had a PRS that was close to the extreme threshold (0.561 observed PRS compared to the 0.543 threshold).",
+        "values": [
+          0.561,
+          0.543
+        ],
+        "tolerance": "按印出的三位小数精确比较；预期分类为原文明确指出的 extreme PRS。不推断该对照者后来是否发病。",
+        "test": "tests/test_manifest.py::test_printed_amr_control"
+      },
+      {
+        "locator": "Discussion, EAS control with extreme PRS",
+        "quote": "The EAS control with extreme PRS, on the other hand, was age 70–75 and had the second highest observed PRS in the EAS cohort (0.466 compared to an extreme threshold of 0.398 and a maximum PRS in the EAS cohort of 0.494).",
+        "values": [
+          0.466,
+          0.398
+        ],
+        "tolerance": "按印出的三位小数精确比较；预期分类为原文明确指出的 extreme PRS。测试年龄72仅为打印年龄区间内的合成校验输入，不参与分类。",
+        "test": "tests/test_manifest.py::test_printed_eas_control"
+      }
+    ]
+  }
+}
