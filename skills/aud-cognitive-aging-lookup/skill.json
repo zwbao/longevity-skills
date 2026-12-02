@@ -1,0 +1,219 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "aud-cognitive-aging-lookup",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "饮酒史",
+    "认知老化"
+  ],
+  "topic": [
+    "tobacco_alcohol",
+    "brain_cognition"
+  ],
+  "blurb_zh": "按年龄和已确认的终生酒精使用障碍史，查阅论文印出的认知老化等效年数及人群置信区间。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体研究表3完整印出年龄与终生AUD相关认知老化等效年数及置信区间，可按个人病史与年龄查表；预印本保留draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.22.26363720",
+    "title": "Alcohol use disorder accelerates age-related cognitive decline.",
+    "title_zh": "酒精使用障碍与年龄相关认知下降加速",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Hartz 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.09.22.26363720v1.full",
+    "supplements": [
+      {
+        "label": "正文PDF：表3（第8页）及内嵌补表1–5（第9–10页，均已读）",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.09.22.26363720v1.full.pdf"
+      }
+    ],
+    "summary_zh": "这项研究利用人类家系队列的长期饮酒史与认知横断面比较，发现终生酒精使用障碍史与较陡的年龄相关认知差异相关。个人报告只按年龄和已确认的病史匹配已发表的人群认知老化等效年数及其不确定性，不测量个人脑龄或预测治疗效果。",
+    "summary_status": "draft",
+    "card_notes": [
+      "预印本，未经同行评审；查表复现不等于临床验证。",
+      "只读表3原值；节点之间展示相邻两行，不插值或外推。补表系数经四舍五入，未据其重建连续模型或置信区间。",
+      "已核查全文、PDF内全部补表和Data/Code页。原始数据须向作者合理申请，未列公开研究代码仓库。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "lifetime_aud",
+      "label_zh": "终生酒精使用障碍史",
+      "aliases": [
+        "终生AUD史",
+        "既往终生酒精使用障碍史",
+        "lifetime AUD",
+        "lifetime alcohol use disorder",
+        "lifetime history of DSM-5 AUD"
+      ],
+      "unit": "1",
+      "accept": {
+        "1": 1
+      },
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "二元病史编码：1=已确认有，0=已确认无；未知不可当0。按最重饮酒时期DSM-5相关标准的访谈/专业评估记录，不是当前饮酒状态、症状计数或AUDIT-C分数。"
+    },
+    {
+      "key": "age",
+      "label_zh": "当前年龄",
+      "aliases": [
+        "年龄",
+        "age",
+        "current age",
+        "age at testing"
+      ],
+      "unit": "a",
+      "accept": {
+        "a": 1
+      },
+      "range": [
+        45,
+        75
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "此范围为表3覆盖范围，不是队列年龄范围或临床适用性验证。45、50、55、60、65、70、75岁直接查表；其间年龄仅显示相邻两行，不生成插值估计。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "仅兼容调用接口；表3不按性别分层，此输入不参与查表。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "age_years",
+      "label_zh": "输入年龄",
+      "unit": "a"
+    },
+    {
+      "key": "lifetime_aud",
+      "label_zh": "已确认的终生AUD史编码",
+      "unit": "1"
+    },
+    {
+      "key": "match_status",
+      "label_zh": "查表状态",
+      "note_zh": "exact=年龄节点一致；adjacent=只展示相邻节点，未估计输入年龄的值；no_lifetime_aud=无该病史，不提供暴露组估计。"
+    },
+    {
+      "key": "reference_age_lower",
+      "label_zh": "较低参考年龄节点",
+      "unit": "a",
+      "note_zh": "年龄恰为节点时两个参考节点相同；无终生AUD史时为null。"
+    },
+    {
+      "key": "equivalent_years_at_lower_age",
+      "label_zh": "较低年龄节点的人群认知老化等效年数",
+      "unit": "a",
+      "note_zh": "表3原值，不是输入者的脑龄；无终生AUD史时为null。"
+    },
+    {
+      "key": "ci_lower_at_lower_age",
+      "label_zh": "较低年龄节点人群95%置信区间下限",
+      "unit": "a"
+    },
+    {
+      "key": "ci_upper_at_lower_age",
+      "label_zh": "较低年龄节点人群95%置信区间上限",
+      "unit": "a"
+    },
+    {
+      "key": "reference_age_upper",
+      "label_zh": "较高参考年龄节点",
+      "unit": "a",
+      "note_zh": "年龄恰为节点时两个参考节点相同；无终生AUD史时为null。"
+    },
+    {
+      "key": "equivalent_years_at_upper_age",
+      "label_zh": "较高年龄节点的人群认知老化等效年数",
+      "unit": "a",
+      "note_zh": "表3原值，不是输入者的脑龄；无终生AUD史时为null。"
+    },
+    {
+      "key": "ci_lower_at_upper_age",
+      "label_zh": "较高年龄节点人群95%置信区间下限",
+      "unit": "a"
+    },
+    {
+      "key": "ci_upper_at_upper_age",
+      "label_zh": "较高年龄节点人群95%置信区间上限",
+      "unit": "a"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已逐行复现表3七个年龄节点及置信区间，但未独立复现其回归拟合与区间推导。已读全文、PDF补表1–5及Data/Code页；补表1的舍入系数不能精确还原表3，未提供完整协方差矩阵或公开拟合代码，因此仅实现原表查值，不声称连续年龄模型或个人预测有效。",
+    "examples": [
+      {
+        "locator": "Table 3, PDF p. 8, all seven rows",
+        "quote": "45  0.5 [-5.9, 6.9]\n50  2.7 [-3.2, 8.6]\n55  4.9 [-1.4, 11.2]\n60  7.1 [-0.5, 14.7]\n65  9.3 [0.0, 18.7]\n70  11.5 [0.2, 22.9]\n75  13.8 [0.2, 27.3]",
+        "values": [
+          45,
+          0.5,
+          -5.9,
+          6.9,
+          50,
+          2.7,
+          -3.2,
+          8.6,
+          55,
+          4.9,
+          -1.4,
+          11.2,
+          60,
+          7.1,
+          -0.5,
+          14.7,
+          65,
+          9.3,
+          0.0,
+          18.7,
+          70,
+          11.5,
+          0.2,
+          22.9,
+          75,
+          13.8,
+          0.2,
+          27.3
+        ],
+        "tolerance": "直接查表，精确等于印出的一位小数；这是表值复现，不是从原始数据或回归参数重新拟合。",
+        "test": "tests/test_manifest.py::test_printed_table_3"
+      }
+    ]
+  }
+}
