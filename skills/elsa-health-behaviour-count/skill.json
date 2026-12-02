@@ -1,0 +1,186 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "elsa-health-behaviour-count",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "topic": [
+    "tobacco_alcohol",
+    "physical_activity",
+    "brain_cognition"
+  ],
+  "domains": [
+    "健康行为计数",
+    "认知与痴呆"
+  ],
+  "blurb_zh": "用吸烟、每周饮酒天数和运动问卷计算三项行为计数，不估算个人痴呆概率。",
+  "intents": [
+    "cognition_dementia",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "预印本人群研究明确三项二元行为定义与等权相加规则，可用个人问卷计算0–3分；并非痴呆概率模型。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.07.07.26357433",
+    "title": "Potentially modifiable mediators of the association between child abuse and dementia",
+    "title_zh": "儿童虐待与痴呆关联中可能可改变的中介因素",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Taylor 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.07.07.26357433v1",
+    "supplements": [
+      {
+        "label": "Supplementary Materials：Tables 1–7、Figures 1–3（已核查）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/07/09/2026.07.07.26357433/DC1/embed/media-1.docx?download=true"
+      }
+    ],
+    "code_url": "https://github.com/sahmadiabhari/dementia_trends_ELSA",
+    "card_notes": [
+      "预印本，未经同行评审；使用2026年7月9日v1，validation保持draft。",
+      "计分仅取正文Methods/Mediators的三项行为定义；补充表为人群统计，没有个人输入—总分算例。",
+      "所列代码为论文引用的痴呆结局算法，非本研究行为计数或联合中介分析的发布代码。",
+      "已发现同题期刊版DOI 10.1080/20008066.2026.2751268；本次未用该版本替换指定的预印本。"
+    ],
+    "summary_zh": "这项研究在英国中老年人队列中发现，儿童虐待与后续痴呆有关，所考察因素仅解释其中部分关联，主要涉及心理健康。个人报告只计算自报吸烟、饮酒频率和运动情况构成的行为项目数及目标情景分差，不估算个人痴呆概率或干预收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "current_smoker_indicator",
+      "label_zh": "当前吸烟",
+      "aliases": [
+        "Smoking",
+        "current smoker",
+        "当前是否吸烟"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "0=目前不吸烟（包括已戒烟）；1=当前吸烟。仅整数；未知不得填0，不按包年或既往吸烟史代替。"
+    },
+    {
+      "key": "alcohol_days_per_week",
+      "label_zh": "每周饮酒天数",
+      "aliases": [
+        "drinking days per week",
+        "alcohol drinking frequency",
+        "一周饮酒天数"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        7
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每周有饮酒的天数计数，填0–7整数；unit=1表示计数。不是杯数、克数或持续时间，不作其他单位换算。至少5天计频繁饮酒。"
+    },
+    {
+      "key": "inactive_indicator",
+      "label_zh": "缺乏中等或剧烈运动",
+      "aliases": [
+        "Physical inactivity",
+        "never or rarely vigorous or moderate exercise",
+        "运动缺乏指示值"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=中等和剧烈运动均从不或很少做；0=不符合该描述。保留原文自报类别，不擅自规定分钟、步数或周频次阈值；无法确定需补问。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "age"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1
+      },
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "note_zh": "可省略，仅作背景，不参与计分；18–120为软件成人输入范围，并非研究验证范围。",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "sex"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "profile",
+      "note_zh": "可省略，仅作背景；接受male/男/1、female/女/0。",
+      "flag": "--sex"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "smoking_score",
+      "label_zh": "当前吸烟项得分",
+      "unit": "1"
+    },
+    {
+      "key": "frequent_alcohol_score",
+      "label_zh": "频繁饮酒项得分",
+      "unit": "1"
+    },
+    {
+      "key": "inactivity_score",
+      "label_zh": "缺乏中等或剧烈运动项得分",
+      "unit": "1"
+    },
+    {
+      "key": "health_behaviour_count",
+      "label_zh": "三项健康行为计数",
+      "unit": "1"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已核查v1全文Methods/Mediators、Results、全部补充Tables 1–7及Figures 1–3、引用的dementia_trends_ELSA代码和CMAverse方法实现，未找到同时列明个人三项输入与总分的算例。定义和5天阈值完整；补充表只有人群均值、比例和关联效应，不能充当个人算例。现有测试核查定义、范围和输入错误，不宣称复现个人算例。"
+  }
+}
