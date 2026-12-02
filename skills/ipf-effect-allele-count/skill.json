@@ -1,0 +1,407 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "ipf-effect-allele-count",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "遗传负担",
+    "肺部健康"
+  ],
+  "topic": [
+    "genetics",
+    "organ_aging"
+  ],
+  "blurb_zh": "用基因检测中指定17个位点的风险等位基因拷贝数，计算IPF等权遗传负担计数。",
+  "intents": [
+    "gene_variant"
+  ],
+  "triage": {
+    "reason_zh": "人体研究的补表6完整公开17个位点及风险等位基因，正文明确等权相加，可计算个人计数；缺少配对输入与总分示例，验证暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41514-026-00434-1",
+    "title": "Telomere integrity, epigenetic aging, and genetic burden shape biological aging trajectories in idiopathic pulmonary fibrosis.",
+    "title_zh": "端粒、表观遗传与遗传负担塑造特发性肺纤维化的衰老轨迹",
+    "journal": "npj Aging",
+    "year": 2026,
+    "authors": "Campisi 等",
+    "article_url": "https://www.nature.com/articles/s41514-026-00434-1",
+    "supplements": [
+      {
+        "label": "Supplementary information：补表6（第9页）为计分位点；含补表1–12、补图1–3及补充方法",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00434-1/MediaObjects/41514_2026_434_MOESM1_ESM.pdf"
+      }
+    ],
+    "card_notes": [
+      "本技能实现17位点等权EAC，不实现PGS005323或PGS004695加权PRS。",
+      "计分常数齐全，但论文没有公开配对的个体基因型和总分；验证状态为draft。",
+      "论文未链接研究专属代码；个体遗传数据需向作者申请，不用于本技能运行。"
+    ],
+    "summary_zh": "这项回顾性研究在特发性肺纤维化患者中发现，端粒与表观遗传衰老指标呈相关变化，较高遗传负担与较低肺功能有关。个人报告只计算指定面板的等权风险等位基因总数，不计算患病概率、肺功能或生物年龄。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "rs11191865_a_count",
+      "label_zh": "rs11191865 风险等位基因A拷贝数",
+      "aliases": [
+        "rs11191865 A allele count",
+        "rs11191865 A等位基因拷贝数",
+        "rs11191865 A EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为A，另一等位基因为G。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs12610495_g_count",
+      "label_zh": "rs12610495 风险等位基因G拷贝数",
+      "aliases": [
+        "rs12610495 G allele count",
+        "rs12610495 G等位基因拷贝数",
+        "rs12610495 G EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为G，另一等位基因为A。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs1278769_g_count",
+      "label_zh": "rs1278769 风险等位基因G拷贝数",
+      "aliases": [
+        "rs1278769 G allele count",
+        "rs1278769 G等位基因拷贝数",
+        "rs1278769 G EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为G，另一等位基因为A。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs1981997_g_count",
+      "label_zh": "rs1981997 风险等位基因G拷贝数",
+      "aliases": [
+        "rs1981997 G allele count",
+        "rs1981997 G等位基因拷贝数",
+        "rs1981997 G EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为G，另一等位基因为A。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs2034650_a_count",
+      "label_zh": "rs2034650 风险等位基因A拷贝数",
+      "aliases": [
+        "rs2034650 A allele count",
+        "rs2034650 A等位基因拷贝数",
+        "rs2034650 A EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为A，另一等位基因为G。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs2076295_g_count",
+      "label_zh": "rs2076295 风险等位基因G拷贝数",
+      "aliases": [
+        "rs2076295 G allele count",
+        "rs2076295 G等位基因拷贝数",
+        "rs2076295 G EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为G，另一等位基因为T。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs2609255_g_count",
+      "label_zh": "rs2609255 风险等位基因G拷贝数",
+      "aliases": [
+        "rs2609255 G allele count",
+        "rs2609255 G等位基因拷贝数",
+        "rs2609255 G EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为G，另一等位基因为T。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs2736100_a_count",
+      "label_zh": "rs2736100 风险等位基因A拷贝数",
+      "aliases": [
+        "rs2736100 A allele count",
+        "rs2736100 A等位基因拷贝数",
+        "rs2736100 A EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为A，另一等位基因为C。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs35705950_t_count",
+      "label_zh": "rs35705950 风险等位基因T拷贝数",
+      "aliases": [
+        "rs35705950 T allele count",
+        "rs35705950 T等位基因拷贝数",
+        "rs35705950 T EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为T，另一等位基因为G。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs4387287_a_count",
+      "label_zh": "rs4387287 风险等位基因A拷贝数",
+      "aliases": [
+        "rs4387287 A allele count",
+        "rs4387287 A等位基因拷贝数",
+        "rs4387287 A EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为A，另一等位基因为C。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs4727443_c_count",
+      "label_zh": "rs4727443 风险等位基因C拷贝数",
+      "aliases": [
+        "rs4727443 C allele count",
+        "rs4727443 C等位基因拷贝数",
+        "rs4727443 C EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为C，另一等位基因为A。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs5743890_t_count",
+      "label_zh": "rs5743890 风险等位基因T拷贝数",
+      "aliases": [
+        "rs5743890 T allele count",
+        "rs5743890 T等位基因拷贝数",
+        "rs5743890 T EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为T，另一等位基因为C。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs5743894_c_count",
+      "label_zh": "rs5743894 风险等位基因C拷贝数",
+      "aliases": [
+        "rs5743894 C allele count",
+        "rs5743894 C等位基因拷贝数",
+        "rs5743894 C EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为C，另一等位基因为T。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs6793295_c_count",
+      "label_zh": "rs6793295 风险等位基因C拷贝数",
+      "aliases": [
+        "rs6793295 C allele count",
+        "rs6793295 C等位基因拷贝数",
+        "rs6793295 C EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为C，另一等位基因为T。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs7725218_g_count",
+      "label_zh": "rs7725218 风险等位基因G拷贝数",
+      "aliases": [
+        "rs7725218 G allele count",
+        "rs7725218 G等位基因拷贝数",
+        "rs7725218 G EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为G，另一等位基因为A。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs7934606_c_count",
+      "label_zh": "rs7934606 风险等位基因C拷贝数",
+      "aliases": [
+        "rs7934606 C allele count",
+        "rs7934606 C等位基因拷贝数",
+        "rs7934606 C EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为C，另一等位基因为T。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "rs3893252_t_count",
+      "label_zh": "rs3893252 风险等位基因T拷贝数",
+      "aliases": [
+        "rs3893252 T allele count",
+        "rs3893252 T等位基因拷贝数",
+        "rs3893252 T EA count"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "补表6：风险等位基因为T，另一等位基因为C。按与论文一致的等位基因方向填0、1或2，缺失不得填0。不接受ALT剂量、人群频率或未对齐链方向的基因型。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "Age"
+      ],
+      "unit": "a",
+      "range": [
+        0,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选上下文；范围仅用于输入检查，不是论文适用年龄区间，不改变计数。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选上下文；男/女/其他/未知或male/female/other/unknown，不改变计数。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "effect_allele_count",
+      "label_zh": "17位点风险等位基因总数（EAC）",
+      "unit": "1",
+      "note_zh": "等权相加，理论范围0–34；无个人风险分档或概率。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对期刊全文、正文表1–7、补充方法、补表1–12与补图1–3。补图2印出48位患者的总分分布（范围10–22、均值16），但没有各人的17位点基因型或拷贝数；补表7和正文表5只有人群等位基因频率或计数，不能还原个人输入。Data availability说明个体遗传数据不公开；没有可复现的配对个人计分示例。"
+  }
+}
