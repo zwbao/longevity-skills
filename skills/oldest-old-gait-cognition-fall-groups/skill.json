@@ -1,0 +1,121 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "oldest-old-gait-cognition-fall-groups",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cohort",
+  "domains": ["步速、认知与跌倒"],
+  "topic": ["musculoskeletal_frailty", "brain_cognition"],
+  "blurb_zh": "用四米步行计时和既有认知诊断，查看九十岁以上人群的步速与认知分组及对应跌倒关联。",
+  "intents": ["frailty_mortality", "cognition_dementia"],
+  "triage": {
+    "reason_zh": "人体纵向队列印出性别特异步速切点、认知分组及表2发生率比，可用个人四米计时和既有诊断完成分组查表。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02516-0",
+    "title": "Enhancing fall risk assessment in the oldest old: The interplay of cognition and gait speed.",
+    "title_zh": "超高龄人群跌倒评估：认知与步速的共同作用",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Colcord 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02516-0",
+    "supplements": [],
+    "summary_zh": "这项研究在美国超高龄人群中发现，慢步速与认知损害和后续跌倒发生率的关联存在性别差异。个人报告只依据步行计时与既有认知诊断确定研究分组，并显示对应人群的发生率比，不计算个人跌倒概率或干预获益。",
+    "summary_status": "draft",
+    "card_notes": [
+      "使用方法部分分组规则及表2按性别分层的人口学调整列；表格查表已核对，不表示重新拟合或验证原回归模型。",
+      "已读取出版社HTML全文、PDF及表1–3；页面未列补充文件或公开代码，个体数据仅可向研究方申请。",
+      "切点为队列中位数，作者明确指出尚不是临床验证阈值。"
+    ]
+  },
+  "population": {
+    "age_years": [90, 103.3],
+    "note_zh": "美国The 90+ Study主分析1099人，女性749人、男性350人；女性最高103.3岁，男性101.9岁；以白人为主，须已完成标准四米步行和专业认知评估。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["marker", "value", "unit"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "walk_4m_time_s",
+      "label_zh": "四米步行时间",
+      "aliases": ["四米步行时间", "4米步行时间", "四米步行测试计时", "Four-Meter Walk Test time", "4MWT time", "4-m walk time"],
+      "unit": "s",
+      "accept": {"min": 60},
+      "range": [1, 300],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "平时速度、四米计时段，起点前0.6米加速、终点后1.5米减速。1–300秒为工具输入合理性检查，不是论文切点。不能用TUG、静止起步的其他方案或未完成测试的零值替代。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": ["年龄", "age", "chronological age"],
+      "unit": "a",
+      "range": [90, 103.3],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "按岁输入，仅检查主分析样本年龄范围，不重新按个人年龄校准IRR；男性超过101.9岁时报告外推提示。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "研究性别分层",
+      "aliases": ["性别", "sex"],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female或male，对应论文Women与Men；无其他分层公式，不能猜测。"
+    },
+    {
+      "key": "cognition",
+      "label_zh": "既有专业认知评估结论",
+      "aliases": ["认知状态", "cognitive status", "cognitive diagnosis"],
+      "required": true,
+      "from": "argument",
+      "flag": "--cognition",
+      "note_zh": "normal=无认知损害；cind=认知损害但无痴呆；dementia=痴呆。应为与步行测试同期的专业评估结论，不能根据主观健忘或单项量表分数自行诊断。"
+    }
+  ],
+  "outputs": [
+    {"key": "walk_4m_time_s", "label_zh": "四米步行时间", "unit": "s"},
+    {"key": "gait_speed_m_s", "label_zh": "四米计时换算步速", "unit": "m/s"},
+    {"key": "slow_gait_cutoff_m_s", "label_zh": "本研究该性别慢步速切点", "unit": "m/s", "note_zh": "严格低于切点才属于慢步速；不是临床验证阈值。"},
+    {"key": "gait_cognition_group", "label_zh": "步速与认知研究分组", "note_zh": "none/slow_gait/impaired_cognition/both；不是个人高低风险标签。"},
+    {"key": "sex_stratum", "label_zh": "研究性别分层", "note_zh": "female或male。"},
+    {"key": "group_irr", "label_zh": "对应人群的跌倒发生率比", "unit": "1", "note_zh": "表2人口学调整列，相对同一性别none组；不是个人跌倒概率。"},
+    {"key": "ci_lower", "label_zh": "人群IRR的95%置信区间下限", "unit": "1", "note_zh": "none组未印出区间，返回null。"},
+    {"key": "ci_upper", "label_zh": "人群IRR的95%置信区间上限", "unit": "1", "note_zh": "none组未印出区间，返回null。"}
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 2; Demographic-adjusted, Women, Slow gait row (table cells)",
+        "quote": "Demographic-adjusted\nWomen\nSlow gait\n1.33\n(1.03–1.72)",
+        "values": [1.33, 1.03, 1.72],
+        "tolerance": "按印出的性别与分组查表，精确匹配两位小数；不声称复现个人计时病例或原始回归拟合。测试覆盖表2男女全部四组。",
+        "test": "tests/test_manifest.py::test_printed_table_2"
+      },
+      {
+        "locator": "Table 2; Demographic-adjusted, Men, Both row (table cells)",
+        "quote": "Demographic-adjusted\nMen\nBoth (slow gait + impaired cognition)\n2.34\n(1.66–3.30)",
+        "values": [2.34, 1.66, 3.30],
+        "tolerance": "直接查表，精确等于印出的两位小数；输入为印出的Men与Both分组。",
+        "test": "tests/test_manifest.py::test_printed_table_2"
+      }
+    ]
+  }
+}
