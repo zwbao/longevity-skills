@@ -1,0 +1,93 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "vacs-cci-survival",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cohort",
+  "domains": ["临床年龄与可穿戴"],
+  "topic": ["biological_age", "screening_prevention"],
+  "blurb_zh": "把已有的 VACS-CCI 总分换算为十年生存率近似；部分印刷示例尚未复现。",
+  "intents": ["frailty_mortality"],
+  "triage": {
+    "reason_zh": "人体队列附录2公布总分转十年生存率的全部多项式系数，可用个人已有评分计算，但部分表格值与公式不符，验证暂为草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.ebiom.2026.106371",
+    "title": "Chronological versus physiological age for 10-year survival estimation: a real-world healthsystem-wide cohort analysis.",
+    "title_zh": "用实足年龄与生理年龄估计十年生存：医疗系统真实世界队列分析",
+    "journal": "EBioMedicine",
+    "year": 2026,
+    "authors": "Justice 等",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13400850/",
+    "supplements": [{
+      "label": "Appendices 1–4（mmc1.docx）；使用 Appendix 2 equation 1，核对 Table 2 / Appendix 3",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2352396426002549-mmc1.docx"
+    }],
+    "card_notes": [
+      "已核对全文及合并补充材料的附录1–4；分析代码需向通讯作者索取，未公开下载，个体数据受 VA 管理限制。",
+      "只接收已有 VACS-CCI 总分，不从化验和诊断重新生成总分；不计算个人生理年龄。",
+      "公式原样保留；12组印刷示例中3组未在输入及输出的舍入容差内复现，验证状态为草稿。",
+      "总分计算范围限于表2/附录3印刷中位分数的覆盖区间10.3–54.8；这不是论文临床切点。"
+    ],
+    "summary_zh": "这项研究在美国退伍军人就诊队列中发现，结合常规临床信息和共病的评分比仅用实足年龄更能区分长期生存情况，复杂慢病人群的差异更明显。个人报告只把已有的综合评分换算为十年生存率近似，不估计还能活多少年，也不将队列的生理年龄赋给个人。",
+    "summary_status": "draft"
+  },
+  "population": {
+    "age_years": [30, 90],
+    "note_zh": "美国 VHA 就诊人群，2007–2017年索引就诊，随访至2021年；女性较少，尚需 VHA 外部验证。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["marker", "value", "unit"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "vacs_cci_score",
+      "label_zh": "VACS-CCI 总分",
+      "aliases": ["VACS-CCI", "VACS CCI", "VACS-CCI score", "VACS CCI score", "VACS-CCI评分", "VACS-CCI总分", "Veterans Ageing Cohort Study-Charlson Comorbidity Index"],
+      "unit": "score",
+      "range": [10.3, 54.8],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接收已经计算好的 VACS-CCI，不是普通 CCI 或 VACS 1.0/2.0。原评分理论范围0–100；本实现为避免多项式外推，仅接受表2/附录3已列示中位分数覆盖的10.3–54.8分。范围外不意味着分数无效。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": ["age", "年龄"],
+      "unit": "a",
+      "range": [30, 90],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选，仅用于核对研究年龄范围，不重复计入已有总分。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选：male/female 或男/女，仅作背景记录，评分转生存率方程不另加性别项。"
+    }
+  ],
+  "outputs": [{
+    "key": "survival_10y_pct",
+    "label_zh": "十年生存率（原多项式近似，验证草稿）",
+    "unit": "%"
+  }],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已检查全文表1–3和mmc1.docx附录1–4。附录2方程1的系数齐全，12组表2输入/输出中9组在印刷舍入容差内吻合；43.9→43.4%、54.8→8.2%、39.3→58.9%三组不吻合，原式分别约43.0432%、7.9242%、58.5316%。保留原系数、不拟合或更正；tests/test_manifest.py保留3个严格预期失败用例。原因可能涉及拟合误差或原表细节，但未得到作者代码核实，不能宣称已完整复现。"
+  }
+}
