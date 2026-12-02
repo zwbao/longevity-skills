@@ -1,0 +1,294 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "caide-dementia-risk",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "认知与神经退行"
+  ],
+  "topic": [
+    "brain_cognition",
+    "cardiovascular",
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用中年年龄、教育、血压、体重、胆固醇和活动情况计算CAIDE痴呆风险评分，可选已知APOE状态。",
+  "intents": [
+    "cognition_dementia",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体队列正文给出完整积分权重和20年风险方程，可用个人常规指标复现表4六个示例。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/s1474-4422(06)70537-3",
+    "title": "Risk score for the prediction of dementia risk in 20 years among middle aged people: a longitudinal, population-based study.",
+    "title_zh": "中年人二十年痴呆风险的CAIDE评分",
+    "journal": "The Lancet Neurology",
+    "year": 2006,
+    "authors": "Kivipelto 等",
+    "article_url": "https://www.thelancet.com/journals/laneur/article/PIIS1474-4422(06)70537-3/fulltext",
+    "supplements": [],
+    "card_notes": [
+      "计算依据为正文表2积分和第736页风险方程，表4提供复现实例。全文经作者名下公开副本核对；出版社页面访问受限，补充材料目录无法独立核实，已读正文未引用补充材料或公开代码。"
+    ],
+    "summary_zh": "这项研究在芬兰中年人群中发现，年龄、教育和血管及生活方式因素组成的评分能够预测晚年的痴呆发生。个人报告只计算基础版或含遗传信息版的积分、模型概率和给定目标下的模型变化，不计算诊断、寿命或治疗获益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      39,
+      64
+    ],
+    "note_zh": "芬兰东部CAIDE队列，中年测量且存活至晚年复查者；超出基线年龄范围不计算，不可外推到当代中国人群。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "age",
+      "label_zh": "测量时年龄",
+      "aliases": [
+        "年龄",
+        "age",
+        "baseline age"
+      ],
+      "unit": "a",
+      "range": [
+        39,
+        64
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "测量时已满的整数周岁；仅接受原推导队列39–64岁。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "性别",
+        "sex"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "论文分类female/女或male/男。"
+    },
+    {
+      "key": "education_years",
+      "label_zh": "受教育年数",
+      "aliases": [
+        "教育年限",
+        "受教育年限",
+        "education",
+        "years of education"
+      ],
+      "unit": "a",
+      "range": [
+        0,
+        30
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "完成的整数教育年数，不自动舍入。"
+    },
+    {
+      "key": "sbp_mmhg",
+      "label_zh": "收缩压",
+      "aliases": [
+        "SBP",
+        "systolic blood pressure",
+        "高压",
+        "收缩期血压"
+      ],
+      "unit": "mmHg",
+      "accept": {
+        "kPa": 7.500617
+      },
+      "range": [
+        60,
+        300
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body-mass index",
+        "body mass index",
+        "体重指数"
+      ],
+      "unit": "kg/m^2",
+      "range": [
+        10,
+        80
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "tc_mmol_l",
+      "label_zh": "总胆固醇",
+      "aliases": [
+        "TC",
+        "TCHO",
+        "CHOL",
+        "total cholesterol",
+        "血清总胆固醇"
+      ],
+      "unit": "mmol/L",
+      "accept": {
+        "mg/dL": 0.0258631837579206
+      },
+      "molar_mass": 386.65,
+      "range": [
+        1,
+        25
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "active",
+      "label_zh": "达到论文活动定义",
+      "aliases": [
+        "physically active",
+        "physical activity",
+        "活动状态"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "整数0或1；1=每周至少两次闲暇活动，每次至少20–30分钟并出汗、气喘；其余为0。不填每周次数。"
+    },
+    {
+      "key": "apoe_e4",
+      "label_zh": "APOE ε4携带状态",
+      "aliases": [
+        "APOE ε4",
+        "APOE e4",
+        "APOE ε4 status",
+        "ε4携带"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅模型2必需；整数0=非携带者，1=至少携带一份ε4；未知留空，不能按0处理。不输入等位基因份数。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "model",
+      "label_zh": "模型版本"
+    },
+    {
+      "key": "caide_score",
+      "label_zh": "CAIDE积分",
+      "unit": "score"
+    },
+    {
+      "key": "dementia_20y_pct",
+      "label_zh": "20年痴呆模型估计概率",
+      "unit": "%"
+    },
+    {
+      "key": "screening_category",
+      "label_zh": "论文筛查积分分档"
+    },
+    {
+      "key": "age_points",
+      "label_zh": "年龄积分",
+      "unit": "score"
+    },
+    {
+      "key": "education_points",
+      "label_zh": "教育积分",
+      "unit": "score"
+    },
+    {
+      "key": "sex_points",
+      "label_zh": "性别积分",
+      "unit": "score"
+    },
+    {
+      "key": "sbp_points",
+      "label_zh": "收缩压积分",
+      "unit": "score"
+    },
+    {
+      "key": "bmi_points",
+      "label_zh": "BMI积分",
+      "unit": "score"
+    },
+    {
+      "key": "cholesterol_points",
+      "label_zh": "总胆固醇积分",
+      "unit": "score"
+    },
+    {
+      "key": "activity_points",
+      "label_zh": "活动积分",
+      "unit": "score"
+    },
+    {
+      "key": "apoe_points",
+      "label_zh": "APOE积分",
+      "unit": "score"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 4, p738 (column order: low Model 1/2, intermediate Model 1/2, high Model 1/2)",
+        "quote": "score=0 score=0 score=10 score=10 score=15 score=18\nRisk of dementia 0·13% 0·09% 6·91% 4·06% 35·55% 48·93%",
+        "values": [
+          0,
+          10,
+          15,
+          18,
+          0.13,
+          0.09,
+          6.91,
+          4.06,
+          35.55,
+          48.93
+        ],
+        "tolerance": "积分精确一致；概率绝对误差≤0.005个百分点，符合表4百分比保留两位小数。各输入分类及测试代表值见references/contract.md。",
+        "test": "tests/test_manifest.py::test_table4_printed_examples"
+      }
+    ]
+  }
+}
