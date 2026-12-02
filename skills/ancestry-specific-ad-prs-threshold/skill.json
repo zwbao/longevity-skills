@@ -1,0 +1,188 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "ancestry-specific-ad-prs-threshold",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "case_control",
+  "domains": [
+    "认知与遗传风险"
+  ],
+  "topic": [
+    "brain_cognition",
+    "genetics"
+  ],
+  "blurb_zh": "将同模型、同参考标准化的阿尔茨海默病多基因评分与祖源特异研究阈值对照。",
+  "intents": [
+    "cognition_dementia",
+    "gene_variant"
+  ],
+  "triage": {
+    "reason_zh": "人体研究补表 S20–S21 公布祖源特异模型及切点，可对已按相同方法和参考标准化得到的个人 PRS 分档；预印本保留 draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.02.26362060",
+    "title": "Alzheimer's Polygenic Risk Scores Are Not Interchangeable: Evidence from 1,752 Models.",
+    "title_zh": "不同阿尔茨海默病多基因风险评分不能互换",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Ward 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.09.02.26362060v1.full",
+    "supplements": [
+      {
+        "label": "Supplementary Tables S1–S22（计算使用 S20–S21）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/09/07/2026.09.02.26362060/DC2/embed/media-2.xlsx?download=true"
+      },
+      {
+        "label": "Supplementary Figures S1–S3",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/09/07/2026.09.02.26362060/DC1/embed/media-1.pdf?download=true"
+      }
+    ],
+    "code_url": "https://github.com/jmillerlab/prs_comparisons",
+    "card_notes": [
+      "预印本，未经同行评审；仅实现已计算 PRS 的阈值对照。",
+      "AMR 的 λ 在正文与补表存在差异；采用相互一致的 S20、S21。S15 的 EUR 参数列也有冲突，未用于定义该模型。",
+      "未发布可直接加载的逐位点权重和原研究完整标准化成品；不能从基因型、原始 PRS 或当前软件默认输出重新生成同标度分数。"
+    ],
+    "summary_zh": "这项研究比较人群中多种阿尔茨海默病多基因风险评分，发现同一个人的评分会随算法和参数改变，适合的分组阈值也随遗传祖源不同。个人报告只将已有且计算方法与参考标准化一致的评分与相应研究切点对照，不计算个人患病概率或诊断。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "prs_z_score",
+      "label_zh": "标准化多基因风险评分",
+      "aliases": [
+        "PRS z-score",
+        "Standardized PRS",
+        "标准化PRS",
+        "AD PRS z-score",
+        "多基因风险评分z值"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -10,
+        10
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅限与 S21 所选模型、预处理及参考标准化一致的既有分数；不接受原始 PRS、百分位或自行重算的 z 分数。范围是输入错误拦截线，不是论文参考区间。"
+    },
+    {
+      "key": "age",
+      "label_zh": "测量时实足年龄",
+      "aliases": [
+        "年龄",
+        "Age"
+      ],
+      "unit": "a",
+      "range": [
+        65,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "论文排除未满65岁者；120是输入合理性上限，不代表论文最大年龄。年龄不参与阈值计算。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别背景",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male/female/other/unknown/男/女；不参与阈值计算。"
+    },
+    {
+      "key": "provenance",
+      "label_zh": "个人PRS计算来源记录",
+      "aliases": [
+        "PRS provenance",
+        "评分计算说明"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--provenance",
+      "note_zh": "JSON 文件：ancestry、model_id、gwas、algorithm、hyperparameters、score_scale、matches_paper_processing、source_note。各字段和接受值见 SKILL.md；不按民族猜祖源，不替原计算方作同标度声明。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "prs_z_score",
+      "label_zh": "输入的标准化PRS",
+      "unit": "score"
+    },
+    {
+      "key": "threshold_score",
+      "label_zh": "该祖源和模型的研究阈值",
+      "unit": "score"
+    },
+    {
+      "key": "prs_group",
+      "label_zh": "阈值对照组",
+      "note_zh": "below_threshold 或 at_or_above_threshold；无临床诊断含义。"
+    },
+    {
+      "key": "genetic_ancestry",
+      "label_zh": "来源记录中的遗传祖源"
+    },
+    {
+      "key": "model_id",
+      "label_zh": "论文PRS模型编号"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已复现 S21 的四行祖源—阈值查表及图6的等号归组规则。已查全文、Supplementary Figures S1–S3、Supplementary Tables S1–S22及作者代码，未见可用公开个人基因型复现对应标准化PRS的完整示例；未复现原始评分、病例对照优化或独立临床验证。AMR λ 与 S15 的 EUR 参数冲突已在合同记录。",
+    "examples": [
+      {
+        "locator": "Supplementary Table S21, A6/E6, A7/E7, A8/E8, A9/E9",
+        "quote": "African\t-0.217\nAdmixed American\t-0.103\nEast Asian\t-0.146\nEuropean\t-0.082",
+        "values": [
+          -0.217,
+          -0.103,
+          -0.146,
+          -0.082
+        ],
+        "tolerance": "精确匹配表中三位小数的切点；这是阈值查表复现，不是基因型评分或个体概率复现。",
+        "test": "tests/test_manifest.py::test_s21_printed_threshold_lookup"
+      },
+      {
+        "locator": "Figure 6 caption, EUR PRS grouping",
+        "quote": "PRS < -0.082; orange: above threshold, PRS ≥ -0.082",
+        "values": [
+          -0.082
+        ],
+        "tolerance": "直接使用印出的边界，等号归入上组；不推测未公布的更精确切点。",
+        "test": "tests/test_manifest.py::test_figure6_printed_equality_rule"
+      }
+    ]
+  },
+  "data_files": [
+    {
+      "path": "data/thresholds.json",
+      "source_url": "https://www.medrxiv.org/content/medrxiv/early/2026/09/07/2026.09.02.26362060/DC2/embed/media-2.xlsx?download=true",
+      "license": "CC-BY-NC-4.0 (source); factual threshold/model transcription",
+      "redistributable": "yes",
+      "sha256": "72c2228b94828086ab9510bdd6a69b91fb9d900fe9a2d4908952bb37f15ab03e"
+    }
+  ]
+}
