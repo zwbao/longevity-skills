@@ -1,0 +1,637 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "mitoage",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human",
+    "cell_line"
+  ],
+  "evidence": "in_vitro",
+  "domains": [
+    "蛋白、代谢与器官年龄"
+  ],
+  "topic": [
+    "biological_age",
+    "aging_biology"
+  ],
+  "blurb_zh": "用25项血浆蛋白自然对数丰度及性别计算暂定的线粒体相关蛋白评分。",
+  "intents": [
+    "proteomic_organ_age"
+  ],
+  "triage": {
+    "reason_zh": "正文表2与补充数据1公开25蛋白权重、截距和男性系数，可对质控后自然对数丰度计算个人线性评分；未找到完整个人输入与预测值对照，保留暂定状态。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41514-026-00449-8",
+    "title": "The blood proteome predicts the impact of circulating factors on age-related mitochondrial health.",
+    "title_zh": "血液蛋白组预测循环因子对年龄相关线粒体健康的影响",
+    "journal": "npj Aging",
+    "year": 2026,
+    "authors": "Heimler 等",
+    "article_url": "https://www.nature.com/articles/s41514-026-00449-8",
+    "supplements": [
+      {
+        "label": "Heimler et al_Supplemental Figures and Tables",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00449-8/MediaObjects/41514_2026_449_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Supplementary Data 1：MitoAge 权重表",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00449-8/MediaObjects/41514_2026_449_MOESM2_ESM.xlsx"
+      }
+    ],
+    "code_url": "https://github.com/juliancandia/eNetXplorer",
+    "card_notes": [
+      "同行评审论文，npj Aging 12:158（2026）；本实现仍在验证，尚无完整个人输入与论文预测值的复现。",
+      "使用补充数据1的完整精度权重。代码链接是通用建模包，不是作者发布的 MitoAge 预测程序。",
+      "只读取已质控的自然对数丰度；不重做队列异常值处理或缺失值插补，不给出绝对耗氧量或年龄换算。"
+    ],
+    "summary_zh": "这项研究用不同年龄人群的血清处理人原代成纤维细胞，发现循环蛋白与细胞线粒体呼吸差异及部分体能指标相关。个人报告只计算已测血浆蛋白对应的线性评分，不换算为年龄、疾病风险或治疗效果。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      22,
+      92
+    ],
+    "note_zh": "GESTALT健康成人横断面样本；同一批受试者的血清用于两种人原代成纤维细胞，未进行独立人群外部验证。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "s2578_67_ln_rfu",
+      "label_zh": "单核细胞趋化蛋白1（自然对数丰度）",
+      "aliases": [
+        "MCP-1",
+        "CCL2",
+        "2578-67",
+        "SL000038",
+        "ln(MCP-1 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s2970_60_ln_rfu",
+      "label_zh": "双调蛋白（自然对数丰度）",
+      "aliases": [
+        "AREG",
+        "2970-60",
+        "SL000136",
+        "ln(AREG RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s5508_62_ln_rfu",
+      "label_zh": "组织蛋白酶D（自然对数丰度）",
+      "aliases": [
+        "Cathepsin D",
+        "CTSD",
+        "5508-62",
+        "SL000344",
+        "ln(Cathepsin D RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3497_13_ln_rfu",
+      "label_zh": "干扰素α2（自然对数丰度）",
+      "aliases": [
+        "IFN-aA",
+        "IFNA2",
+        "3497-13",
+        "SL002075",
+        "ln(IFN-aA RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s2634_2_ln_rfu",
+      "label_zh": "白细胞介素2受体γ亚基（自然对数丰度）",
+      "aliases": [
+        "IL-2 sRg",
+        "IL2RG",
+        "2634-2",
+        "SL003307",
+        "ln(IL-2 sRg RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s10363_13_ln_rfu",
+      "label_zh": "SMAD3（自然对数丰度）",
+      "aliases": [
+        "SMAD3",
+        "10363-13",
+        "SL004097",
+        "ln(SMAD3 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3232_28_ln_rfu",
+      "label_zh": "抗酒石酸酸性磷酸酶5（自然对数丰度）",
+      "aliases": [
+        "TrATPase",
+        "ACP5",
+        "3232-28",
+        "SL004118",
+        "ln(TrATPase RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3059_50_ln_rfu",
+      "label_zh": "B细胞活化因子（自然对数丰度）",
+      "aliases": [
+        "BAFF",
+        "TNFSF13B",
+        "3059-50",
+        "SL004327",
+        "ln(BAFF RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s4393_3_ln_rfu",
+      "label_zh": "成纤维细胞生长因子16（自然对数丰度）",
+      "aliases": [
+        "FGF-16",
+        "FGF16",
+        "4393-3",
+        "SL004334",
+        "ln(FGF-16 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3535_84_ln_rfu",
+      "label_zh": "Dickkopf相关蛋白1（自然对数丰度）",
+      "aliases": [
+        "DKK1",
+        "3535-84",
+        "SL004367",
+        "ln(DKK1 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s2630_12_ln_rfu",
+      "label_zh": "白细胞介素1受体辅助蛋白（自然对数丰度）",
+      "aliases": [
+        "IL-1 R AcP",
+        "IL1RAP",
+        "2630-12",
+        "SL004588",
+        "ln(IL-1 R AcP RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s2826_53_ln_rfu",
+      "label_zh": "外胚层发育不良蛋白A（自然对数丰度）",
+      "aliases": [
+        "EDA",
+        "2826-53",
+        "SL004644",
+        "ln(EDA RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s5460_60_ln_rfu",
+      "label_zh": "DDX19B（自然对数丰度）",
+      "aliases": [
+        "DEAD-box protein 19B",
+        "DDX19B",
+        "5460-60",
+        "SL004750",
+        "ln(DEAD-box protein 19B RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s4249_64_ln_rfu",
+      "label_zh": "核苷二磷酸激酶B（自然对数丰度）",
+      "aliases": [
+        "NDP kinase B",
+        "NME2",
+        "4249-64",
+        "SL004921",
+        "ln(NDP kinase B RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s2944_66_ln_rfu",
+      "label_zh": "NBL1（自然对数丰度）",
+      "aliases": [
+        "DAN",
+        "NBL1",
+        "2944-66",
+        "SL005156",
+        "ln(DAN RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s10344_334_ln_rfu",
+      "label_zh": "白细胞介素10受体α（自然对数丰度）",
+      "aliases": [
+        "IL-10 Ra",
+        "IL10RA",
+        "10344-334",
+        "SL005173",
+        "ln(IL-10 Ra RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3860_7_ln_rfu",
+      "label_zh": "蛋白酶体α6亚基（自然对数丰度）",
+      "aliases": [
+        "PSA6",
+        "PSMA6",
+        "3860-7",
+        "SL005630",
+        "ln(PSA6 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3810_50_ln_rfu",
+      "label_zh": "FGR（自然对数丰度）",
+      "aliases": [
+        "FGR",
+        "3810-50",
+        "SL006912",
+        "ln(FGR RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s4389_2_ln_rfu",
+      "label_zh": "沙漠刺猬蛋白（自然对数丰度）",
+      "aliases": [
+        "DHH",
+        "4389-2",
+        "SL007003",
+        "ln(DHH RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3874_8_ln_rfu",
+      "label_zh": "泛素结合酶E2 L3（自然对数丰度）",
+      "aliases": [
+        "UB2L3",
+        "UBE2L3",
+        "3874-8",
+        "SL008157",
+        "ln(UB2L3 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s3405_6_ln_rfu",
+      "label_zh": "UFC1（自然对数丰度）",
+      "aliases": [
+        "UFC1",
+        "3405-6",
+        "SL010529",
+        "ln(UFC1 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s4963_19_ln_rfu",
+      "label_zh": "ARPP19（自然对数丰度）",
+      "aliases": [
+        "ARP19",
+        "ARPP19",
+        "4963-19",
+        "SL011708",
+        "ln(ARP19 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s4549_78_ln_rfu",
+      "label_zh": "岩藻糖基转移酶5（自然对数丰度）",
+      "aliases": [
+        "FUT5",
+        "4549-78",
+        "SL014008",
+        "ln(FUT5 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s4394_71_ln_rfu",
+      "label_zh": "成纤维细胞生长因子8A（自然对数丰度）",
+      "aliases": [
+        "FGF-8A",
+        "FGF8",
+        "4394-71",
+        "SL014308",
+        "ln(FGF-8A RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "s5245_40_ln_rfu",
+      "label_zh": "AMPK α2β2γ1复合物（自然对数丰度）",
+      "aliases": [
+        "AMPK a2b2g1",
+        "PRKAA2 PRKAB2 PRKAG1",
+        "5245-40",
+        "SL016549",
+        "ln(AMPK a2b2g1 RFU)"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        30
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受 SomaScan 1.3K 对应 SOMAmer 的实验室质控后自然对数 RFU；不是原始 RFU、log2、NPX、z分数或常规蛋白浓度。范围仅用于发现格式错误，不是健康参考区间。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅提示研究适用年龄；不进入公式。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "研究模型使用的性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male/男为1，female/女为0；Table 2 标为 Sex (Male)。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "mitoage_score",
+      "label_zh": "MitoAge 线性评分（暂定）",
+      "unit": "score",
+      "note_zh": "按公开系数计算的线性评分，不是岁数、百分位或已校准的绝对耗氧量。"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "data/coefficients.csv",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00449-8/MediaObjects/41514_2026_449_MOESM2_ESM.xlsx",
+      "license": "CC BY 4.0",
+      "sha256": "55e9d15842656e3ca3359b6586455b06b2e4158dd98c50eea30b1c469153cdc7",
+      "redistributable": "yes"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已查期刊全文与PDF、PMC全文、表1–4、图1–5、补充图表PDF、Supplementary Data 1全部三个工作表及eNetXplorer代码。权重齐全，但没有完整25蛋白及性别输入对应的个人预测值；图4仅有散点和样本编号，不能作为数值用例。仅按正文所述自然对数输入执行线性式，无法核对作者最终输入矩阵与预测尺度；不推测额外中心化、标准化或输出转换。"
+  }
+}
