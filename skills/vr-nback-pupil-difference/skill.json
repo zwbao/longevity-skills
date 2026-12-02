@@ -1,0 +1,180 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "vr-nback-pupil-difference",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "method",
+  "topic": [
+    "brain_cognition"
+  ],
+  "domains": [
+    "工作记忆与瞳孔反应"
+  ],
+  "blurb_zh": "用VR工作记忆任务中已标准化的瞳孔均值，计算高负荷与低负荷反应差值。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体方法验证研究明确个体标准化瞳孔2-back减0-back读出，无须队列系数；预印本仅提供暂定的描述性个人差值。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.07.15.26358187",
+    "title": "Initial Technical and Clinical Validation of Mobile Pupillometry with Virtual Reality: A Digital Biomarker for Screening Cognitive Function and Impairment",
+    "title_zh": "虚拟现实移动瞳孔测量的初步技术与临床验证：认知功能及损害筛查的数字标志物",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Brendler 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.07.15.26358187v1.full",
+    "supplements": [],
+    "code_url": "https://github.molgen.mpg.de/spoormaker/VR-Experimental-Presentation",
+    "card_notes": [
+      "预印本，未经同行评审；2026年7月17日发布。",
+      "补充材料入口未列出独立附件；公开代码为VR任务呈现与记录，患者数据须经伦理审批后向作者申请。",
+      "本技能接收已经处理好的标准化条件均值；原文Methods区块均值与Figure 2六秒时间窗表述不一致，未自行决定原始信号取窗。",
+      "仅局部复现相邻负荷差值，主读出没有直接印出的完整个人算例。"
+    ],
+    "summary_zh": "这项人体方法验证研究发现，虚拟现实任务中的瞳孔反应随工作记忆负荷变化，并在健康人中具有重测稳定性，在不同认知状态人群中呈现不同反应形状。个人报告只计算已标准化瞳孔条件均值之间的差值，不计算认知障碍概率或认知年龄。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "pupil_0back_z",
+      "label_zh": "0-back标准化瞳孔均值",
+      "aliases": [
+        "0-back mean pupil size z",
+        "0-back standardized pupil size",
+        "0-back瞳孔z分数"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一次VR任务的个人时间序列统一z标准化后，先求区块均值再对同条件区块求均值。无量纲z分数；±20仅为软件防误填范围，不是论文正常范围。不能输入毫米直径、百分比或分条件单独标准化值。"
+    },
+    {
+      "key": "pupil_2back_z",
+      "label_zh": "2-back标准化瞳孔均值",
+      "aliases": [
+        "2-back mean pupil size z",
+        "2-back standardized pupil size",
+        "2-back瞳孔z分数"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一次VR任务的个人时间序列统一z标准化后，先求区块均值再对同条件区块求均值。无量纲z分数；±20仅为软件防误填范围，不是论文正常范围。不能输入毫米直径、百分比或分条件单独标准化值。"
+    },
+    {
+      "key": "pupil_fixation_z",
+      "label_zh": "注视标准化瞳孔均值",
+      "aliases": [
+        "注视 mean pupil size z",
+        "注视 standardized pupil size",
+        "注视瞳孔z分数"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "同一次VR任务的个人时间序列统一z标准化后，先求区块均值再对同条件区块求均值。无量纲z分数；±20仅为软件防误填范围，不是论文正常范围。不能输入毫米直径、百分比或分条件单独标准化值。"
+    },
+    {
+      "key": "pupil_1back_z",
+      "label_zh": "1-back标准化瞳孔均值",
+      "aliases": [
+        "1-back mean pupil size z",
+        "1-back standardized pupil size",
+        "1-back瞳孔z分数"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "同一次VR任务的个人时间序列统一z标准化后，先求区块均值再对同条件区块求均值。无量纲z分数；±20仅为软件防误填范围，不是论文正常范围。不能输入毫米直径、百分比或分条件单独标准化值。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "pupil_2back_minus_0back_z",
+      "label_zh": "2-back减0-back",
+      "unit": "1",
+      "note_zh": "主要读出；无认知障碍诊断切点。"
+    },
+    {
+      "key": "pupil_0back_minus_fixation_z",
+      "label_zh": "0-back减注视",
+      "unit": "1",
+      "note_zh": "仅在提供可选注视均值时输出。"
+    },
+    {
+      "key": "pupil_1back_minus_0back_z",
+      "label_zh": "1-back减0-back",
+      "unit": "1",
+      "note_zh": "仅在提供可选1-back均值时输出。"
+    },
+    {
+      "key": "pupil_2back_minus_1back_z",
+      "label_zh": "2-back减1-back",
+      "unit": "1",
+      "note_zh": "仅在提供可选1-back均值时输出。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已核对正文、37页PDF（含Table 1及Figures 1–4）、补充材料入口、Data/Code及公开Unity仓库。测试局部复现Results的相邻负荷均值差（群体估计）；未找到同时印出个人2-back、0-back输入及主差值输出的完整算例，数据不公开，且Methods与Figure 2取窗表述不一致。因此不声称完成个人主读出或原始信号流水线验证。",
+    "examples": [
+      {
+        "locator": "Results: Construct validity of cognition-assessed mobile pupillometry; PDF p.14, lines 305–309 (selected printed cells)",
+        "quote": "M0-back = -0.040 … M1-back = 0.291 … M2-back = 0.923 … ß1-back – 0-back = 0.331 … ß2-back – 1-back = 0.633",
+        "values": [
+          -0.04,
+          0.291,
+          0.923,
+          0.331,
+          0.633
+        ],
+        "tolerance": "绝对误差≤0.0015：两个输入均值与印出的差值各保留三位小数，各可有0.0005舍入误差；仅核对相邻条件群体差值，不是个人主读出算例。",
+        "test": "tests/test_manifest.py::test_printed_adjacent_contrasts"
+      }
+    ]
+  }
+}
