@@ -1,0 +1,167 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "aud-cognitive-aging-lookup",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "认知老化",
+    "终生饮酒史"
+  ],
+  "topic": [
+    "brain_cognition",
+    "tobacco_alcohol"
+  ],
+  "blurb_zh": "按年龄和终生酒精使用障碍史，查表获得人群认知老化等效年数及置信区间；仅支持45至75岁间论文印出的七个年龄点。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体研究表3完整印出七个年龄点的认知老化等效年数及区间，可结合个人终生AUD史精确查表；预印本保留草稿状态。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.22.26363720",
+    "title": "Alcohol use disorder accelerates age-related cognitive decline.",
+    "title_zh": "酒精使用障碍与年龄相关认知下降加速",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Hartz 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.09.22.26363720v1.full",
+    "supplements": [
+      {
+        "label": "正文内Supplementary Tables 1–5（已读取PDF第9–10页；个人读出使用第8页表3）",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.09.22.26363720v1.full#T4"
+      }
+    ],
+    "summary_zh": "这项人群研究结合长期饮酒史发现，有终生酒精使用障碍史者的总认知和流体认知表现与年龄的负向关联更强。个人报告只在论文印出的年龄点匹配总认知的人群老化等效年数和置信区间，不测量个人脑龄或预测戒酒后的改变。",
+    "summary_status": "draft",
+    "card_notes": [
+      "预印本，未经同行评审；2026年9月23日版本1。",
+      "认知结局按评估时年龄作组间比较；长期随访饮酒史不等于测得每个人的纵向认知下降。",
+      "仅直接复现表3查表值，未重拟合模型。补表1系数经舍入，不能准确重建表3；补表4–5的表头与表2对应系数存在不一致，未用于本技能。",
+      "全文、PDF及全部五张正文内补表、Data/Code页已读。数据需向作者合理申请，未列出研究代码仓库。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "lifetime_aud",
+      "label_zh": "终生AUD史",
+      "aliases": [
+        "终生酒精使用障碍史",
+        "既往酒精使用障碍史",
+        "lifetime AUD",
+        "lifetime alcohol use disorder"
+      ],
+      "unit": "1",
+      "accept": {
+        "1": 1
+      },
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "二值：0无、1有。应有明确评估记录，按最严重饮酒时期符合至少2项DSM-5/DSM-5-TR标准的研究定义；不是当前饮酒、AUDIT-C分数或自行数症状。未知必须补充信息，不能填0。数据类型为问卷/病史。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "年龄（岁）",
+        "age at testing",
+        "Baseline Age"
+      ],
+      "unit": "a",
+      "accept": {
+        "a": 1
+      },
+      "range": [
+        45,
+        75
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅接受表3印出的45、50、55、60、65、70、75岁。这是查表支持范围，不是推导样本完整年龄范围。其他年龄退出3，不插值或取整。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选male/female，不参与查表；表3没有性别分层。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "age_years",
+      "label_zh": "输入年龄",
+      "unit": "a"
+    },
+    {
+      "key": "lifetime_aud",
+      "label_zh": "输入终生AUD史",
+      "unit": "1"
+    },
+    {
+      "key": "equivalent_years",
+      "label_zh": "总认知的人群老化等效年数",
+      "unit": "a",
+      "note_zh": "有AUD时为表3值；无AUD时为参照定义0，不是个人脑龄。"
+    },
+    {
+      "key": "ci_lower_years",
+      "label_zh": "人群估计95%置信区间下限",
+      "unit": "a",
+      "note_zh": "参照组为null，不是个人预测区间。"
+    },
+    {
+      "key": "ci_upper_years",
+      "label_zh": "人群估计95%置信区间上限",
+      "unit": "a",
+      "note_zh": "参照组为null，不是个人预测区间。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已直接复现表3七行查表值，但不是重算原回归模型。已核对全文、PDF、补表1—5和Data/Code页；补表1的舍入系数无法准确重建表3，未公布未舍入系数和协方差矩阵，不能提供表外年龄及其区间，亦无独立个人预测验证。",
+    "examples": [
+      {
+        "locator": "Table 3, PDF page 8, Baseline Age / Estimated cognitive aging equivalent to AUD [95% CI]",
+        "quote": "60 7.1 [-0.5, 14.7]\n75 13.8 [0.2, 27.3]",
+        "values": [
+          60,
+          7.1,
+          -0.5,
+          14.7,
+          75,
+          13.8,
+          0.2,
+          27.3
+        ],
+        "tolerance": "直接查表，精确等于印出的一位小数；测试同时逐行核对其余五个年龄点，不声称重拟合模型。",
+        "test": "tests/test_manifest.py::test_table_3_printed_rows"
+      }
+    ]
+  }
+}
