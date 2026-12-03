@@ -1,0 +1,133 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "cg05917797-median-comparison",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "认知与脑健康"
+  ],
+  "topic": [
+    "brain_cognition"
+  ],
+  "blurb_zh": "将血液 cg05917797 甲基化 M 值与研究中位数比较，不计算痴呆概率。",
+  "intents": [
+    "cognition_dementia",
+    "epigenetic_age"
+  ],
+  "triage": {
+    "reason_zh": "人体前瞻队列图2印出cg05917797的M值中位数，可用个人同尺度测量作数值分档；预印本且无个人算例，保留草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.07.08.26357554",
+    "title": "Blood DNA Methylation Predicts Long-Term Risk of Dementia in Prospective Cohorts",
+    "title_zh": "血液DNA甲基化与长期痴呆风险",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Maihofer 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.07.08.26357554v1.full",
+    "supplements": [
+      {
+        "label": "补充方法与图1–5（已核对）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/07/13/2026.07.08.26357554/DC1/embed/media-1.docx?download=true"
+      }
+    ],
+    "card_notes": [
+      "预印本，未经同行评审。个人计算仅使用图2的印出中位数。",
+      "补充方法与图1–5已取得；正文引用的补表1–6、补充数据1–3未取得。没有复现个人预测算例。"
+    ],
+    "summary_zh": "这项研究在基线认知健康的人群中发现，血液中一个DNA甲基化位点与多年后的痴呆发生存在关联，并在独立队列中得到支持。个人报告只比较该位点的血液甲基化M值与研究印出的中位数，不计算个人痴呆概率或生物年龄。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      65,
+      79
+    ],
+    "note_zh": "图2中位数来自WHIMS基线无痴呆女性，主要为欧洲祖源；外部队列复制的是关联，未验证此中位数的个人分类性能。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "cg05917797_m_value",
+      "label_zh": "cg05917797甲基化M值",
+      "aliases": [
+        "cg05917797 M-value",
+        "cg05917797 methylation m-value",
+        "cg05917797 M值",
+        "血液cg05917797甲基化M值"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        -20,
+        20
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "需外周血、与论文兼容预处理的M值；无量纲单位写1。不能输入β值、百分比、原始强度或脑组织结果。范围仅为输入错误检查。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "age"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "只用于人群适用性提示，不改变中位数比较。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "sex"
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/male/女/男/unknown；仅用于人群适用性提示。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "cg05917797_m_value",
+      "label_zh": "本次血液cg05917797甲基化M值",
+      "unit": "1"
+    },
+    {
+      "key": "median_comparison",
+      "label_zh": "相对研究印出中位数的位置",
+      "note_zh": "below_printed_median、above_printed_median 或 at_printed_median_unassigned；不是临床风险等级。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已核对medRxiv与PMC全文、图2、补充方法与图1–5、Europe PMC附件包及Data/Code页。图2只印出M值中位数4.66，没有个人输入对应的预测输出，也未说明等于中位数时的分组。补表1–6及补充数据1–3未取得。本技能仅比较印出的中位数；常数抄录检查和合成输入测试不算论文算例复现。"
+  }
+}
