@@ -1,0 +1,144 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "weighted-oneill-spatial-entropy",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "脑影像与身体功能"
+  ],
+  "topic": [
+    "brain_cognition",
+    "musculoskeletal_frailty",
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用个人脑网络社区占比和邻域配对比例计算加权空间熵。",
+  "intents": [
+    "imaging"
+  ],
+  "triage": {
+    "reason_zh": "人体研究正文式（1）完整公开加权空间熵公式，可用个人影像导出的社区及配对比例计算；无印出的个人输入—输出示例，暂定验证。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1111/acel.70596",
+    "title": "Poorer Physical Function Is Associated With Elevated Spatial Entropy in the Aging Brain Network Landscape.",
+    "title_zh": "身体功能较差与老化脑网络的空间熵升高相关",
+    "journal": "Aging Cell",
+    "year": 2026,
+    "authors": "McIntyre 等",
+    "article_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/acel.70596",
+    "supplements": [
+      {
+        "label": "Data S1：扩展方法、表 S1、图 S1–S12",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70596&file=acel70596-sup-0001-DataS1.docx"
+      },
+      {
+        "label": "Data S2：作者核对清单",
+        "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70596&file=acel70596-sup-0002-DataS2.docx"
+      }
+    ],
+    "code_url": "https://github.com/rlyday/brain-network-spatial-entropy",
+    "card_notes": [
+      "公式来自本文第 2.7 节式（1）。代码链接来自被引用的方法论文，并非本文发布的独立分析仓库。",
+      "本实现只读个人影像导出的概率表，不处理原始 MRI 或自动生成社区图；同一次运行只计算一个指定体素邻域。",
+      "两份补充文件均已通过 Europe PMC 镜像读取。个体影像数据需向通讯作者申请，未公开下载。"
+    ],
+    "summary_zh": "这项研究在认知正常的社区老年人及年轻成人中发现，部分脑区的脑网络空间熵在老年人中更高，并与较差身体功能和较高体重指数相关。个人报告只根据本人脑网络的社区占比与邻域配对比例计算指定邻域的加权空间熵，不计算脑龄、身体功能评分或未来风险。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "p_a_fraction",
+      "label_zh": "全脑社区占比",
+      "aliases": [
+        "全脑社区比例",
+        "whole-brain community fraction",
+        "p_a^n"
+      ],
+      "unit": "1",
+      "accept": {
+        "%": 0.01
+      },
+      "range": [
+        0,
+        1
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "重复测量族：marker 后用 |社区编号 标识每个社区，例如 p_a_fraction|A；必须列出全脑所有实际社区，占比严格大于零且总和为 1。不是邻域内占比。"
+    },
+    {
+      "key": "p_ab_fraction",
+      "label_zh": "相邻配对比例",
+      "aliases": [
+        "邻域配对概率",
+        "contiguous pair proportion",
+        "p_ab"
+      ],
+      "unit": "1",
+      "accept": {
+        "%": 0.01
+      },
+      "range": [
+        0,
+        1
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "重复测量族：marker 后用 |社区A|社区B 标识矩阵元素。需填完整 M×M 对称矩阵（含零），整个矩阵和为 1，不是逐行条件概率。只交同一次扫描的一个邻域。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅作背景，不进入公式；输入范围为软件检查，不是论文验证年龄范围。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可省略，仅作背景，不进入公式。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "spatial_entropy_nats",
+      "label_zh": "指定邻域的加权 O’Neill 空间熵",
+      "unit": "1",
+      "note_zh": "自然对数尺度（nats）；未归一化，不是年龄、风险、身体功能评分或全脑平均值。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对正文第 2.7 节式（1）、图 1–5、Data S1 的扩展方法与表 S1/图 S1–S12、Data S2 作者清单，未发现同时给出个人全脑社区占比、完整邻域配对概率和对应熵值的示例。图 1 的色标不是指定输入的计算结果；表 S1 和相关图是人群统计。被引用方法论文链接的 entropyCalc.m 也无带期望输出的测试数据，个体影像未公开。测试仅核对公式代数、单位和输入契约，不宣称复现论文。"
+  }
+}
