@@ -1,0 +1,167 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "onset-age-cci-contrast",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "临床年龄与可穿戴"
+  ],
+  "topic": [
+    "biological_age",
+    "organ_aging"
+  ],
+  "blurb_zh": "按首次诊断年龄比较年龄校正共病负担的模型预测差值。",
+  "intents": [
+    "biological_age"
+  ],
+  "triage": {
+    "reason_zh": "补表2公开首次诊断年龄与当前年龄交互项系数，可按个人年龄计算同一表型的年龄校正CCI预测差值；无个人数值示例，暂定A。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41746-026-02913-x",
+    "title": "Unsupervised characterization of 100,272 EHR patients identifies high-risk groups and comorbidities linked to premature aging.",
+    "title_zh": "电子病历中的首次诊断年龄与共病负担",
+    "journal": "npj Digital Medicine",
+    "year": 2026,
+    "authors": "Xian 等",
+    "article_url": "https://www.nature.com/articles/s41746-026-02913-x",
+    "supplements": [
+      {
+        "label": "Supplementary Information：Table 2，PDF第26–32页",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41746-026-02913-x/MediaObjects/41746_2026_2913_MOESM1_ESM.pdf"
+      }
+    ],
+    "code_url": "https://github.com/suxian06/patient-topic-modeling",
+    "card_notes": [
+      "按作者代码，结局为年龄校正 CCI；补表未给截距，差值计算中截距抵消。",
+      "只支持补表2实际列出的82个phecode，各自是独立回归，不能把多个疾病的差值相加。",
+      "尚未复现论文印出的个人示例；年龄预测时钟的训练后权重未在所检查材料中提供。"
+    ],
+    "summary_zh": "这项研究分析人的电子病历，发现疾病组合和首次诊断年龄与共病负担、衰老及死亡结局存在关联。个人报告只计算同一疾病在固定当前年龄下、两种首次诊断年龄对应的共病负担模型预测差值，不计算生物年龄、绝对共病评分或死亡概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "age",
+      "label_zh": "当前实足年龄",
+      "aliases": [
+        "chronological age",
+        "当前年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "onset_age_years",
+      "label_zh": "首次记录该疾病时的年龄",
+      "aliases": [
+        "首次诊断年龄",
+        "发病年龄",
+        "phenotype onset age",
+        "age at first diagnosis"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "range": [
+        0,
+        110
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "reference_onset_age_years",
+      "label_zh": "参照首次记录年龄",
+      "aliases": [
+        "参照首次诊断年龄",
+        "对照发病年龄",
+        "reference onset age"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "range": [
+        0,
+        110
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "phecode",
+      "label_zh": "表型编码（非ICD编码）",
+      "aliases": [
+        "Phecode",
+        "表型代码"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--phecode",
+      "note_zh": "须为补表2所列字符串；401.1为正文核对的原发性高血压。不可按代码数值插值。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "接受female、male、unknown；对照两边性别相同，性别项抵消，无需提供。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "phecode",
+      "label_zh": "本次计算的表型编码"
+    },
+    {
+      "key": "cci_contrast",
+      "label_zh": "本人首次记录年龄相对参照年龄的年龄校正CCI预测差值",
+      "unit": "score",
+      "note_zh": "同一当前年龄、性别和单个表型模型下的关联对照；不是个人测得CCI或死亡概率。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已检查出版社全文、正文图表、Supplementary Information全部13幅补图及6张补表、作者两个notebook。补表2列系数、R²和P值，但未印出含当前年龄及两种首次记录年龄输入的CCI差值示例；图5和补图9是群体关联，notebook没有可核对的个人输出。系数抄录与代数/接口测试不算复现个人示例。"
+  },
+  "data_files": [
+    {
+      "path": "data/table2.tsv",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41746-026-02913-x/MediaObjects/41746_2026_2913_MOESM1_ESM.pdf",
+      "license": "CC-BY-4.0",
+      "sha256": "1b03081846ee036d72bb444ba263bd4a946d4b21afaeb502ddb229d55577f8c7",
+      "redistributable": "yes"
+    }
+  ]
+}
