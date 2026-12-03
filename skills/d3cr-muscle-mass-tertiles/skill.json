@@ -1,0 +1,190 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "d3cr-muscle-mass-tertiles",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "肌肉量",
+    "身体功能"
+  ],
+  "topic": [
+    "musculoskeletal_frailty",
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用 D3Cr 检测肌肉量和体重，分别归入绝经后老年女性研究的绝对量与相对量三分位组。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "正文表1及补表S1印出完整三分位切点，可用个人D3Cr肌肉量和体重计算并分别分档；无个人算例，验证保持草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1093/gerona/glag200",
+    "title": "Examining the relationship between D3Cr muscle mass, physical performance, and functional limitation in postmenopausal women.",
+    "title_zh": "绝经后女性 D3Cr 肌肉量、体能与功能受限的关系",
+    "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+    "year": 2026,
+    "authors": "Banack 等",
+    "article_url": "https://academic.oup.com/biomedgerontology/article/81/10/glag200/8763687",
+    "supplements": [
+      {
+        "label": "补表 S1–S5 及图 S1-A–C（DOCX）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13589783/bin/glag200_supplementary_data.docx"
+      },
+      {
+        "label": "Europe PMC 补充文件下载包（已读取）",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13589783/supplementaryFiles"
+      }
+    ],
+    "summary_zh": "这项研究在绝经后老年女性中发现，较低的 D3Cr 肌肉量与较差的体能及更多自报功能受限存在横断面关联。个人报告只计算肌肉量占体重的比例并分别归入研究的绝对量与相对量分组，不预测个人失能概率或干预获益。",
+    "summary_status": "draft",
+    "card_notes": [
+      "正文通过 PMC/Europe PMC 全文核对，补充 DOCX 的全部表格和图形已检查；未链接公开分析代码，WHI 个体数据需申请及方案审批。",
+      "表2、正文叙述与摘要的 SPPB 均值不一致，补表S1与表1种族计数也不一致；计算只采用两表明确印出的切点。",
+      "仅接受实验室已报告的 D3Cr 肌肉量，不从尿样或其他体成分方法推算。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      74.9,
+      101.5
+    ],
+    "note_zh": "WHI 美国绝经后女性；超出观察年龄仅作参考组归档，不能视为已验证分层。"
+  },
+  "inputs_status": "draft",
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已读 PMC/Europe PMC 正文表1–4及补充DOCX内表S1–S5、图S1-A–C。表1与S1的切点完整，但未印个人D3Cr肌肉量和体重对应比值及分档的算例；图中调整后组均值也不是个人预测。测试仅核对印出的区间端点及合成输入，未冒充论文算例复现。"
+  },
+  "inputs": [
+    {
+      "key": "d3cr_muscle_mass_kg",
+      "label_zh": "D3Cr肌肉量",
+      "aliases": [
+        "D3Cr 肌肉量",
+        "D3Cr muscle mass",
+        "D3-creatine muscle mass",
+        "D₃Cr muscle mass",
+        "D3肌酸稀释法肌肉量"
+      ],
+      "unit": "kg",
+      "accept": {
+        "g": 0.001,
+        "lb": 0.45359237
+      },
+      "range": [
+        0.1,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "实验室已报告的D3Cr稀释法全身骨骼肌质量；不得替换为BIA、DXA或尿肌酐。范围仅为软件输入检查，不是论文切点。"
+    },
+    {
+      "key": "body_weight_kg",
+      "label_zh": "体重",
+      "aliases": [
+        "体质量",
+        "body weight",
+        "body mass",
+        "weight"
+      ],
+      "unit": "kg",
+      "accept": {
+        "g": 0.001,
+        "lb": 0.45359237
+      },
+      "range": [
+        20,
+        300
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "与D3Cr检测尽量同期的实测总体重。范围仅为软件输入检查，不是论文切点。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "Age"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "年龄不改变切点；软件成人范围不是研究观察年龄范围。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "Sex"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "仅接受female/f/女/女性；参考组不包含男性。"
+    },
+    {
+      "key": "postmenopausal",
+      "label_zh": "绝经状态",
+      "aliases": [
+        "postmenopausal status",
+        "已绝经"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--postmenopausal",
+      "note_zh": "须确认yes/是/已绝经；不能由年龄推断。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "d3cr_body_weight_ratio",
+      "label_zh": "D3Cr肌肉量与体重之比",
+      "unit": "1"
+    },
+    {
+      "key": "d3cr_body_weight_percent",
+      "label_zh": "D3Cr肌肉量占体重百分比",
+      "unit": "%"
+    },
+    {
+      "key": "absolute_tertile",
+      "label_zh": "绝对肌肉量研究三分位组",
+      "unit": "1",
+      "note_zh": "1/2/3 对应 T1/T2/T3；不是诊断。"
+    },
+    {
+      "key": "relative_tertile",
+      "label_zh": "相对肌肉量研究三分位组",
+      "unit": "1",
+      "note_zh": "1/2/3 对应 T1/T2/T3；不是诊断。"
+    }
+  ]
+}
