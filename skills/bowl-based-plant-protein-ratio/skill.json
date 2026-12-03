@@ -1,0 +1,95 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "bowl-based-plant-protein-ratio",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cross_sectional",
+  "domains": ["饮食与营养", "认知与脑"],
+  "topic": ["diet_nutrition", "brain_cognition"],
+  "blurb_zh": "按同一参照碗估计植物和动物蛋白食物的体积，计算植物类占比。",
+  "intents": ["cognition_dementia"],
+  "triage": {
+    "reason_zh": "人体横断面研究定义了按碗估计的植物蛋白食物占比，可用个人记录计算；全文与补表未印个人输入输出算例，验证为 draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02454-x",
+    "title": "Lifestyle correlates of verbal memory in community-dwelling older adults.",
+    "title_zh": "社区老年人言语记忆的生活方式相关因素",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Ding 与 Chan",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02454-x",
+    "supplements": [{
+      "label": "ESM 1：补充表 S1–S6（已核对）",
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02454-x/MediaObjects/11357_2026_2454_MOESM1_ESM.docx"
+    }],
+    "card_notes": [
+      "已核对出版社全文、PDF、正文表格及唯一补充文件；论文未链接公开代码，数据需向通讯作者申请。",
+      "本文的蛋白食物按碗估计体积；不是按营养素蛋白质克数计算。",
+      "没有印出个人碗数输入与占比输出的配对示例，技能仍在验证。"
+    ],
+    "summary_zh": "这项研究在香港社区老年人中观察到睡眠质量、家务活动及膳食结构与言语记忆存在关联，其中植物蛋白食物占比与再认表现呈非线性关系。个人报告只计算按碗估计的植物蛋白食物体积占比，不预测记忆分数、痴呆风险或寿命。",
+    "summary_status": "draft"
+  },
+  "population": {
+    "age_years": [60, 80],
+    "note_zh": "香港社区老年人，能理解中文且按 HK-MoCA 排除疑似痴呆；关联不直接外推到其他人群，占比算术不依赖年龄。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["marker", "value", "unit"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "plant_food_bowl_equivalents",
+      "label_zh": "植物蛋白食物碗当量",
+      "aliases": ["植物蛋白食物每日碗数", "豆类及豆制品碗当量", "plant protein food bowl equivalents", "plant protein food volume"],
+      "unit": "1",
+      "accept": {"1": 1},
+      "range": [0, 100],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "日均食物体积/同一参照碗体积的无量纲数，可含小数。按论文类别计豆类、豆制品等，不是蛋白质克数，不含另外归类的谷物、蔬菜和水果。0–100 仅为产品排错范围。"
+    },
+    {
+      "key": "animal_food_bowl_equivalents",
+      "label_zh": "动物蛋白食物碗当量",
+      "aliases": ["动物蛋白食物每日碗数", "肉鱼蛋奶碗当量", "animal protein food bowl equivalents", "animal protein food volume"],
+      "unit": "1",
+      "accept": {"1": 1},
+      "range": [0, 100],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "日均肉、禽、鱼、蛋、奶制品等体积/参照碗体积；与植物类使用同一参照碗、同一记录期间，不是蛋白质克数。论文未指定碗容量，不接受克或毫升的直接换算。0–100 仅为产品排错范围。"
+    },
+    {
+      "key": "age", "label_zh": "年龄", "aliases": ["Age", "年龄（岁）"],
+      "unit": "a", "range": [18, 120], "required": false,
+      "from": "profile", "flag": "--age",
+      "note_zh": "仅提示是否超出研究年龄范围；18–120 是产品排错范围，不是研究纳入标准，不进入比值公式。"
+    },
+    {
+      "key": "sex", "label_zh": "性别上下文", "required": false,
+      "from": "profile", "flag": "--sex",
+      "note_zh": "可选男/女/其他/未知或 male/female/other/unknown；不进入公式。"
+    }
+  ],
+  "outputs": [
+    {"key": "plant_food_volume_ratio", "label_zh": "植物蛋白食物占两类蛋白食物总体积的比例", "unit": "1"},
+    {"key": "plant_food_volume_pct", "label_zh": "植物蛋白食物体积占比百分数", "unit": "%"}
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已读出版社 HTML 全文、21 页 PDF（表1–3、图1–2）和 ESM 1 的表S1–S6，并核对 Data availability。Methods/Lifestyle 定义按碗估计的食物类别体积比，但未印任何个人植物与动物食物碗数及其计算占比；表1仅有人群汇总，图1d只有关联曲线与EDF/p注记，不能充当个人输入输出算例。无公开代码或原始数据链接。测试仅验证输入处理与合成数据算术性质，不算论文示例复现。"
+  }
+}
