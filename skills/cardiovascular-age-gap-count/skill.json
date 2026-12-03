@@ -1,0 +1,304 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "cardiovascular-age-gap-count",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "心血管年龄",
+    "影像年龄"
+  ],
+  "topic": [
+    "cardiovascular",
+    "biological_age"
+  ],
+  "blurb_zh": "用本研究模型已算出的心电图、心脏磁共振、颈动脉超声和眼底年龄计算各自年龄差及加速模态数。",
+  "intents": [
+    "biological_age"
+  ],
+  "triage": {
+    "reason_zh": "人体研究正文完整给出四模态年龄差、MAE阈值及计数规则，可处理本研究模型已有年龄；预印本且缺个人印出算例，保留draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.04.22.26351478",
+    "title": "Multimodal Deep Learning Reveals the Modular Genetic Architecture of Cardiovascular Aging",
+    "title_zh": "多模态深度学习揭示心血管衰老的模块化遗传结构",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Choi 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.04.22.26351478v2",
+    "supplements": [],
+    "card_notes": [
+      "预印本，未经同行评审；本技能固定采用2026年7月8日v2及其PMC全文。",
+      "正文引用Supplementary Methods、supplementary figures及Supplementary Materials，但已核查页面和PMC XML均未列出可下载附件；未把它们视作空材料。",
+      "代码和GWAS汇总统计声明为发表后公开，未提供模型权重或公开仓库链接。本技能只整理研究模型已有年龄，不能从原始图像或心电信号预测年龄。"
+    ],
+    "summary_zh": "这项研究在人群中发现，心电图、心脏磁共振、颈动脉超声和眼底照片反映的心血管衰老具有部分独立的遗传与疾病关联。个人报告只整理本研究模型已经给出的各模态年龄与检查时实足年龄之差，并按论文定义统计加速模态，不计算新的模型年龄或个人患病概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "ecg_age_years",
+      "label_zh": "心电图模型年龄",
+      "aliases": [
+        "ECG age",
+        "ECG AI age",
+        "心电图生物年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        0,
+        150
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受本研究相应模型已算出的年龄，不能替代为别的模型输出；范围仅用于拦截录入错误。"
+    },
+    {
+      "key": "ecg_chronological_age_years",
+      "label_zh": "心电图检查时实足年龄",
+      "aliases": [
+        "ECG chronological age",
+        "ECG acquisition age",
+        "心电图采集时年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "对应模态检查时的年龄；只有同次检查时才能由--age补齐。范围为软件输入防错，并非研究验证年龄范围。"
+    },
+    {
+      "key": "cmr_age_years",
+      "label_zh": "心脏磁共振模型年龄",
+      "aliases": [
+        "CMR age",
+        "CMR AI age",
+        "心脏磁共振生物年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        0,
+        150
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受本研究相应模型已算出的年龄，不能替代为别的模型输出；范围仅用于拦截录入错误。"
+    },
+    {
+      "key": "cmr_chronological_age_years",
+      "label_zh": "心脏磁共振检查时实足年龄",
+      "aliases": [
+        "CMR chronological age",
+        "CMR acquisition age",
+        "心脏磁共振采集时年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "对应模态检查时的年龄；只有同次检查时才能由--age补齐。范围为软件输入防错，并非研究验证年龄范围。"
+    },
+    {
+      "key": "carotid_age_years",
+      "label_zh": "颈动脉超声模型年龄",
+      "aliases": [
+        "Carotid age",
+        "Carotid AI age",
+        "颈动脉超声生物年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        0,
+        150
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受本研究相应模型已算出的年龄，不能替代为别的模型输出；范围仅用于拦截录入错误。"
+    },
+    {
+      "key": "carotid_chronological_age_years",
+      "label_zh": "颈动脉超声检查时实足年龄",
+      "aliases": [
+        "Carotid chronological age",
+        "Carotid acquisition age",
+        "颈动脉超声采集时年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "对应模态检查时的年龄；只有同次检查时才能由--age补齐。范围为软件输入防错，并非研究验证年龄范围。"
+    },
+    {
+      "key": "fundus_age_years",
+      "label_zh": "眼底照片模型年龄",
+      "aliases": [
+        "Fundus age",
+        "Fundus AI age",
+        "眼底照片生物年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        0,
+        150
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅接受本研究相应模型已算出的年龄，不能替代为别的模型输出；范围仅用于拦截录入错误。"
+    },
+    {
+      "key": "fundus_chronological_age_years",
+      "label_zh": "眼底照片检查时实足年龄",
+      "aliases": [
+        "Fundus chronological age",
+        "Fundus acquisition age",
+        "眼底照片采集时年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "mo": 0.08333333333333333
+      },
+      "unit_required": true,
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "对应模态检查时的年龄；只有同次检查时才能由--age补齐。范围为软件输入防错，并非研究验证年龄范围。"
+    },
+    {
+      "key": "age",
+      "label_zh": "同次检查共用实足年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅补齐未提供的检查时年龄；不能用今天的年龄替代历史检查年龄。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选背景，不参与计算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "ecg_gap_years",
+      "label_zh": "心电图年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "ecg_accelerated",
+      "label_zh": "心电图是否严格超过论文MAE阈值",
+      "unit": "1",
+      "note_zh": "1表示超过，0表示未超过；非疾病诊断。"
+    },
+    {
+      "key": "cmr_gap_years",
+      "label_zh": "心脏磁共振年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "cmr_accelerated",
+      "label_zh": "心脏磁共振是否严格超过论文MAE阈值",
+      "unit": "1",
+      "note_zh": "1表示超过，0表示未超过；非疾病诊断。"
+    },
+    {
+      "key": "carotid_gap_years",
+      "label_zh": "颈动脉超声年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "carotid_accelerated",
+      "label_zh": "颈动脉超声是否严格超过论文MAE阈值",
+      "unit": "1",
+      "note_zh": "1表示超过，0表示未超过；非疾病诊断。"
+    },
+    {
+      "key": "fundus_gap_years",
+      "label_zh": "眼底照片年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "fundus_accelerated",
+      "label_zh": "眼底照片是否严格超过论文MAE阈值",
+      "unit": "1",
+      "note_zh": "1表示超过，0表示未超过；非疾病诊断。"
+    },
+    {
+      "key": "accelerated_count",
+      "label_zh": "四模态中符合加速定义的模态数",
+      "unit": "1",
+      "note_zh": "0–4；须四模态输入齐全，不合成总体生物年龄。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已读medRxiv v2全文、PMC全文XML、表1与图1–5图注，核查补充材料入口及Data/Code页；正文阈值完整，但未找到个人四模态年龄与预期年龄差或计数的成对印出算例。表1为人群均值，图2为模型性能与计数分布，不能当作个人复现。正文引用的补充方法、补充图和补充材料未挂出可下载文件；代码及GWAS汇总统计声明发表后公开。测试只核对印出的常数、计数定义和合成边界输入，不冒充论文算例复现。"
+  }
+}
