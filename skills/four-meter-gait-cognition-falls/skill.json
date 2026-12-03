@@ -1,0 +1,103 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "four-meter-gait-cognition-falls",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cohort",
+  "domains": ["跌倒与肌肉", "认知"],
+  "topic": ["musculoskeletal_frailty", "brain_cognition"],
+  "blurb_zh": "用四米步行时间和已有认知诊断，将90岁以上者按性别步速切点分组，并查看对应的群体跌倒关联。",
+  "intents": ["frailty_mortality"],
+  "triage": {
+    "reason_zh": "人体队列正文印出女性0.56、男性0.69米/秒切点及认知分组定义，可用个人四米计时分层；表2关联数值完整，但无个人计时到分组算例，验证保留draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02516-0",
+    "title": "Enhancing fall risk assessment in the oldest old: The interplay of cognition and gait speed",
+    "title_zh": "改善超高龄老人的跌倒风险评估：认知与步速的共同作用",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Colcord 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02516-0",
+    "supplements": [],
+    "card_notes": [
+      "主分析来自美国 The 90+ Study，共1099人（女性749、男性350），年龄90.0–103.3岁，平均随访4.0年；主要为白人和社区居住者。",
+      "所用切点为本队列的性别中位步速，尚非临床验证阈值。只使用表2的人口学调整主分析；群体发生率比不等于个人跌倒概率。",
+      "已核对出版社全文HTML、14页PDF、表1–3和图1–3；页面未列补充材料或公开代码仓库。个体研究数据不公开，需向研究数据共享委员会申请。",
+      "作者声明无利益冲突。论文2026年在线发表，当前引文未列卷期。"
+    ],
+    "summary_zh": "这项美国超高龄老人的队列研究发现，步速与认知状态同后续跌倒发生率相关，关联模式在男女之间有所不同。个人报告只按四米步行计时和已有认知诊断给出研究分组，并展示相应的群体关联。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["item", "value", "unit"],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [90.0, 103.3],
+    "note_zh": "美国The 90+ Study，完成四米步行且有同期认知评估和跌倒随访的主分析样本；90岁以下拒绝使用，超过观察上限时明确提示外推。未完成步行测试者不能代填0。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "walk_4m_time_s",
+      "label_zh": "四米步行时间",
+      "aliases": ["4MWT", "Four-Meter Walk Test", "4-meter walk time", "four meter walk time", "四米步行计时", "4米步行时间", "四米步速测试时间"],
+      "unit": "s",
+      "accept": {"ms": 0.001, "min": 60},
+      "range": [1, 400],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "平常步速下仅计时中间4米；前0.6米加速、后1.5米减速均不计时。范围1–400秒是输入防错规则，非论文阈值。无法完成者不填零；其他距离或起立行走时间不能代替。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": ["年龄", "age", "chronological age"],
+      "unit": "a",
+      "range": [90, 120],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "年龄只检查适用范围，不改变性别切点。120岁是工程输入上限；论文主分析观察上限103.3岁。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "论文分层性别",
+      "aliases": ["性别", "sex"],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male/m/男/男性 或 female/f/女/女性；论文只报告这两个分层，缺失时不推断。"
+    },
+    {
+      "key": "cognition",
+      "label_zh": "已有认知诊断",
+      "aliases": ["cognitive diagnosis", "cognitive status", "认知状态", "认知诊断"],
+      "required": true,
+      "from": "argument",
+      "flag": "--cognition",
+      "note_zh": "同次专业评估：none/no cognitive impairment/无认知损害、cind/cognitive impairment no dementia/认知损害无痴呆、dementia/痴呆。CIND和痴呆合并为认知损害。不用单个MMSE、MoCA分数或主观健忘自动诊断；没有评估不等于none。"
+    }
+  ],
+  "outputs": [
+    {"key": "gait_speed_m_s", "label_zh": "四米计时换算步速", "unit": "m/s", "note_zh": "4米除以秒数。"},
+    {"key": "gait_cutoff_m_s", "label_zh": "对应性别的队列步速切点", "unit": "m/s", "note_zh": "严格低于为慢步速，等于不算。"},
+    {"key": "gait_cognition_group", "label_zh": "步速与认知研究分组", "note_zh": "none、slow_gait、impaired_cognition或both；非临床高低风险标签。"},
+    {"key": "cohort_irr", "label_zh": "对应群体的跌倒发生率比", "unit": "1", "note_zh": "表2人口学调整主分析，相对同性别none组；群体关联，不是个人概率或干预效果。"},
+    {"key": "cohort_irr_ci_low", "label_zh": "群体发生率比95%置信区间下限", "unit": "1", "note_zh": "参照组为null，不能解释为个人预测区间。"},
+    {"key": "cohort_irr_ci_high", "label_zh": "群体发生率比95%置信区间上限", "unit": "1", "note_zh": "参照组为null，不能解释为个人预测区间。"}
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对出版社全文HTML和PDF、表1–3、图1–3及数据可用性声明；页面未列补充文件或公开代码，个体数据需申请。正文给出4米/秒数公式、女性0.56和男性0.69米/秒切点，表2完整给出各性别分组IRR及CI，但没有个人四米计时与认知诊断对应分组的印出算例。图2是群体IRR，图3是协变量固定于均值的群体轨迹，均非个人计时算例。测试只核对印出常数、表2查值及合成边界输入，未复现个人端到端算例。"
+  }
+}
