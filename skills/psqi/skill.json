@@ -1,0 +1,523 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "psqi",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "method",
+  "topic": [
+    "sleep_circadian"
+  ],
+  "domains": [
+    "睡眠质量"
+  ],
+  "blurb_zh": "按过去一个月的睡眠问卷计算PSQI七分量、总分与筛查提示。",
+  "intents": [
+    "wearable_sleep"
+  ],
+  "triage": {
+    "reason_zh": "原始人体量表验证论文及作者官方计分说明公开七分量规则，可重算个人总分；已复现附录入睡用时的逐项分值。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/0165-1781(89)90047-4",
+    "title": "The Pittsburgh Sleep Quality Index: a new instrument for psychiatric practice and research.",
+    "title_zh": "匹兹堡睡眠质量指数：精神科临床与研究的新工具",
+    "journal": "Psychiatry Research",
+    "year": 1989,
+    "authors": "Buysse 等",
+    "article_url": "https://www.sciencedirect.com/science/article/pii/0165178189900474",
+    "supplements": [
+      {
+        "label": "原始论文与内附计分附录（作者机构全文）",
+        "url": "https://www.psychiatry.pitt.edu/sites/default/files/inline-files/PSQI%20Article.pdf"
+      },
+      {
+        "label": "作者官方计分说明（含2005年Q5j修订；非1989年期刊独立补充）",
+        "url": "https://www.psychiatry.pitt.edu/sites/default/files/inline-files/PSQI%20Scoring.doc"
+      }
+    ],
+    "card_notes": [
+      "按作者官方计分规则处理端点：睡眠时长≥7小时为0分、效率≥85%为0分；与1989年附录写法不同，详见产品合同。",
+      "采用完整答卷输入；Q5j频率及是否附说明均须显式填写。问卷原件不随技能分发；使用及译本条件见匹兹堡大学官网。",
+      "复现范围是附录逐项计分，并非重建临床验证样本或个体诊断准确率。"
+    ],
+    "summary_zh": "这项研究在人类健康对照、抑郁患者和睡眠门诊患者中开发并验证了自报睡眠质量量表，显示它能区分睡眠状况不同的人群。个人报告只计算过去一个月的睡眠质量分量、总分和筛查提示，不推算具体睡眠疾病诊断、寿命或治疗收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "q1_bedtime_h",
+      "label_zh": "Q1通常就寝时刻",
+      "aliases": [
+        "Q1",
+        "Bed time",
+        "就寝时间"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        24
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "过去一个月通常时刻，以午夜后小数小时填写，0≤值<24；22:30写22.5，不能写22.30。跨午夜由脚本计算；同一时刻的0/24小时间隔不接受。",
+      "unit_required": true
+    },
+    {
+      "key": "q2_latency_min",
+      "label_zh": "Q2入睡用时",
+      "aliases": [
+        "Q2",
+        "Sleep latency",
+        "入睡用时"
+      ],
+      "unit": "min",
+      "accept": {
+        "h": 60,
+        "s": 0.016666666666666666
+      },
+      "range": [
+        0,
+        1440
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "过去一个月通常入睡分钟数。可含小数；范围是软件防误填范围。",
+      "unit_required": true
+    },
+    {
+      "key": "q3_getup_h",
+      "label_zh": "Q3通常起床时刻",
+      "aliases": [
+        "Q3",
+        "Getting up time",
+        "起床时间"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        24
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "过去一个月通常时刻，以午夜后小数小时填写，0≤值<24；22:30写22.5，不能写22.30。跨午夜由脚本计算；同一时刻的0/24小时间隔不接受。",
+      "unit_required": true
+    },
+    {
+      "key": "q4_sleep_h",
+      "label_zh": "Q4实际睡眠时长",
+      "aliases": [
+        "Q4",
+        "Hours of sleep",
+        "实际睡眠时间"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666
+      },
+      "range": [
+        0,
+        24
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "过去一个月通常每夜实际睡眠小时数，不是在床时长；须不超过就寝至起床间隔。",
+      "unit_required": true
+    },
+    {
+      "key": "q5a_frequency_score",
+      "label_zh": "Q5a入睡困难频率编码",
+      "aliases": [
+        "Q5a",
+        "Cannot sleep"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5b_frequency_score",
+      "label_zh": "Q5b夜间或过早醒来频率编码",
+      "aliases": [
+        "Q5b",
+        "Wake up"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5c_frequency_score",
+      "label_zh": "Q5c起夜频率编码",
+      "aliases": [
+        "Q5c",
+        "Bathroom"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5d_frequency_score",
+      "label_zh": "Q5d呼吸不适频率编码",
+      "aliases": [
+        "Q5d",
+        "Breathe"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5e_frequency_score",
+      "label_zh": "Q5e咳嗽或鼾声频率编码",
+      "aliases": [
+        "Q5e",
+        "Cough or snore"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5f_frequency_score",
+      "label_zh": "Q5f感觉冷频率编码",
+      "aliases": [
+        "Q5f",
+        "Cold"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5g_frequency_score",
+      "label_zh": "Q5g感觉热频率编码",
+      "aliases": [
+        "Q5g",
+        "Hot"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5h_frequency_score",
+      "label_zh": "Q5h梦境干扰频率编码",
+      "aliases": [
+        "Q5h",
+        "Bad dreams"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5i_frequency_score",
+      "label_zh": "Q5i疼痛频率编码",
+      "aliases": [
+        "Q5i",
+        "Pain"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q5j_frequency_score",
+      "label_zh": "Q5j其他原因频率编码",
+      "aliases": [
+        "Q5j",
+        "Other reason"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q6_quality_score",
+      "label_zh": "Q6总体睡眠质量编码",
+      "aliases": [
+        "Q6",
+        "Overall sleep quality",
+        "总体睡眠质量"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成问卷的整数编码，0、1、2、3从最好到最差；中文字段不是正式量表翻译。"
+    },
+    {
+      "key": "q7_medication_score",
+      "label_zh": "Q7助眠药物使用频率编码",
+      "aliases": [
+        "Q7",
+        "Sleep medication",
+        "助眠药使用频率"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。包括处方及非处方助眠药；不得由本分数推导减药目标。"
+    },
+    {
+      "key": "q8_awake_score",
+      "label_zh": "Q8日间保持清醒困难编码",
+      "aliases": [
+        "Q8",
+        "Trouble staying awake",
+        "日间清醒困难"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成PSQI的整数选项编码：0=过去一个月无，1=每周不足1次，2=每周1或2次，3=每周至少3次；不是次数。缺项须补问，不能填0代替。"
+    },
+    {
+      "key": "q9_enthusiasm_score",
+      "label_zh": "Q9做事精力困难编码",
+      "aliases": [
+        "Q9",
+        "Enthusiasm",
+        "做事精力困难"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        3
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "录入已完成问卷的整数编码，0=无困难，1=很轻微，2=有些，3=很大。"
+    },
+    {
+      "key": "q5j_comment_present",
+      "label_zh": "Q5j是否附其他原因说明",
+      "aliases": [
+        "Q5JCOM present",
+        "其他原因说明是否填写"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=已填写，0=未填写；不上传自由文本。作者2005年规则在未填写时将Q5j有效分设为0。本实现仍要求显式频率编码，遗漏一行不会被默认为0。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "age"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1
+      },
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选成人年龄，仅作背景；软件范围不代表验证范围。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "sex"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选male/男/1、female/女/0，仅作背景。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "subjective_quality_score",
+      "label_zh": "主观睡眠质量分",
+      "unit": "1"
+    },
+    {
+      "key": "sleep_latency_score",
+      "label_zh": "入睡潜伏期分",
+      "unit": "1"
+    },
+    {
+      "key": "sleep_duration_score",
+      "label_zh": "睡眠时长分",
+      "unit": "1"
+    },
+    {
+      "key": "sleep_efficiency_score",
+      "label_zh": "习惯性睡眠效率分",
+      "unit": "1"
+    },
+    {
+      "key": "sleep_disturbance_score",
+      "label_zh": "睡眠干扰分",
+      "unit": "1"
+    },
+    {
+      "key": "medication_score",
+      "label_zh": "助眠药物使用频率分",
+      "unit": "1"
+    },
+    {
+      "key": "daytime_dysfunction_score",
+      "label_zh": "日间功能障碍分",
+      "unit": "1"
+    },
+    {
+      "key": "psqi_global_score",
+      "label_zh": "PSQI总分",
+      "unit": "1"
+    },
+    {
+      "key": "q5j_effective_score",
+      "label_zh": "Q5j有效频率分",
+      "unit": "1"
+    },
+    {
+      "key": "time_in_bed_h",
+      "label_zh": "在床时长",
+      "unit": "h"
+    },
+    {
+      "key": "sleep_efficiency_percent",
+      "label_zh": "自报习惯性睡眠效率",
+      "unit": "%"
+    },
+    {
+      "key": "screening_category",
+      "label_zh": "PSQI筛查提示",
+      "note_zh": "总分>5为超过界值，≤5为未超过；不是诊断。"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Appendix, p. 211, Component 2: Sleep latency, question #2 scoring table",
+        "quote": "16-30 minutes 1\n31-60 minutes 2",
+        "values": [
+          1,
+          2
+        ],
+        "tolerance": "原文整数分值精确相等；分别输入各区间印出的端点16、30、31、60分钟。",
+        "test": "tests/test_manifest.py::test_printed_latency_per_term"
+      }
+    ]
+  }
+}
