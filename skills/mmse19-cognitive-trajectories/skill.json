@@ -1,0 +1,189 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "mmse19-cognitive-trajectories",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "topic": [
+    "brain_cognition"
+  ],
+  "domains": [
+    "认知筛查与纵向轨迹"
+  ],
+  "blurb_zh": "用三次19分简版MMSE总分描述认知筛查状态的稳定、恶化、改善或波动。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体队列正文公开19分简版MMSE切点及四类轨迹规则，可用个人三次有效测量分类；无可复算的个人数值示例，标为暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02349-x",
+    "title": "Cognitive trajectories and mortality risk in older adults: a 9-year follow-up study.",
+    "title_zh": "老年人的认知轨迹与死亡风险：九年随访研究",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Cipolli 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02349-x",
+    "supplements": [],
+    "card_notes": [
+      "使用正文13条目、满分19的简版MMSE；不能使用30分版。",
+      "已核查全文PDF、表1–2和图1–3；出版商未列独立补充材料或发布代码，研究数据不公开。",
+      "本技能仅处理三次均完成认知测量的路径；分类规则可用，但尚无个人数值示例可复现。"
+    ],
+    "summary_zh": "这项研究在巴西社区老年人中发现，认知筛查状态随时间变化，衰弱、高龄和既往认知缺损与后续认知缺损或死亡有关。个人报告只描述三次完整简版认知筛查的状态和轨迹类别，不计算个人死亡概率或干预收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "mmse19_first_score",
+      "label_zh": "首次19分简版MMSE",
+      "aliases": [
+        "first abbreviated MMSE 19",
+        "首次简版简易精神状态检查总分"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        19
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按实际测量时间从早到晚排列，只接受论文13条目19分简版的整数总分；30分版不能换算，缺测、失访或死亡不能记0分。"
+    },
+    {
+      "key": "mmse19_second_score",
+      "label_zh": "第二次19分简版MMSE",
+      "aliases": [
+        "second abbreviated MMSE 19",
+        "第二次简版简易精神状态检查总分"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        19
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按实际测量时间从早到晚排列，只接受论文13条目19分简版的整数总分；30分版不能换算，缺测、失访或死亡不能记0分。"
+    },
+    {
+      "key": "mmse19_third_score",
+      "label_zh": "第三次19分简版MMSE",
+      "aliases": [
+        "third abbreviated MMSE 19",
+        "第三次简版简易精神状态检查总分"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        19
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按实际测量时间从早到晚排列，只接受论文13条目19分简版的整数总分；30分版不能换算，缺测、失访或死亡不能记0分。"
+    },
+    {
+      "key": "scale_max_score",
+      "label_zh": "三次量表满分确认",
+      "aliases": [
+        "scale maximum",
+        "量表满分"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        1,
+        30
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--scale-max",
+      "note_zh": "核对三次均使用论文13条目、满分19的SABE简版后填19。此项用于防止30分版低分误入，不能只按分数猜版本。1–30仅为数值输入检查范围；脚本另行强制必须等于19，其余满分均拒绝。"
+    },
+    {
+      "key": "age",
+      "label_zh": "首次测量年龄",
+      "aliases": [
+        "baseline age",
+        "基线年龄"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1
+      },
+      "range": [
+        60,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可省略，仅作背景；研究入组为60岁及以上、实际基线最高103岁，120是软件防误填上限。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "sex"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可省略；male/男/1、female/女/0，仅作背景，不改变分类。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "first_state",
+      "label_zh": "首次认知筛查状态",
+      "note_zh": "deficit=达到认知缺损筛查阈值；no_deficit=未达阈值，均不是临床诊断。"
+    },
+    {
+      "key": "second_state",
+      "label_zh": "第二次认知筛查状态",
+      "note_zh": "deficit=达到认知缺损筛查阈值；no_deficit=未达阈值，均不是临床诊断。"
+    },
+    {
+      "key": "third_state",
+      "label_zh": "第三次认知筛查状态",
+      "note_zh": "deficit=达到认知缺损筛查阈值；no_deficit=未达阈值，均不是临床诊断。"
+    },
+    {
+      "key": "trajectory",
+      "label_zh": "三次认知轨迹",
+      "note_zh": "stable=稳定；worsening=恶化；improving=改善；fluctuating=波动。仅适用于三次均有有效认知测量。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已查阅出版商完整HTML及13页PDF、Methods的Cognitive function和Statistical analysis、表1–2、图1–3及Data availability；未列补充材料或发布代码，个体数据不公开。正文给出切点和文字分类例子，测试可核对这些规则，但未印出三次个人分数连同类别的数值算例。图1是调整后的群体概率，图2–3是汇总人数，不能作为个人分类的数值复现；不以自造病例或常数回读宣称reproduced。"
+  }
+}
