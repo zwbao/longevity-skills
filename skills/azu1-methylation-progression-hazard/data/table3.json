@@ -1,0 +1,48 @@
+{
+  "locator": "Table 3",
+  "source_url": "https://link.springer.com/article/10.1186/s13073-026-01698-8/tables/3",
+  "rows": [
+    {
+      "term": "cg10752406",
+      "coefficient": -5.853,
+      "hr": 0.003,
+      "ci_low": 8.31e-05,
+      "ci_high": 0.099
+    },
+    {
+      "term": "Age, years",
+      "coefficient": 0.054,
+      "hr": 1.056,
+      "ci_low": 1.034,
+      "ci_high": 1.077
+    },
+    {
+      "term": "Male",
+      "coefficient": 0.02,
+      "hr": 1.02,
+      "ci_low": 0.752,
+      "ci_high": 1.383
+    },
+    {
+      "term": "APOE ε4, allele count",
+      "coefficient": 0.686,
+      "hr": 1.986,
+      "ci_low": 1.596,
+      "ci_high": 2.472
+    },
+    {
+      "term": "MMSE",
+      "coefficient": -0.213,
+      "hr": 0.808,
+      "ci_low": 0.742,
+      "ci_high": 0.881
+    },
+    {
+      "term": "Education, years",
+      "coefficient": -0.014,
+      "hr": 0.986,
+      "ci_low": 0.932,
+      "ci_high": 1.044
+    }
+  ]
+}
