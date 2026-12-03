@@ -1,0 +1,803 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "swfc-questionnaire",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "topic": [
+    "brain_cognition",
+    "mental_social"
+  ],
+  "domains": [
+    "寻词困难与认知"
+  ],
+  "blurb_zh": "根据29项寻词困难自报回答，计算逐项分和总分，描述说话找不到词的情况。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体预印本公开29项题目和0–5分计分，可重算个人问卷原始总分；只复现逐项分值，整体保持draft。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.11.26362870",
+    "title": "Subjective word-finding complaints in older adults: Development and preliminary psychometric evaluation of a novel self-reported questionnaire.",
+    "title_zh": "老年人主观寻词困难问卷的开发与初步心理测量评价",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "El-Khaldi 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.09.11.26362870v1.full",
+    "supplements": [
+      {
+        "label": "Supplementary Materials（Tables 1–3、Figures 1–3）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/09/14/2026.09.11.26362870/DC1/embed/media-1.docx?download=true"
+      }
+    ],
+    "card_notes": [
+      "预印本，未经同行评审；本报告固定使用2026年9月14日v1，验证状态为draft。",
+      "采用正文Table 2英文题序；第27项为感到被他人冷落。法文补充表第26、27项重复，不能直接混用。",
+      "中文为题意提示，未经中文量表验证；比较当前情况与10年前，填写本人各项回答。",
+      "仅核对印出的逐项计分，未复现完整个人总分示例；不输出因子分、标准分、临床阈值或疾病风险。",
+      "后续期刊版本DOI为10.1177/08919887261508001；其样本及因子结构有变化，未用于本技能。"
+    ],
+    "summary_zh": "这项研究在有阿尔茨海默病家族史的老年人中发现，主观寻词困难包含不同类型的语言困难及情绪和社交影响。个人报告只计算本人问卷的逐项分和原始总分，不计算疾病概率或临床诊断。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      56,
+      90
+    ],
+    "note_zh": "PREVENT-AD加拿大蒙特利尔人群；主要为受教育程度较高的白人，有AD家族史，含认知正常与MCI者，不含痴呆。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "item_01_response",
+      "label_zh": "第1项：忘记物品名称",
+      "aliases": [
+        "SWFC item 1",
+        "Item 1",
+        "寻词问卷第1项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_02_response",
+      "label_zh": "第2项：交谈时难以找到准确词语",
+      "aliases": [
+        "SWFC item 2",
+        "Item 2",
+        "寻词问卷第2项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_03_response",
+      "label_zh": "第3项：难以说出常用物品的准确名称",
+      "aliases": [
+        "SWFC item 3",
+        "Item 3",
+        "寻词问卷第3项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_04_response",
+      "label_zh": "第4项：忘记亲友姓名",
+      "aliases": [
+        "SWFC item 4",
+        "Item 4",
+        "寻词问卷第4项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_05_response",
+      "label_zh": "第5项：忘记不亲近的熟人姓名",
+      "aliases": [
+        "SWFC item 5",
+        "Item 5",
+        "寻词问卷第5项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_06_response",
+      "label_zh": "第6项：词语到了嘴边却说不出",
+      "aliases": [
+        "SWFC item 6",
+        "Item 6",
+        "寻词问卷第6项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_07_response",
+      "label_zh": "第7项：难以回忆名人姓名",
+      "aliases": [
+        "SWFC item 7",
+        "Item 7",
+        "寻词问卷第7项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_08_response",
+      "label_zh": "第8项：为了想词而停顿",
+      "aliases": [
+        "SWFC item 8",
+        "Item 8",
+        "寻词问卷第8项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_09_response",
+      "label_zh": "第9项：因寻词困难难以写短信或邮件",
+      "aliases": [
+        "SWFC item 9",
+        "Item 9",
+        "寻词问卷第9项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_10_response",
+      "label_zh": "第10项：选词前犹豫",
+      "aliases": [
+        "SWFC item 10",
+        "Item 10",
+        "寻词问卷第10项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_11_response",
+      "label_zh": "第11项：难以想起地点或城市名称",
+      "aliases": [
+        "SWFC item 11",
+        "Item 11",
+        "寻词问卷第11项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_12_response",
+      "label_zh": "第12项：借助表情或手势表达",
+      "aliases": [
+        "SWFC item 12",
+        "Item 12",
+        "寻词问卷第12项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_13_response",
+      "label_zh": "第13项：请交谈对象帮助想词",
+      "aliases": [
+        "SWFC item 13",
+        "Item 13",
+        "寻词问卷第13项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_14_response",
+      "label_zh": "第14项：因寻词困难无法说完句子",
+      "aliases": [
+        "SWFC item 14",
+        "Item 14",
+        "寻词问卷第14项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_15_response",
+      "label_zh": "第15项：使用含糊的代词",
+      "aliases": [
+        "SWFC item 15",
+        "Item 15",
+        "寻词问卷第15项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_16_response",
+      "label_zh": "第16项：用上位词替代具体词",
+      "aliases": [
+        "SWFC item 16",
+        "Item 16",
+        "寻词问卷第16项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_17_response",
+      "label_zh": "第17项：用相关但不同的词替代",
+      "aliases": [
+        "SWFC item 17",
+        "Item 17",
+        "寻词问卷第17项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_18_response",
+      "label_zh": "第18项：混淆词语中的语音",
+      "aliases": [
+        "SWFC item 18",
+        "Item 18",
+        "寻词问卷第18项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_19_response",
+      "label_zh": "第19项：用描述代替准确词语",
+      "aliases": [
+        "SWFC item 19",
+        "Item 19",
+        "寻词问卷第19项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_20_response",
+      "label_zh": "第20项：绕着意思说才找到词",
+      "aliases": [
+        "SWFC item 20",
+        "Item 20",
+        "寻词问卷第20项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_21_response",
+      "label_zh": "第21项：因寻词困难感到挫败",
+      "aliases": [
+        "SWFC item 21",
+        "Item 21",
+        "寻词问卷第21项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_22_response",
+      "label_zh": "第22项：因寻词困难感到难过",
+      "aliases": [
+        "SWFC item 22",
+        "Item 22",
+        "寻词问卷第22项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_23_response",
+      "label_zh": "第23项：因寻词困难减少交谈",
+      "aliases": [
+        "SWFC item 23",
+        "Item 23",
+        "寻词问卷第23项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_24_response",
+      "label_zh": "第24项：因寻词困难感到尴尬",
+      "aliases": [
+        "SWFC item 24",
+        "Item 24",
+        "寻词问卷第24项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_25_response",
+      "label_zh": "第25项：因寻词困难回避社交",
+      "aliases": [
+        "SWFC item 25",
+        "Item 25",
+        "寻词问卷第25项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_26_response",
+      "label_zh": "第26项：因寻词困难减少社交乐趣",
+      "aliases": [
+        "SWFC item 26",
+        "Item 26",
+        "寻词问卷第26项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_27_response",
+      "label_zh": "第27项：因寻词困难感到被他人冷落",
+      "aliases": [
+        "SWFC item 27",
+        "Item 27",
+        "寻词问卷第27项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_28_response",
+      "label_zh": "第28项：他人因此过度简化或放慢说话",
+      "aliases": [
+        "SWFC item 28",
+        "Item 28",
+        "寻词问卷第28项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "item_29_response",
+      "label_zh": "第29项：因寻词困难在社交中焦虑",
+      "aliases": [
+        "SWFC item 29",
+        "Item 29",
+        "寻词问卷第29项"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按英文Table 2题序，比较当前与10年前：0从不、1很少、2有时、3经常、4非常频繁、5总是。只收整数，未知不得填0。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "age"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1
+      },
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可省略，不参与计分。18–120为软件成人输入范围，研究范围为56–90岁。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "sex"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可省略，male/男/1或female/女/0；不参与计分。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "item_01_score",
+      "label_zh": "第1项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_02_score",
+      "label_zh": "第2项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_03_score",
+      "label_zh": "第3项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_04_score",
+      "label_zh": "第4项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_05_score",
+      "label_zh": "第5项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_06_score",
+      "label_zh": "第6项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_07_score",
+      "label_zh": "第7项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_08_score",
+      "label_zh": "第8项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_09_score",
+      "label_zh": "第9项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_10_score",
+      "label_zh": "第10项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_11_score",
+      "label_zh": "第11项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_12_score",
+      "label_zh": "第12项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_13_score",
+      "label_zh": "第13项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_14_score",
+      "label_zh": "第14项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_15_score",
+      "label_zh": "第15项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_16_score",
+      "label_zh": "第16项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_17_score",
+      "label_zh": "第17项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_18_score",
+      "label_zh": "第18项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_19_score",
+      "label_zh": "第19项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_20_score",
+      "label_zh": "第20项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_21_score",
+      "label_zh": "第21项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_22_score",
+      "label_zh": "第22项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_23_score",
+      "label_zh": "第23项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_24_score",
+      "label_zh": "第24项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_25_score",
+      "label_zh": "第25项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_26_score",
+      "label_zh": "第26项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_27_score",
+      "label_zh": "第27项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_28_score",
+      "label_zh": "第28项得分",
+      "unit": "1"
+    },
+    {
+      "key": "item_29_score",
+      "label_zh": "第29项得分",
+      "unit": "1"
+    },
+    {
+      "key": "swfc_total_score",
+      "label_zh": "SWFC原始总分",
+      "unit": "1",
+      "note_zh": "29项等权相加；理论范围由题数乘单项范围得出，不是临床切点。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已核对Methods 2.2.1与Figure 1印出的六档逐项分值。全文Table 1–2及Supplementary Materials的Table 1–3、Figure 1–3未提供完整个人29项输入及对应总分，队列个体数据需授权，故未复现个人总分示例。法文第26、27项重复，正文因子列表含第34项；采用英文Table 2题序且不输出因子分。",
+    "examples": [
+      {
+        "locator": "Methods 2.2.1, Instructions; Figure 1 caption",
+        "quote": "0=never; 1=rarely, 2=sometimes, 3=frequently, 4=very frequently, 5=always",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "tolerance": "逐项整数分精确相等；只核对计分编码，不宣称复现个体总分。",
+        "test": "tests/test_manifest.py::test_printed_response_scores"
+      }
+    ]
+  }
+}
