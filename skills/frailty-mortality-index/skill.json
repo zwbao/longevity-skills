@@ -1,0 +1,276 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "frailty-mortality-index",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "肌骨与衰弱"
+  ],
+  "topic": [
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "用年龄、体能、体重、吸烟、心理量表和病史计算FMI图示公式的加权和（仍在验证）。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "图1c印出全部八项权重，可从个人测量和已计分量表计算图示公式；缺少完整个人示例，暂不生成分档或死亡概率。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41467-026-75176-5",
+    "title": "Gut microbiota associates with frailty in older women",
+    "title_zh": "老年女性肠道菌群与衰弱的关联",
+    "journal": "Nature Communications",
+    "year": 2026,
+    "authors": "Vilar Geraldi 等",
+    "article_url": "https://www.nature.com/articles/s41467-026-75176-5",
+    "supplements": [
+      {
+        "label": "Supplementary Information",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75176-5/MediaObjects/41467_2026_75176_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Description of Additional Supplementary Files",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75176-5/MediaObjects/41467_2026_75176_MOESM2_ESM.pdf"
+      },
+      {
+        "label": "Supplementary Data 1–13",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75176-5/MediaObjects/41467_2026_75176_MOESM3_ESM.xlsx"
+      },
+      {
+        "label": "Reporting Summary",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75176-5/MediaObjects/41467_2026_75176_MOESM4_ESM.pdf"
+      },
+      {
+        "label": "Transparent Peer Review file",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75176-5/MediaObjects/41467_2026_75176_MOESM5_ESM.pdf"
+      },
+      {
+        "label": "Source Data",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75176-5/MediaObjects/41467_2026_75176_MOESM6_ESM.xlsx"
+      },
+      {
+        "label": "SUPERB Repository Dataset",
+        "url": "https://doi.org/10.6084/m9.figshare.32566659"
+      }
+    ],
+    "code_url": "https://doi.org/10.5281/zenodo.20489792",
+    "card_notes": [
+      "采用图1c印刷权重，仅计算原式加权和；尚未复现完整个人示例，不能与公开FMI数值或四分位直接对照。",
+      "原文未说明住院史的回溯窗口；需要保留输入窗口和来源。SF-12心理成分和CCI须由已有报告提供。"
+    ],
+    "summary_zh": "这项研究发现，瑞典老年女性的肠道菌群特征与包含身体功能和病史的衰弱相关指数存在关联，部分菌种的关联也见于中国老年人。个人报告只计算图示公式的个人加权和及指定输入变化后的分数差，不计算菌群状态、衰弱分档或死亡概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      75,
+      80
+    ],
+    "note_zh": "瑞典社区居住、可行走的女性；中国队列没有足够输入计算FMI，只验证了菌种与身体功能及死亡的关联。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "current_smoking",
+      "label_zh": "当前吸烟",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "aliases": [
+        "current smoking",
+        "smoking status",
+        "目前吸烟"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "只接受0（否）、1（是）；不是包年。"
+    },
+    {
+      "key": "mental_sf12_score",
+      "label_zh": "SF-12心理成分得分",
+      "unit": "score",
+      "range": [
+        0,
+        100
+      ],
+      "aliases": [
+        "MCS-12",
+        "MCS12",
+        "Mental component score SF-12",
+        "mental QoL"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "已按SF-12方法计分的心理成分分数，不是12题原始总分；本技能不计算SF-12。"
+    },
+    {
+      "key": "cci_score",
+      "label_zh": "Charlson合并症指数",
+      "unit": "score",
+      "range": [
+        0,
+        40
+      ],
+      "aliases": [
+        "Charlson Comorbidity Index",
+        "CCI",
+        "查尔森合并症指数"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "提供原始疾病加权CCI，不使用加龄版ACCI；本技能不从诊断名称推算CCI。"
+    },
+    {
+      "key": "walk_trial1_s",
+      "label_zh": "步行试验第一次计时",
+      "unit": "s",
+      "range": [
+        1,
+        300
+      ],
+      "aliases": [
+        "walk trial 1",
+        "步行第一次秒数"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "10米舒适步行测试只计第2至第8米之间的6米。不能填全10米时间。"
+    },
+    {
+      "key": "walk_trial2_s",
+      "label_zh": "步行试验第二次计时",
+      "unit": "s",
+      "range": [
+        1,
+        300
+      ],
+      "aliases": [
+        "walk trial 2",
+        "步行第二次秒数"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "重复同一6米计时段；分别换算速度后取两次速度平均，不对时间先取均值。"
+    },
+    {
+      "key": "chair_stands_30s",
+      "label_zh": "30秒坐站次数",
+      "unit": "1",
+      "range": [
+        0,
+        80
+      ],
+      "aliases": [
+        "30-second chair stand",
+        "chair stand",
+        "30秒椅子起立次数"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "45厘米椅子，双臂交叉于胸前；30秒内完成的整次数，不是五次起立耗时。"
+    },
+    {
+      "key": "weight_kg",
+      "label_zh": "体重",
+      "unit": "kg",
+      "range": [
+        20,
+        250
+      ],
+      "aliases": [
+        "weight",
+        "body weight"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "连续两次测量的均值。",
+      "accept": {
+        "g": 0.001,
+        "lb": 0.45359237
+      }
+    },
+    {
+      "key": "hospital_stay_d",
+      "label_zh": "基线前住院史天数",
+      "unit": "d",
+      "range": [
+        0,
+        20000
+      ],
+      "aliases": [
+        "hospital stay",
+        "hospital stay duration",
+        "住院天数"
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原文没有交代回溯窗口。必须同时用--hospital-window记录所用窗口和来源；不能当成已与研究完全一致。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "aliases": [
+        "age",
+        "年龄"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/女或male/男；仅作适用人群提示，不进入公式。"
+    },
+    {
+      "key": "hospital_window",
+      "label_zh": "住院史窗口与来源",
+      "required": true,
+      "from": "argument",
+      "flag": "--hospital-window",
+      "note_zh": "自由文本；披露输入的统计窗口，不意味着论文已定义该窗口。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "fmi_formula_sum",
+      "label_zh": "FMI图1c原式加权和（尚未复现）",
+      "unit": "score"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已查正文、图1c、表1、全部6个附件（含13张补充数据表和Source Data）、Zenodo对应FMI标签代码及Figshare个体数据。没有完整八输入对应FMI的个人示例；Figshare只有ID_anon、Age、Gender、FMI，Source Data的Supplementary Fig.1标为Restricted data access。无法核对图示原式与公开FMI数值的尺度关系；不猜测中心化或缩放参数。住院史回溯窗口也未说明。仅实现图1c印刷加权和，不声明复现已发表FMI尺度。"
+  }
+}
