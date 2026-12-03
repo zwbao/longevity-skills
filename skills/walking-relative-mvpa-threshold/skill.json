@@ -1,0 +1,131 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "walking-relative-mvpa-threshold",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "临床年龄与可穿戴"
+  ],
+  "topic": [
+    "physical_activity",
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "用常速步行时的活动能耗率标定个人中高强度活动切点。",
+  "intents": [
+    "wearable_sleep",
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "人体队列正文给出个人步行PAEE乘142/187的明确相对强度切点公式，可由个人同定义测量计算。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1093/gerona/glag219",
+    "title": "Association between physical activity bout length and physical functioning in older adults using absolute and relative intensity thresholds: a longitudinal cohort study.",
+    "title_zh": "老年人活动段时长与身体功能：绝对及相对强度阈值的纵向队列研究",
+    "journal": "The Journals of Gerontology: Series A",
+    "year": 2026,
+    "authors": "Hyvärinen 等",
+    "article_url": "https://academic.oup.com/biomedgerontology/article/81/10/glag219/8782782",
+    "supplements": [
+      {
+        "label": "glag219_Supplementary_Data（eTables 1–3、eFigures 1–3）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13626715/bin/glag219_supplementary_data.docx"
+      }
+    ],
+    "card_notes": [
+      "补充文件已通过 Europe PMC 附件接口读取；正文未给出研究专用代码仓库，AGNES个体数据受限。",
+      "只实现已处理步行PAEE到切点的标定，不从原始心电、加速度或步行距离估计PAEE；不运行回归预测。",
+      "没有个人切点算例；均值归一化测试不等于个体预测验证。"
+    ],
+    "summary_zh": "这项研究在芬兰社区老年人中发现，按个人能力定义的中高强度活动能耗较高与步行功能下降较小相关，活动段时长未显示独立关联。个人报告只根据常速步行的活动能耗率计算相对强度切点，不预测未来身体功能。",
+    "summary_status": "draft"
+  },
+  "population": {
+    "age_years": [
+      75,
+      85
+    ],
+    "note_zh": "芬兰AGNES社区人群；基线仅75、80、85岁三个组，并非连续年龄验证。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "walking_paee_j_kg_min",
+      "label_zh": "常速步行活动能耗率",
+      "aliases": [
+        "常速步行PAEE",
+        "步行净活动能耗率",
+        "walk-test-derived PAEE",
+        "walking PAEE",
+        "self-selected usual walking PAEE"
+      ],
+      "unit": "J/kg/min",
+      "accept": {
+        "kJ/kg/min": 1000
+      },
+      "range": [
+        0.001,
+        3000
+      ],
+      "required": true,
+      "unit_required": true,
+      "from": "measurements",
+      "note_zh": "自选通常速度的改良六分钟步行测试，已按研究方法处理的净PAEE（扣除基础代谢）。不能用总能耗或距离替代。范围为防录入错误的工程限制，不是论文临床界值。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选，仅提示研究年龄范围，不进入公式。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选，不进入公式。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "relative_mvpa_cutpoint_j_kg_min",
+      "label_zh": "个人相对MVPA切点",
+      "unit": "J/kg/min"
+    },
+    {
+      "key": "absolute_mvpa_cutpoint_j_kg_min",
+      "label_zh": "论文固定绝对MVPA切点",
+      "unit": "J/kg/min"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已读Methods/Exposure、正文Tables 1–4、glag219_Supplementary_Data的eTables 1–3和eFigures 1–3，以及AGNES数据目录。142与187及缩放规则均已印出，但未印出个人步行PAEE与对应相对切点的独立算例；187到142仅为正文均值归一化检查，不能当作个人示例复现。eFigure 3的重分配预测不属于此标定方法，个体数据不公开。"
+  }
+}
