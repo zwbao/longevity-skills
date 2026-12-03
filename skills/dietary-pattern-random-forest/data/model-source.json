@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/CChen0901/Dietary-Pattern-Classification",
+  "commit": "cd93d959bd3be225b612e6bed1bbb02402288934",
+  "artifact": "model/Prediction_Model",
+  "url": "https://raw.githubusercontent.com/CChen0901/Dietary-Pattern-Classification/cd93d959bd3be225b612e6bed1bbb02402288934/model/Prediction_Model",
+  "sha256": "1764f4910e3b6b7508931761a7406baff72d3eb2758d8fefd7da822578c60200",
+  "upstream_license": "not declared",
+  "redistribution": "Artifact not bundled. Download and cache the unmodified public file.",
+  "software": {
+    "upstream_R": "4.4.2",
+    "upstream_randomForest": "4.7-1.2",
+    "reader_rdata": "1.1.0"
+  }
+}
