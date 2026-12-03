@@ -1,0 +1,245 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "evening-bright-light-duration",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "晚间光照",
+    "眼病",
+    "昼夜节律"
+  ],
+  "topic": [
+    "environment",
+    "organ_aging",
+    "sleep_circadian"
+  ],
+  "blurb_zh": "用晚间强光暴露的日均时长，换算眼病的人群模型关联，并比较自选时长情景。",
+  "intents": [
+    "wearable_sleep"
+  ],
+  "triage": {
+    "reason_zh": "人体队列表 3 及补充表 S21–S23 印出超过 2250 lx 的每小时危险比，个人记录可换算暴露情景的相对关联。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02307-7",
+    "title": "Association of high-intensity evening light exposure with risk of incident age-related macular degeneration, cataract, and glaucoma: a prospective cohort study of 82,826 participants.",
+    "title_zh": "晚间高强度光照与新发黄斑变性、白内障及青光眼的前瞻性队列研究",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Wu 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02307-7",
+    "supplements": [
+      {
+        "label": "ESM 1：补充方法、图与表 S1–S61（包含两张标为 S8 的表）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02307-7/MediaObjects/11357_2026_2307_MOESM1_ESM.docx"
+      }
+    ],
+    "summary_zh": "这项研究在英国人体队列中发现，晚间高强度光照及其暴露时长与部分年龄相关眼病的新发存在关联。个人报告只按已发表的人群关联换算暴露时长情景，不计算个人发病概率或改变照明后的实际获益。",
+    "summary_status": "draft",
+    "card_notes": [
+      "本技能使用时长分析的 20:30–23:30 窗口和超过 2250 lx 条件，不重建平均照度百分位分组。",
+      "复现的是表 3 的每小时 HR 和区间，不是从原始传感器数据复现研究模型；原始 CWA 预处理不在本技能内。",
+      "正文与补充表在闭角型青光眼的此照度时长系数上不一致，该结局不输出。",
+      "已打开正文、表 1–3、唯一附件 ESM 1 和数据可用性链接；文章未链接本研究专用代码仓库，UK Biobank 个体数据需申请。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 3, Exposure (per hour), Time of over 2250 lx: Overall age-related eye disease, AMD, Cataract, Overall glaucoma, POAG; HR and 95% CI cells",
+        "quote": "Exposure (per hour)\nTime of over 2250 lx\n1.096 1.041 1.155\n1.105 0.975 1.253\n1.077 1.017 1.140\n1.167 1.072 1.271\n1.184 1.038 1.351",
+        "values": [
+          1.096,
+          1.041,
+          1.155,
+          1.105,
+          0.975,
+          1.253,
+          1.077,
+          1.017,
+          1.14,
+          1.167,
+          1.072,
+          1.271,
+          1.184,
+          1.038,
+          1.351
+        ],
+        "tolerance": "Absolute tolerance 1e-12 for the printed one-hour contrast. Uses printed three-decimal constants; no unprinted precision is inferred. Validates the exposure-only contrast, not individual absolute risk or sensor preprocessing.",
+        "test": "tests/test_manifest.py::test_table_3_printed_per_hour"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "key": "evening_over_2250_lx_h",
+      "label_zh": "晚间超过2250勒克斯的日均时长",
+      "aliases": [
+        "晚间强光暴露时长",
+        "Time of light exposure over 2250 lux",
+        "Evening time over 2250 lx"
+      ],
+      "unit": "h",
+      "accept": {
+        "min": 0.016666666666666666,
+        "s": 0.0002777777777777778
+      },
+      "range": [
+        0,
+        3
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "一周个人光照记录中每天20:30–23:30内严格超过2250 lx的平均时长；单位小时，可用分钟或秒。最大3小时来自窗口长度。必须先校准并排除未佩戴；缺失不是零，不接受平均照度或全天时长。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄上下文",
+      "aliases": [
+        "年龄",
+        "Age"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "成人软件范围；仅上下文，不是论文推导年龄范围，不参与计算。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别上下文",
+      "aliases": [
+        "性别",
+        "Sex"
+      ],
+      "required": false,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "male/female/男/女；只作上下文，不作风险校准。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "exposure_hours",
+      "label_zh": "晚间超过2250 lx的日均时长",
+      "unit": "h"
+    },
+    {
+      "key": "overall_hr_vs_zero",
+      "label_zh": "任一年龄相关眼病模型危险比",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "overall_ci_low_vs_zero",
+      "label_zh": "任一年龄相关眼病95%置信下限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "overall_ci_high_vs_zero",
+      "label_zh": "任一年龄相关眼病95%置信上限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "amd_hr_vs_zero",
+      "label_zh": "年龄相关黄斑变性模型危险比",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "amd_ci_low_vs_zero",
+      "label_zh": "年龄相关黄斑变性95%置信下限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "amd_ci_high_vs_zero",
+      "label_zh": "年龄相关黄斑变性95%置信上限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "cataract_hr_vs_zero",
+      "label_zh": "白内障模型危险比",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "cataract_ci_low_vs_zero",
+      "label_zh": "白内障95%置信下限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "cataract_ci_high_vs_zero",
+      "label_zh": "白内障95%置信上限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "glaucoma_hr_vs_zero",
+      "label_zh": "总体青光眼模型危险比",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "glaucoma_ci_low_vs_zero",
+      "label_zh": "总体青光眼95%置信下限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "glaucoma_ci_high_vs_zero",
+      "label_zh": "总体青光眼95%置信上限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "poag_hr_vs_zero",
+      "label_zh": "原发性开角型青光眼模型危险比",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "poag_ci_low_vs_zero",
+      "label_zh": "原发性开角型青光眼95%置信下限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    },
+    {
+      "key": "poag_ci_high_vs_zero",
+      "label_zh": "原发性开角型青光眼95%置信上限",
+      "unit": "1",
+      "note_zh": "相对于同窗口零小时超过该照度、其他协变量相同的情景；不是个人发病概率。"
+    }
+  ]
+}
