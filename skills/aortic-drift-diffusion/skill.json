@@ -1,0 +1,245 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "aortic-drift-diffusion",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "心血管影像"
+  ],
+  "topic": [
+    "cardiovascular",
+    "organ_aging"
+  ],
+  "blurb_zh": "用主动脉影像的归一化大小和形状指标计算相对同龄参考人群的偏离值。",
+  "intents": [
+    "imaging"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面模型公开全部漂移扩散参数，可用个人归一化影像指标、年龄和性别计算联合形态偏离；预印本暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.06.05.26355015",
+    "title": "Stochastic Morphodynamics of the Human Aorta Across the Lifespan",
+    "title_zh": "人类主动脉在生命周期中的随机形态动力学",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Twohig 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.06.05.26355015v2",
+    "supplements": [
+      {
+        "label": "全文内附录 A–K 与表 I–VII（v2 PDF）",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.06.05.26355015v2.full.pdf"
+      }
+    ],
+    "code_url": "https://github.com/SurgBioMech/stochastic-normals",
+    "card_notes": [
+      "预印本，未经同行评审；采用 2026-06-16 发布的第二版。",
+      "完整精度参数来自作者公开笔记本保存输出；没有重新训练。仅复现印出的卡方阈值，尚无完整个人读出示例。",
+      "仅接收作者流程的归一化形态指标；不从普通直径报告或原始 CT 推算。"
+    ],
+    "summary_zh": "这项研究在人类主动脉影像中发现，主动脉大小和形状随年龄变化，个体差异也随年龄积累，联合指标能够描述夹层影像相对参考人群的偏离。个人报告只计算给定影像形态的年龄校正偏离和参考分布位置，不计算生物年龄、未来发病风险或治疗效果。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      4,
+      99
+    ],
+    "note_zh": "按附录 C 明确记载的观测年龄 4–99 岁；正文摘要的 infancy 不作为外推依据。参考人群主要来自美国芝加哥单中心创伤患者。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "aortic_area_ratio",
+      "label_zh": "归一化主动脉表面积",
+      "aliases": [
+        "SurfaceArea_Norm_mean",
+        "normalized aortic surface area",
+        "A_tilde",
+        "Ã",
+        "主动脉表面积归一化比值"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0.01,
+        20
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "须为作者尺度空间流程的归一化均值；不是原始 cm²、体表面积指数或主动脉直径。"
+    },
+    {
+      "key": "aortic_curvature_ratio",
+      "label_zh": "归一化积分高斯曲率波动",
+      "aliases": [
+        "IntGaussian_Fluct_Norm_mean",
+        "normalized fluctuation in integrated Gaussian curvature",
+        "delta_K_tilde",
+        "δK归一化值"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0.01,
+        50
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "须为作者尺度空间流程的归一化均值；原始 δK、局部高斯曲率、曲折指数均不能替代。"
+    },
+    {
+      "key": "age",
+      "label_zh": "扫描时年龄",
+      "aliases": [
+        "Age",
+        "Age_at_Scan",
+        "age at scan"
+      ],
+      "unit": "a",
+      "range": [
+        4,
+        99
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "模型性别分层",
+      "aliases": [
+        "Sex",
+        "sex at scan"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/f/女 或 male/m/男；与论文二分层对应，不推断缺失类别。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "area_mean_ratio",
+      "label_zh": "归一化表面积参考均值",
+      "unit": "1"
+    },
+    {
+      "key": "area_sd_ratio",
+      "label_zh": "归一化表面积参考标准差",
+      "unit": "1"
+    },
+    {
+      "key": "area_lower_95_ratio",
+      "label_zh": "归一化表面积参考中央95%下限",
+      "unit": "1"
+    },
+    {
+      "key": "area_upper_95_ratio",
+      "label_zh": "归一化表面积参考中央95%上限",
+      "unit": "1"
+    },
+    {
+      "key": "area_z",
+      "label_zh": "归一化表面积标准化偏离",
+      "unit": "1"
+    },
+    {
+      "key": "area_outlier",
+      "label_zh": "归一化表面积单项偏离标记",
+      "note_zh": "inside 或 outside；对应自由度为1的卡方阈值。"
+    },
+    {
+      "key": "shape_mean_ratio",
+      "label_zh": "归一化曲率波动参考均值",
+      "unit": "1"
+    },
+    {
+      "key": "shape_sd_ratio",
+      "label_zh": "归一化曲率波动参考标准差",
+      "unit": "1"
+    },
+    {
+      "key": "shape_lower_95_ratio",
+      "label_zh": "归一化曲率波动参考中央95%下限",
+      "unit": "1"
+    },
+    {
+      "key": "shape_upper_95_ratio",
+      "label_zh": "归一化曲率波动参考中央95%上限",
+      "unit": "1"
+    },
+    {
+      "key": "shape_z",
+      "label_zh": "归一化曲率波动标准化偏离",
+      "unit": "1"
+    },
+    {
+      "key": "shape_outlier",
+      "label_zh": "归一化曲率波动单项偏离标记",
+      "note_zh": "inside 或 outside；对应自由度为1的卡方阈值。"
+    },
+    {
+      "key": "mahalanobis_squared",
+      "label_zh": "联合马氏距离平方",
+      "unit": "1"
+    },
+    {
+      "key": "reference_tail_probability",
+      "label_zh": "参考分布尾概率",
+      "unit": "1",
+      "note_zh": "不是患病概率。"
+    },
+    {
+      "key": "joint_threshold_squared",
+      "label_zh": "联合马氏距离平方阈值",
+      "unit": "1"
+    },
+    {
+      "key": "joint_outlier",
+      "label_zh": "联合偏离标记",
+      "note_zh": "inside 或 outside；统计位置不是诊断。"
+    },
+    {
+      "key": "size_regime",
+      "label_zh": "大小模型年龄阶段",
+      "note_zh": "child（小于19岁）或 adult（至少19岁）。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已核对 v2 全文、表 I–VII、附录 A–K 及作者代码和数据。已复现 II.E 印出的单变量和双变量卡方阈值，但没有找到含年龄、性别、两个形态输入与个人 d² 输出的完整印刷示例，因此阈值测试不代表个人读出已复现。正文归一化概述与代码逐尺度归一化不同，本技能仅接收作者流程已归一化的指标。",
+    "examples": [
+      {
+        "locator": "v2, Section II.E, PDF page 5（分布阈值示例，非个人案例）",
+        "quote": "χ²(0.05, 2) ≈ 5.99, whereas for either of the univariate models it is χ²(0.05, 1) ≈ 3.84.",
+        "values": [
+          5.99,
+          3.84
+        ],
+        "tolerance": "绝对误差 ≤0.005；论文的卡方分位数保留两位小数。",
+        "test": "tests/test_manifest.py::test_paper_chi_square_thresholds"
+      }
+    ]
+  }
+}
