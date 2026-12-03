@@ -1,0 +1,250 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "lumbar-age-selta",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "method",
+  "domains": [
+    "影像器官年龄",
+    "肌骨健康"
+  ],
+  "topic": [
+    "musculoskeletal_frailty",
+    "biological_age"
+  ],
+  "blurb_zh": "用同次腰椎影像的分节段预测年龄，计算 Age Delta、Age Selta 并对照论文界限。",
+  "intents": [
+    "imaging",
+    "biological_age"
+  ],
+  "triage": {
+    "reason_zh": "人体研究正文式8、式9给出分节段预测年龄差及3年界限，图6a提供可复现的输入与差值；本技能仅计算预测年龄的下游读出。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41746-026-02848-3",
+    "title": "Data and knowledge-driven imaging biomarkers for lumbar aging and degenerative risk stratification monitoring",
+    "title_zh": "腰椎影像年龄差与退变风险分层",
+    "journal": "npj Digital Medicine",
+    "year": 2026,
+    "authors": "Luo 等",
+    "article_url": "https://www.nature.com/articles/s41746-026-02848-3",
+    "supplements": [],
+    "code_url": "https://github.com/LorraineAnlinLuo/LumbarAging",
+    "card_notes": [
+      "本技能复现已给定预测年龄的差值计算，不运行 MRI 分割或估龄网络。",
+      "期刊正文含 Supplementary materials 方法小节；期刊页面及 PMC XML 未列出单独补充附件。",
+      "公式、部分图注和代码的差值符号存在不一致；这里按正文公式保留符号，并另列绝对差。"
+    ],
+    "summary_zh": "这项研究用中国人群的腰椎磁共振影像建立分节段年龄估计方法，并以纵向病例初步探索年龄差与椎间盘结构变化的关系。个人报告只用同一方法已生成的分节段预测年龄计算相对实足年龄及基线区域的差值，并对照影像界限，不从影像重新估龄或预测疼痛及个人发病概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      11,
+      80
+    ],
+    "note_zh": "中国四个临床中心的腰椎MRI；青少年及高龄样本较少。原文称adults，但年龄下限为11岁。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "l1_l3_predicted_age_years",
+      "label_zh": "L1-L3预测年龄",
+      "aliases": [
+        "L1-L3 predicted age",
+        "L1–L3 predicted age",
+        "L1–L3预测年龄",
+        "L1-L3影像预测年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        0,
+        150
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同次检查、本文腰椎估龄方法的输出，单位岁；普通MRI文字报告、Pfirrmann分级、其他衰老时钟的年龄均不能代替。"
+    },
+    {
+      "key": "l3_l4_predicted_age_years",
+      "label_zh": "L3-L4预测年龄",
+      "aliases": [
+        "L3-L4 predicted age",
+        "L3–L4 predicted age",
+        "L3–L4预测年龄",
+        "L3-L4影像预测年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        0,
+        150
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同次检查、本文腰椎估龄方法的输出，单位岁；普通MRI文字报告、Pfirrmann分级、其他衰老时钟的年龄均不能代替。"
+    },
+    {
+      "key": "l4_l5_predicted_age_years",
+      "label_zh": "L4-L5预测年龄",
+      "aliases": [
+        "L4-L5 predicted age",
+        "L4–L5 predicted age",
+        "L4–L5预测年龄",
+        "L4-L5影像预测年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        0,
+        150
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同次检查、本文腰椎估龄方法的输出，单位岁；普通MRI文字报告、Pfirrmann分级、其他衰老时钟的年龄均不能代替。"
+    },
+    {
+      "key": "l5_s1_predicted_age_years",
+      "label_zh": "L5-S1预测年龄",
+      "aliases": [
+        "L5-S1 predicted age",
+        "L5–S1 predicted age",
+        "L5–S1预测年龄",
+        "L5-S1影像预测年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        0,
+        150
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同次检查、本文腰椎估龄方法的输出，单位岁；普通MRI文字报告、Pfirrmann分级、其他衰老时钟的年龄均不能代替。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "chronological age",
+        "检查时年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        0,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选上下文，不进入差值公式或阈值。"
+    },
+    {
+      "key": "baseline_status",
+      "label_zh": "L1-L3基线资格",
+      "required": true,
+      "from": "argument",
+      "flag": "--baseline-status",
+      "note_zh": "normal表示原报告或专业评估已确认可作基线；abnormal、unknown或缺失均停止计算。不能由年龄差自动推定。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "baseline_age_delta_years",
+      "label_zh": "L1-L3预测年龄减实足年龄（Age Delta）",
+      "unit": "a"
+    },
+    {
+      "key": "l3_l4_age_selta_years",
+      "label_zh": "L3-L4相对L1-L3的有符号年龄差（Age Selta）",
+      "unit": "a"
+    },
+    {
+      "key": "l3_l4_absolute_selta_years",
+      "label_zh": "L3-L4年龄差绝对值",
+      "unit": "a"
+    },
+    {
+      "key": "l3_l4_threshold_status",
+      "label_zh": "L3-L4论文界限对照",
+      "note_zh": "above_positive_threshold：正差超过3年；within_absolute_threshold：绝对差不超过3年；negative_threshold_disagreement：负差绝对值超过3年，原文解释不一致，不作风险归类。"
+    },
+    {
+      "key": "l4_l5_age_selta_years",
+      "label_zh": "L4-L5相对L1-L3的有符号年龄差（Age Selta）",
+      "unit": "a"
+    },
+    {
+      "key": "l4_l5_absolute_selta_years",
+      "label_zh": "L4-L5年龄差绝对值",
+      "unit": "a"
+    },
+    {
+      "key": "l4_l5_threshold_status",
+      "label_zh": "L4-L5论文界限对照",
+      "note_zh": "above_positive_threshold：正差超过3年；within_absolute_threshold：绝对差不超过3年；negative_threshold_disagreement：负差绝对值超过3年，原文解释不一致，不作风险归类。"
+    },
+    {
+      "key": "l5_s1_age_selta_years",
+      "label_zh": "L5-S1相对L1-L3的有符号年龄差（Age Selta）",
+      "unit": "a"
+    },
+    {
+      "key": "l5_s1_absolute_selta_years",
+      "label_zh": "L5-S1年龄差绝对值",
+      "unit": "a"
+    },
+    {
+      "key": "l5_s1_threshold_status",
+      "label_zh": "L5-S1论文界限对照",
+      "note_zh": "above_positive_threshold：正差超过3年；within_absolute_threshold：绝对差不超过3年；negative_threshold_disagreement：负差绝对值超过3年，原文解释不一致，不作风险归类。"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Fig. 6a, validation patient 1 (male), baseline image annotations",
+        "quote": "54 years old\nL1-L3: 53.71 (Age Delta=-0.29)\nL3-L4: 56.34 (Age Selta=2.63 < 3)\nL4-L5: 63.04 (Age Selta=9.33 > 3)\nL5-S1: 55.10 (Age Selta=1.39 < 3)",
+        "values": [
+          -0.29,
+          2.63,
+          9.33,
+          1.39
+        ],
+        "tolerance": "差值容差0.005年，为图中两位小数的半个末位单位；使用印出的预测年龄，不反推任何参数。复现范围仅为下游差值，非MRI推理。",
+        "test": "tests/test_manifest.py::test_figure_6a_printed_example"
+      }
+    ]
+  }
+}
