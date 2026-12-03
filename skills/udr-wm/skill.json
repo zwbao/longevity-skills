@@ -1,0 +1,921 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "udr-wm",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "method",
+  "domains": [
+    "影像",
+    "脑白质"
+  ],
+  "topic": [
+    "brain_cognition",
+    "genetics"
+  ],
+  "blurb_zh": "用已配准的扩散磁共振 FA 图提取128维白质影像表型，不计算脑龄或疾病概率。",
+  "intents": [
+    "imaging"
+  ],
+  "triage": {
+    "reason_zh": "人群方法，作者公开完整预训练权重与架构，可从个人FA图提取128维表型；缺少配对的公开输入影像与打印输出，验证暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41467-026-73996-z",
+    "title": "Genetic architecture of white matter microstructure captured by unsupervised deep representation learning of fractional anisotropy maps",
+    "title_zh": "FA影像的无监督白质表型及其遗传结构",
+    "journal": "Nature Communications",
+    "year": 2026,
+    "authors": "Zhao 等",
+    "article_url": "https://www.nature.com/articles/s41467-026-73996-z",
+    "code_url": "https://github.com/ZhiGroup/UDIP-FA",
+    "supplements": [
+      {
+        "label": "Supplementary Information",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Description of Additional Supplementary Files",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM2_ESM.pdf"
+      },
+      {
+        "label": "Supplementary Data 1–15",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM3_ESM.xlsx"
+      },
+      {
+        "label": "Reporting Summary",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM4_ESM.pdf"
+      },
+      {
+        "label": "Transparent Peer Review file",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM5_ESM.pdf"
+      },
+      {
+        "label": "Source Data",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM6_ESM.zip"
+      }
+    ],
+    "summary_zh": "这项研究在人群中发现，全脑白质影像的深度表型能反映年龄相关变化，并揭示与白质结构有关的遗传关联。个人报告只从已配准的个人影像提取白质表型，不计算脑龄、疾病概率或治疗选择。",
+    "summary_status": "draft",
+    "card_notes": [
+      "公开权重与架构已核对；没有可复现的配对输入影像和打印输出，验证状态为 draft。",
+      "编码保留权重中的 BatchNorm 统计量；公开推理脚本会删除这些统计量，两者输出可能不同，尚未由作者确认。",
+      "训练及分析来自英国生物银行，未验证其他扫描仪、处理流程与外部队列的可迁移性。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "runtime": "scientific",
+    "age_flag": "--age",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      40,
+      80
+    ],
+    "note_zh": "UK Biobank；开发集为混合族裔，遗传分析限欧洲祖源。未验证外部扫描协议。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "fa_map_fraction",
+      "label_zh": "个人全脑FA影像",
+      "aliases": [
+        "FA",
+        "fractional anisotropy",
+        "fractional anisotropy map",
+        "各向异性分数图",
+        "分数各向异性图"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "argument",
+      "flag": "--fa-map",
+      "note_zh": "NIfTI路径；单位与范围指体素值。必须为182×218×182、1mm、论文MNI152网格的仿射配准全脑FA图。只接受原始无量纲FA，不接受百分数、标准化图或ROI均值。"
+    },
+    {
+      "key": "registered_mni",
+      "label_zh": "已完成MNI152仿射配准确认",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--registered-mni",
+      "note_zh": "布尔确认；仅1（提供该开关）有效。不是让用户猜配准，需根据影像处理记录确认。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "age"
+      ],
+      "unit": "a",
+      "range": [
+        0,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选，仅作适用范围提示，不参与编码。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "udip_fa_0",
+      "label_zh": "白质影像表型维度0",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_1",
+      "label_zh": "白质影像表型维度1",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_2",
+      "label_zh": "白质影像表型维度2",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_3",
+      "label_zh": "白质影像表型维度3",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_4",
+      "label_zh": "白质影像表型维度4",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_5",
+      "label_zh": "白质影像表型维度5",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_6",
+      "label_zh": "白质影像表型维度6",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_7",
+      "label_zh": "白质影像表型维度7",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_8",
+      "label_zh": "白质影像表型维度8",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_9",
+      "label_zh": "白质影像表型维度9",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_10",
+      "label_zh": "白质影像表型维度10",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_11",
+      "label_zh": "白质影像表型维度11",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_12",
+      "label_zh": "白质影像表型维度12",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_13",
+      "label_zh": "白质影像表型维度13",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_14",
+      "label_zh": "白质影像表型维度14",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_15",
+      "label_zh": "白质影像表型维度15",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_16",
+      "label_zh": "白质影像表型维度16",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_17",
+      "label_zh": "白质影像表型维度17",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_18",
+      "label_zh": "白质影像表型维度18",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_19",
+      "label_zh": "白质影像表型维度19",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_20",
+      "label_zh": "白质影像表型维度20",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_21",
+      "label_zh": "白质影像表型维度21",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_22",
+      "label_zh": "白质影像表型维度22",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_23",
+      "label_zh": "白质影像表型维度23",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_24",
+      "label_zh": "白质影像表型维度24",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_25",
+      "label_zh": "白质影像表型维度25",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_26",
+      "label_zh": "白质影像表型维度26",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_27",
+      "label_zh": "白质影像表型维度27",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_28",
+      "label_zh": "白质影像表型维度28",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_29",
+      "label_zh": "白质影像表型维度29",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_30",
+      "label_zh": "白质影像表型维度30",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_31",
+      "label_zh": "白质影像表型维度31",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_32",
+      "label_zh": "白质影像表型维度32",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_33",
+      "label_zh": "白质影像表型维度33",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_34",
+      "label_zh": "白质影像表型维度34",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_35",
+      "label_zh": "白质影像表型维度35",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_36",
+      "label_zh": "白质影像表型维度36",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_37",
+      "label_zh": "白质影像表型维度37",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_38",
+      "label_zh": "白质影像表型维度38",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_39",
+      "label_zh": "白质影像表型维度39",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_40",
+      "label_zh": "白质影像表型维度40",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_41",
+      "label_zh": "白质影像表型维度41",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_42",
+      "label_zh": "白质影像表型维度42",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_43",
+      "label_zh": "白质影像表型维度43",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_44",
+      "label_zh": "白质影像表型维度44",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_45",
+      "label_zh": "白质影像表型维度45",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_46",
+      "label_zh": "白质影像表型维度46",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_47",
+      "label_zh": "白质影像表型维度47",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_48",
+      "label_zh": "白质影像表型维度48",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_49",
+      "label_zh": "白质影像表型维度49",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_50",
+      "label_zh": "白质影像表型维度50",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_51",
+      "label_zh": "白质影像表型维度51",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_52",
+      "label_zh": "白质影像表型维度52",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_53",
+      "label_zh": "白质影像表型维度53",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_54",
+      "label_zh": "白质影像表型维度54",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_55",
+      "label_zh": "白质影像表型维度55",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_56",
+      "label_zh": "白质影像表型维度56",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_57",
+      "label_zh": "白质影像表型维度57",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_58",
+      "label_zh": "白质影像表型维度58",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_59",
+      "label_zh": "白质影像表型维度59",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_60",
+      "label_zh": "白质影像表型维度60",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_61",
+      "label_zh": "白质影像表型维度61",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_62",
+      "label_zh": "白质影像表型维度62",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_63",
+      "label_zh": "白质影像表型维度63",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_64",
+      "label_zh": "白质影像表型维度64",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_65",
+      "label_zh": "白质影像表型维度65",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_66",
+      "label_zh": "白质影像表型维度66",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_67",
+      "label_zh": "白质影像表型维度67",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_68",
+      "label_zh": "白质影像表型维度68",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_69",
+      "label_zh": "白质影像表型维度69",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_70",
+      "label_zh": "白质影像表型维度70",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_71",
+      "label_zh": "白质影像表型维度71",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_72",
+      "label_zh": "白质影像表型维度72",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_73",
+      "label_zh": "白质影像表型维度73",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_74",
+      "label_zh": "白质影像表型维度74",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_75",
+      "label_zh": "白质影像表型维度75",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_76",
+      "label_zh": "白质影像表型维度76",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_77",
+      "label_zh": "白质影像表型维度77",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_78",
+      "label_zh": "白质影像表型维度78",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_79",
+      "label_zh": "白质影像表型维度79",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_80",
+      "label_zh": "白质影像表型维度80",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_81",
+      "label_zh": "白质影像表型维度81",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_82",
+      "label_zh": "白质影像表型维度82",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_83",
+      "label_zh": "白质影像表型维度83",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_84",
+      "label_zh": "白质影像表型维度84",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_85",
+      "label_zh": "白质影像表型维度85",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_86",
+      "label_zh": "白质影像表型维度86",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_87",
+      "label_zh": "白质影像表型维度87",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_88",
+      "label_zh": "白质影像表型维度88",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_89",
+      "label_zh": "白质影像表型维度89",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_90",
+      "label_zh": "白质影像表型维度90",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_91",
+      "label_zh": "白质影像表型维度91",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_92",
+      "label_zh": "白质影像表型维度92",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_93",
+      "label_zh": "白质影像表型维度93",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_94",
+      "label_zh": "白质影像表型维度94",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_95",
+      "label_zh": "白质影像表型维度95",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_96",
+      "label_zh": "白质影像表型维度96",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_97",
+      "label_zh": "白质影像表型维度97",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_98",
+      "label_zh": "白质影像表型维度98",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_99",
+      "label_zh": "白质影像表型维度99",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_100",
+      "label_zh": "白质影像表型维度100",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_101",
+      "label_zh": "白质影像表型维度101",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_102",
+      "label_zh": "白质影像表型维度102",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_103",
+      "label_zh": "白质影像表型维度103",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_104",
+      "label_zh": "白质影像表型维度104",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_105",
+      "label_zh": "白质影像表型维度105",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_106",
+      "label_zh": "白质影像表型维度106",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_107",
+      "label_zh": "白质影像表型维度107",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_108",
+      "label_zh": "白质影像表型维度108",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_109",
+      "label_zh": "白质影像表型维度109",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_110",
+      "label_zh": "白质影像表型维度110",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_111",
+      "label_zh": "白质影像表型维度111",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_112",
+      "label_zh": "白质影像表型维度112",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_113",
+      "label_zh": "白质影像表型维度113",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_114",
+      "label_zh": "白质影像表型维度114",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_115",
+      "label_zh": "白质影像表型维度115",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_116",
+      "label_zh": "白质影像表型维度116",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_117",
+      "label_zh": "白质影像表型维度117",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_118",
+      "label_zh": "白质影像表型维度118",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_119",
+      "label_zh": "白质影像表型维度119",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_120",
+      "label_zh": "白质影像表型维度120",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_121",
+      "label_zh": "白质影像表型维度121",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_122",
+      "label_zh": "白质影像表型维度122",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_123",
+      "label_zh": "白质影像表型维度123",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_124",
+      "label_zh": "白质影像表型维度124",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_125",
+      "label_zh": "白质影像表型维度125",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_126",
+      "label_zh": "白质影像表型维度126",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    },
+    {
+      "key": "udip_fa_127",
+      "label_zh": "白质影像表型维度127",
+      "unit": "1",
+      "note_zh": "零起始编号的原始潜在坐标；无健康阈值，不转换为年龄。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "核查正文、Supplementary Information（图1–20）、Supplementary Data 1–15、Reporting Summary、Transparent Peer Review、Source Data全部89个科学文件、GitHub模型代码和Drive权重。Source Data Fig.2a_1.csv提供QT0–QT127，但未公开对应FA影像；Fig.2c.csv只有实足年龄及SVR预测年龄，没有已训练SVR。无法复现影像到128维表型的个人打印示例。另有上游推理脚本删除BN统计量的问题，本实现严格保留完整编码器权重，尚待作者核对。"
+  },
+  "data_files": [
+    {
+      "path": "tests/fixtures/published_vector.json",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73996-z/MediaObjects/41467_2026_73996_MOESM6_ESM.zip",
+      "license": "CC BY 4.0 (article/source data)",
+      "sha256": "31873a02602790bc4adfc3e9c70b2c3178407bc01bd04852e5c241d04c545672",
+      "redistributable": "yes"
+    }
+  ]
+}
