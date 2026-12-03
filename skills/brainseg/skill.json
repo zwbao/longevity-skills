@@ -1,0 +1,95 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "brainseg",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human", "primate"],
+  "evidence": "method",
+  "domains": ["影像", "脑组织体积"],
+  "topic": ["brain_cognition"],
+  "blurb_zh": "用已去颅骨的脑磁共振影像运行公开分割模型，或读取已有的模型标签图，统计脑脊液、灰质和白质体积。",
+  "intents": ["imaging"],
+  "triage": {
+    "reason_zh": "人群验证的脑组织分割方法公开了模型权重和推理镜像，可从个人影像计算组织体积；尚未复现论文的个体数值示例，保留草稿状态。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41746-026-02894-x",
+    "title": "BrainSeg: a generalized framework for comprehensive multimodal brain tissue segmentation, parcellation, and lesion labeling.",
+    "title_zh": "跨年龄与多模态的脑组织分割、脑区划分及病灶标注",
+    "journal": "npj Digital Medicine",
+    "year": 2026,
+    "authors": "Huang 等",
+    "article_url": "https://www.nature.com/articles/s41746-026-02894-x",
+    "supplements": [{
+      "label": "Supplementary Information：标签对应表 6、体积统计表 10、参数表 13、数据集表 14",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41746-026-02894-x/MediaObjects/41746_2026_2894_MOESM1_ESM.pdf"
+    }],
+    "code_url": "https://github.com/IDEALab-Brain/BrainSeg",
+    "summary_zh": "这项研究在人类跨年龄脑影像上验证了能划分脑组织、脑区和病灶的统一方法，并对非人灵长类影像作了探索性分析。个人报告只统计脑组织分割图中的脑脊液、灰质和白质体积，不计算脑龄、同龄百分位或疾病风险。",
+    "summary_status": "draft",
+    "card_notes": [
+      "采用作者公开的 BrainSeg Docker v1，并固定镜像摘要；个人报告只接入组织分割任务。",
+      "组织分割和 B-CLIP 权重已下载并检查归档完整性；本次未运行完整 Docker 推理，未复现论文准确率。",
+      "图 7 为人群拟合轨迹，补充表 10 为分组统计；不把这些数值当作个人正常区间。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "runtime": "scientific",
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [0, 100],
+    "note_zh": "本技能限定出生后的人体组织体积；论文还包含胎儿及非人灵长类探索，本入口不对其做个人解释。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "image", "label_zh": "已去颅骨的 T1 加权脑磁共振 NIfTI",
+      "aliases": ["T1w MRI", "T1-weighted MRI", "T1加权脑磁共振", "brain.nii.gz"],
+      "required": false, "from": "argument", "flag": "--image", "group": "image_source",
+      "note_zh": "与 tissue_map 二选一。只接受非空有限三维影像，须加 --skull-stripped 确认去颅骨。模型在本地运行；不是普通血检输入。"
+    },
+    {
+      "key": "tissue_map", "label_zh": "已有的 BrainSeg 组织分割标签图",
+      "aliases": ["pred_tissue.nii.gz", "BrainSeg tissue segmentation", "脑组织分割图"],
+      "required": false, "from": "argument", "flag": "--tissue-map", "group": "image_source",
+      "note_zh": "与 image 二选一。标签仅为 0/1/2/3，分别为背景/脑脊液/灰质/白质；不能用其他工具的标签图替代。"
+    },
+    {
+      "key": "skull_stripped", "label_zh": "确认原始影像已去颅骨",
+      "required": false, "from": "argument", "flag": "--skull-stripped",
+      "note_zh": "布尔确认，仅使用 image 入口时必需；不替用户执行或判断去颅骨质量。"
+    },
+    {
+      "key": "spatial_unit", "label_zh": "经核对的影像空间单位",
+      "aliases": ["NIfTI xyzt_units", "空间单位"],
+      "required": false, "from": "argument", "flag": "--spatial-unit",
+      "note_zh": "从 NIfTI 头读取 mm 或 meter；仅当头信息缺失时用此参数指定 mm 或 m。m 到 mm 的精确因子为 1000，体积按因子的三次方转换；不覆盖冲突单位。"
+    },
+    {
+      "key": "age", "label_zh": "出生后年龄", "aliases": ["年龄", "Age", "Chronological age"],
+      "unit": "a", "range": [0, 100], "required": false, "from": "profile", "flag": "--age",
+      "note_zh": "可选，按岁输入，只作报告背景，不进入模型或百分位计算。"
+    },
+    {
+      "key": "sex", "label_zh": "性别", "aliases": ["性别", "Sex", "Gender"],
+      "required": false, "from": "profile", "flag": "--sex",
+      "note_zh": "可选，只作报告背景，不改变分割体积或模型提示词。"
+    }
+  ],
+  "outputs": [
+    {"key": "csf_ml", "label_zh": "脑脊液", "unit": "mL"},
+    {"key": "gray_matter_ml", "label_zh": "灰质（全分割图）", "unit": "mL"},
+    {"key": "white_matter_ml", "label_zh": "白质（全分割图）", "unit": "mL"},
+    {"key": "segmented_volume_ml", "label_zh": "三类标签总体积（含脑脊液）", "unit": "mL"}
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核查正文图 2–7、全部补充文件中的表 1–16、作者代码及 Sample/Vis_Sample。图 3、5、6 为定性分割图，没有个体体积或 Dice 数值；论文另给队列 Dice、年龄组体积和轨迹峰值，但未找到与公开预测标签图配对的个人组织体积数值。现有测试只验证标签、单位、体积守恒、输入和流程错误处理，未运行完整 Docker 推理，不能声称复现论文示例。"
+  }
+}
