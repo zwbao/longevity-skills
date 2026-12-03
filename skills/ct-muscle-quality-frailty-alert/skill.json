@@ -1,0 +1,228 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "ct-muscle-quality-frailty-alert",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "肌肉质量与衰弱"
+  ],
+  "topic": [
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "把已有腹部 CT 的肌肉密度或正常衰减肌肉占比，对照按性别区分的探索性衰弱预警线。",
+  "intents": [
+    "frailty_mortality",
+    "imaging"
+  ],
+  "triage": {
+    "reason_zh": "补图 S1 印出女性和男性的 SMD、NAMA/TAMA 预警线，可对个人 CT 数值分别分档；这些线为研究内 CFS≥6 者的均值，无个人预警算例，验证暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02279-8",
+    "title": "Association of CT-derived muscle quality with multiple geriatric syndromes in older adults: a cross-sectional study.",
+    "title_zh": "CT 肌肉质量与老年人多种老年综合征的关联：横断面研究",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Yang 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02279-8",
+    "supplements": [
+      {
+        "label": "ESM 1：补表 1、补图 S1 与 S2（全部已核对）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02279-8/MediaObjects/11357_2026_2279_MOESM1_ESM.docx"
+      }
+    ],
+    "card_notes": [
+      "研究纳入台湾成功大学医院 121 名至少 65 岁的门诊及住院者（女性 65、男性 56），无独立验证组。",
+      "补图 S1 预警线来自按性别区分的 CFS≥6 者均值；属于探索性参照，不是经验证的诊断切点。",
+      "测量条件：非增强腹部 CT、L3 单轴位全腹肌群、5 mm 层厚。SMD 为 SMA 内平均衰减值；NAMA/TAMA 使用百分数。",
+      "正文、摘要和部分图表的关联统计及“重度衰弱”用词存在差异；技能采用补图 S1 的 CFS≥6 定义和四条数值线。",
+      "未链接公开代码或可下载的个体数据；数据须向通讯作者申请。已查阅图 3 个案，未找到个人预警分档的标准输出，验证为 draft。"
+    ],
+    "summary_zh": "这项研究在老年就诊者中发现，CT 测得的肌肉质量与衰弱程度、日常生活能力等老年健康指标相关。个人报告只将已有 CT 肌肉质量数值与同性别的探索性预警线对照，不计算衰弱概率、未来风险或诊断结果。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "smd_hu",
+      "label_zh": "骨骼肌平均 CT 衰减值",
+      "aliases": [
+        "SMD",
+        "skeletal muscle radiodensity",
+        "skeletal muscle density",
+        "骨骼肌密度",
+        "骨骼肌放射密度",
+        "肌肉CT值"
+      ],
+      "unit": "HU",
+      "accept": {},
+      "range": [
+        -29,
+        150
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "SMA（NAMA＋LAMA）内平均值，单位 HU；不是肌肉面积、SMI、骨密度或包含 IMAT 的 TAMA 平均值。与 NAMA/TAMA 至少提供一项。"
+    },
+    {
+      "key": "nama_tama_pct",
+      "label_zh": "正常衰减肌肉占比",
+      "aliases": [
+        "NAMA/TAMA",
+        "NAMA/TAMA ratio",
+        "NAMA/TAMA index",
+        "normal attenuation muscle area/total abdominal muscle area",
+        "正常衰减肌肉面积占比",
+        "正常密度肌肉占比"
+      ],
+      "unit": "%",
+      "accept": {
+        "1": 100
+      },
+      "range": [
+        0,
+        100
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "note_zh": "NAMA/TAMA×100；比例 0–1 须明确单位 1，百分数须写 %。TAMA 包含 IMAT，不能以 SMA 作分母；不接受 TAMA/NAMA 倒数。"
+    },
+    {
+      "key": "ct_noncontrast",
+      "label_zh": "已确认非增强 CT",
+      "aliases": [
+        "非增强CT",
+        "平扫确认",
+        "noncontrast CT confirmed"
+      ],
+      "unit": "score",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=已确认非增强，0=增强或未知；只有 1 可计算。"
+    },
+    {
+      "key": "ct_level_l3",
+      "label_zh": "已确认 L3 单轴位全腹肌群",
+      "aliases": [
+        "L3全腹肌群确认",
+        "L3 whole abdominal muscle confirmed"
+      ],
+      "unit": "score",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "1=已确认 L3 单轴位全腹肌群测量，0=其他或未知；只有 1 可计算。"
+    },
+    {
+      "key": "ct_slice_thickness_mm",
+      "label_zh": "CT 层厚",
+      "aliases": [
+        "层厚",
+        "slice thickness",
+        "CT slice thickness"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10
+      },
+      "range": [
+        0.1,
+        20
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "研究使用 5 mm；本工具对其他层厚停止，范围仅用于输入错误检查。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "age"
+      ],
+      "unit": "a",
+      "range": [
+        65,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "研究纳入年龄至少 65 岁；120 为软件合理性上限，不是观察到的年龄上限。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "论文分层性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/女 或 male/男；不能推断、合并或替换论文性别分层。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "smd_hu",
+      "label_zh": "本次 SMD",
+      "unit": "HU"
+    },
+    {
+      "key": "smd_alert_hu",
+      "label_zh": "同性别 SMD 探索性预警线",
+      "unit": "HU"
+    },
+    {
+      "key": "smd_position",
+      "label_zh": "SMD 相对预警线位置",
+      "unit": "",
+      "note_zh": "below_line/低于；on_line/等于；above_line/高于；未提供为 null。"
+    },
+    {
+      "key": "nama_tama_pct",
+      "label_zh": "本次 NAMA/TAMA",
+      "unit": "%"
+    },
+    {
+      "key": "nama_tama_alert_pct",
+      "label_zh": "同性别 NAMA/TAMA 探索性预警线",
+      "unit": "%"
+    },
+    {
+      "key": "nama_tama_position",
+      "label_zh": "NAMA/TAMA 相对预警线位置",
+      "unit": "",
+      "note_zh": "below_line/低于；on_line/等于；above_line/高于；未提供为 null。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已读 Springer 全文 HTML 与 PDF、表 1–2、图 1–3，以及唯一补充文档 ESM 1 中补表 1、补图 S1 和 S2（男女两面板）。S1 印出四条性别分层预警线，但不打印个人输入对应的预警分档。图 3 的两位女性打印 NAMA 百分数及临床 CFS 等评分，没有 SMD 或预警分档标准输出；临床评分不能冒充本方法输出。数据须申请，未发布代码。测试逐项核对 S1 常数、读取图 3 的原始数值及软件边界，故不宣称已复现个人算例。"
+  }
+}
