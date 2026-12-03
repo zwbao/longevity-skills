@@ -1,0 +1,206 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "personal-pm-movement-difference",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "运动与环境暴露"
+  ],
+  "topic": [
+    "physical_activity"
+  ],
+  "blurb_zh": "用个人颗粒物监测值与本人平均暴露，估算次日活动和步数的关联差值。",
+  "intents": [
+    "wearable_sleep",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "人体微纵向研究公开 IQR 缩放的线性和二次系数，可用个人暴露偏差计算次日活动差；预印本保留草稿状态。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.23.26363783",
+    "title": "Associations of individual exposure to particulate matter with next-day physical activity and sedentary behaviour in older adults: a micro-longitudinal study.",
+    "title_zh": "个人颗粒物暴露与老年人次日活动及久坐的微纵向关联",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Bloomberg 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.09.23.26363783v1.full",
+    "supplements": [
+      {
+        "label": "Supplementary materials：Methods S1、Tables S1–S3（六页）",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/09/25/2026.09.23.26363783/DC1/embed/media-1.pdf?download=true"
+      }
+    ],
+    "card_notes": [
+      "来源锁定 medRxiv v1 预印本，未经同行评审；全文表 2 和补表 S1 的整数系数冻结用于计算。",
+      "PM10 中高强度活动在 +1 IQR 的系数合计与正文相差 1 分钟，未修正；其余已复现例子保留在 validation。",
+      "加速度计预处理工具不提供本研究关联模型；原始数据需向作者申请，论文未链接本研究拟合代码。"
+    ],
+    "summary_zh": "这项研究在英国中老年人中发现，个人颗粒物暴露高于本人通常水平与次日较少轻体力活动和步数有关，地区监测数据未显示相同关联。个人报告只按个人暴露偏差换算次日活动的模型差值，不计算个人总活动量、寿命或干预收益。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      50,
+      85
+    ],
+    "note_zh": "英国便利样本，主要居住大伦敦地区，健康状况较好、活动水平较高；最多五日监测，个人暴露较低。"
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "daily_pm_ng_l",
+      "label_zh": "当天个人颗粒物日均暴露",
+      "aliases": [
+        "personal daily PM",
+        "daily personal PM exposure",
+        "当天个人PM日均值"
+      ],
+      "unit": "ng/L",
+      "accept": {
+        "ug/L": 1000,
+        "mg/L": 1000000
+      },
+      "range": [
+        0,
+        1000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "空气质量监测仪的 μg/m³ 与 ng/L 数值相同；CSV 用 ng/L。包含夜间卧室测量，非 AQI、非地区监测浓度。"
+    },
+    {
+      "key": "usual_pm_ng_l",
+      "label_zh": "本人同期平均颗粒物暴露",
+      "aliases": [
+        "usual personal PM",
+        "individual mean PM exposure",
+        "本人PM均值"
+      ],
+      "unit": "ng/L",
+      "accept": {
+        "ug/L": 1000,
+        "mg/L": 1000000
+      },
+      "range": [
+        0,
+        1000
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一人的同一监测期日均暴露的均值，原研究最多五日；不是人群均值。1 ng/L = 1 μg/m³。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "只检查人群适用性，不进入差值公式。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选背景信息，不改变模型差值。"
+    },
+    {
+      "key": "pollutant",
+      "label_zh": "颗粒物类型",
+      "required": false,
+      "from": "argument",
+      "flag": "--pollutant",
+      "note_zh": "pm25（默认，主要分析）或 pm10（探索性），两种结果不可相加。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "pm_deviation_ng_l",
+      "label_zh": "个人颗粒物暴露偏差",
+      "unit": "ng/L"
+    },
+    {
+      "key": "pm_deviation_iqr",
+      "label_zh": "相当于研究样本的 IQR 数",
+      "unit": "1"
+    },
+    {
+      "key": "mvpa_difference_min",
+      "label_zh": "次日中高强度活动关联差值",
+      "unit": "min"
+    },
+    {
+      "key": "lpa_difference_min",
+      "label_zh": "次日轻体力活动关联差值",
+      "unit": "min"
+    },
+    {
+      "key": "sedentary_difference_min",
+      "label_zh": "次日久坐关联差值",
+      "unit": "min"
+    },
+    {
+      "key": "step_difference",
+      "label_zh": "次日步数关联差值",
+      "unit": "steps/day"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审；已查全文表 1–2、六页补充材料 Methods S1 / Tables S1–S3，以及两份加速度计预处理代码。表 2 的步数与 PM2.5 活动差值可复现；PM10 中高强度活动在 +1 IQR 时由表 S1 的 −2 与 +1 合计为 −1 分钟，不能复现表 2 的 −2 分钟，保留原系数不作拟合。未获得未取整系数、协方差及个人预测参数。",
+    "examples": [
+      {
+        "locator": "Results（5.0→7.6 μg/m³ example）and Table 2, PM2.5 column",
+        "quote": "5.0 and 7.6 μg/m³; MVPA −3 (−6 to 1); LPA −8 (−14 to −2); SB 6 (−2 to 15); Step count −483 (−884 to −82)",
+        "values": [
+          -3,
+          -8,
+          6,
+          -483
+        ],
+        "tolerance": "绝对误差 ≤0.5 分钟或步：表中按整数打印；这些项由已打印系数复现。",
+        "test": "tests/test_manifest.py::test_printed_pm25_example"
+      },
+      {
+        "locator": "Results（5.0→7.8 μg/m³ example）and Table 2, PM10 column",
+        "quote": "5.0 and 7.8 μg/m³; LPA −8 (−13 to −3); SB 8 (0 to 15); Step count −412 (−739 to −85)",
+        "values": [
+          -8,
+          8,
+          -412
+        ],
+        "tolerance": "绝对误差 ≤0.5 分钟或步：表中按整数打印；不包含不一致的 PM10 MVPA。",
+        "test": "tests/test_manifest.py::test_printed_pm10_steps_example"
+      }
+    ]
+  }
+}
