@@ -1,0 +1,209 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "activity-logratio-cognition",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "临床年龄与可穿戴",
+    "脑健康与认知"
+  ],
+  "topic": [
+    "physical_activity",
+    "brain_cognition"
+  ],
+  "blurb_zh": "用逐日中高强度和低强度轻活动分钟，计算时间对数比及两组记录的认知关联差。",
+  "intents": [
+    "wearable_sleep",
+    "cognition_dementia",
+    "before_after"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面研究印出逐日平均对数比算法及两个调整模型的系数，可计算同一活动对比的关联差；未印个人预测示例，标为草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1093/gerona/glag143",
+    "title": "Associations of accelerometry-derived time in major activity intensities with cognitive outcomes: a compositional data analysis approach.",
+    "title_zh": "活动时间组成与老年人认知表现的关联",
+    "journal": "The Journals of Gerontology, Series A: Biological Sciences and Medical Sciences",
+    "year": 2026,
+    "authors": "Callow 等",
+    "article_url": "https://academic.oup.com/biomedgerontology/article/81/7/glag143/8705147",
+    "supplements": [
+      {
+        "label": "Supplementary Table 1（唯一补充 PDF）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13316422/bin/glag143_supplementary_data.pdf"
+      }
+    ],
+    "card_notes": [
+      "本技能仅实现表 3 与补充表 S1 均有的 MVPA／低强度轻活动对比；其他单独拟合的对比不相加。",
+      "ARIC 第 9 次访视的无痴呆老年人横断面分析；未发布个人预测示例，也未提供完整个体预测方程。",
+      "有效日和活动分类需先按论文协议确认；不从原始加速度或普通手环记录自动推断。"
+    ],
+    "summary_zh": "这项研究在老年人中发现，中高强度活动相对低强度轻活动占比更高，与更好的认知表现相关。个人报告只计算逐日活动时间的平均对数比和两组记录的认知关联差，不预测个人认知水平或改变活动后的改善幅度。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "mvpa_min",
+      "label_zh": "中高强度活动时长",
+      "aliases": [
+        "MVPA",
+        "moderate-to-vigorous physical activity",
+        "中高强度活动",
+        "中高强度体力活动"
+      ],
+      "unit": "min",
+      "accept": {
+        "h": 60,
+        "s": 0.016666666666666666
+      },
+      "range": [
+        1,
+        1440
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每个有效日单独一组；须按本文 ActiGraph 腕部计数阈值处理，不接受普通手环运动分钟。对数运算要求严格大于零。本文按一分钟分类，正时长至少一分钟；零时长无已公布替代法。"
+    },
+    {
+      "key": "low_lipa_min",
+      "label_zh": "低强度轻活动时长",
+      "aliases": [
+        "low-LIPA",
+        "low light physical activity",
+        "低强度轻活动",
+        "低强度轻体力活动"
+      ],
+      "unit": "min",
+      "accept": {
+        "h": 60,
+        "s": 0.016666666666666666
+      },
+      "range": [
+        1,
+        1440
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "每个有效日单独一组；须按本文 ActiGraph 腕部计数阈值处理，不接受普通手环运动分钟。对数运算要求严格大于零。本文按一分钟分类，正时长至少一分钟；零时长无已公布替代法。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        76,
+        95
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "仅限制在论文研究年龄范围，不进入关联差值公式。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "仅作上下文，不进入关联差值公式。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "current_alr",
+      "label_zh": "当前逐日平均对数比",
+      "unit": "1"
+    },
+    {
+      "key": "reference_alr",
+      "label_zh": "参照逐日平均对数比",
+      "unit": "1"
+    },
+    {
+      "key": "alr_delta",
+      "label_zh": "当前减参照的对数比差",
+      "unit": "1"
+    },
+    {
+      "key": "valid_days",
+      "label_zh": "当前有效日数",
+      "unit": "1"
+    },
+    {
+      "key": "global_model1_delta",
+      "label_zh": "总体认知关联差值（model1，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "memory_model1_delta",
+      "label_zh": "记忆关联差值（model1，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "executive_model1_delta",
+      "label_zh": "执行功能/处理速度关联差值（model1，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "language_model1_delta",
+      "label_zh": "语言关联差值（model1，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "global_model2_delta",
+      "label_zh": "总体认知关联差值（model2，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "memory_model2_delta",
+      "label_zh": "记忆关联差值（model2，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "executive_model2_delta",
+      "label_zh": "执行功能/处理速度关联差值（model2，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    },
+    {
+      "key": "language_model2_delta",
+      "label_zh": "语言关联差值（model2，当前减参照）",
+      "unit": "score",
+      "note_zh": "认知 Z 标准化因子分数单位；仅为横断面关联对比，不是个人测验分数变化。没有参照记录时为 null。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已阅读出版社全文、PMC 全文、表 1–3及唯一补充 PDF glag143_supplementary_data.pdf（Supplementary Table 1，全部一页）。表 3 和 S1 印出了 MVPA/low-LIPA 系数，但没有逐日个人活动输入对应的预测差值、逐项计算示例或带数值的预测图；表 2 是队列汇总，不能作为个人输入重建。数据声明仅提供受控 ARIC/BioLINCC 申请途径，未链接公开分析代码或个体数据。系数抄录与代数恒等式测试不算复现论文示例。"
+  }
+}
