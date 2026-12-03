@@ -1,0 +1,186 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "heel-strike-step-time",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "步态与衰弱"
+  ],
+  "topic": [
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "用走路视频或步态检查中已确认的相邻左右脚跟着地时间，分别计算自选与最快舒适步行的单步步时。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面研究正文明确步时为相邻异侧足跟着地时间差，个人已有事件记录可直接计算；不需要拟合系数，不实现视频识别或衰弱分类。预印本且缺少成对时间戳算例，验证为草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.08.04.26359742",
+    "title": "Video-based gait analysis using pose estimation can quantify gait differences among non-frail, pre-frail, and frail older adults.",
+    "title_zh": "视频姿态估计量化非衰弱、前衰弱与衰弱老人的步态差异",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Burch 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.08.04.26359742v1.full",
+    "supplements": [],
+    "code_url": "https://github.com/KalebEBurch/PoseEstimation_Frailty_GaitAnalysis",
+    "card_notes": [
+      "预印本，未经同行评审。当前仅实现已确认着地事件的时间差；没有复现自动视频处理，也没有论文印出的成对时间戳算例。",
+      "正文点名 Supplemental Document 1（非正态性和年龄影响分析），但全文、PDF、补充材料入口及 Data/Code 页未给出可取得的下载链接，未读取该文档；作者点名的 GitHub 仓库经网页及克隆确认为空。",
+      "研究招募巴尔的摩地区 65 岁及以上社区老人；入组 69 人，排除 1 人后分析 68 人（非衰弱 25、前衰弱 25、衰弱 18）。这是同一批人的横断面对照，没有独立外部验证队列。",
+      "利益冲突：KB、ZY、JS、RTR 是与本研究相关且已授权 CurveAssure Inc. 的知识产权共同发明人；论文声明公司未参与研究设计、数据收集分析解释、写作或投稿决定。"
+    ],
+    "summary_zh": "这项老年人的横断面研究发现，视频步态测量可观察不同衰弱状态人群的步态差异，并将视频估计的步时与人工标注作了一致性比较。个人报告只用已确认的相邻异侧脚跟着地时间计算单步步时，不自动分析视频，也不判断个人是否衰弱。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "item",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "ss_heel_strike_s",
+      "label_zh": "自选步行起始脚跟着地时间",
+      "aliases": [
+        "self-selected heel strike time",
+        "SS heel strike time",
+        "自选步行起始足跟着地时间"
+      ],
+      "unit": "s",
+      "accept": {
+        "ms": 0.001
+      },
+      "range": [
+        0,
+        3600
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "group": "ss",
+      "note_zh": "同一视频、同一起点下的时间戳，须与本条件的另一事件成对提供；0–3600 秒仅为工具输入限制。"
+    },
+    {
+      "key": "ss_next_opposite_heel_strike_s",
+      "label_zh": "自选步行下一次异侧脚跟着地时间",
+      "aliases": [
+        "self-selected next contralateral heel strike time",
+        "SS next contralateral heel strike time",
+        "自选步行下一次异侧足跟着地时间"
+      ],
+      "unit": "s",
+      "accept": {
+        "ms": 0.001
+      },
+      "range": [
+        0,
+        3600
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "group": "ss",
+      "note_zh": "同一视频、同一起点下的时间戳，须与本条件的另一事件成对提供；0–3600 秒仅为工具输入限制。"
+    },
+    {
+      "key": "fast_heel_strike_s",
+      "label_zh": "最快舒适步行起始脚跟着地时间",
+      "aliases": [
+        "fast heel strike time",
+        "FAST heel strike time",
+        "最快舒适步行起始足跟着地时间"
+      ],
+      "unit": "s",
+      "accept": {
+        "ms": 0.001
+      },
+      "range": [
+        0,
+        3600
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "group": "fast",
+      "note_zh": "同一视频、同一起点下的时间戳，须与本条件的另一事件成对提供；0–3600 秒仅为工具输入限制。"
+    },
+    {
+      "key": "fast_next_opposite_heel_strike_s",
+      "label_zh": "最快舒适步行下一次异侧脚跟着地时间",
+      "aliases": [
+        "fast next contralateral heel strike time",
+        "FAST next contralateral heel strike time",
+        "最快舒适步行下一次异侧足跟着地时间"
+      ],
+      "unit": "s",
+      "accept": {
+        "ms": 0.001
+      },
+      "range": [
+        0,
+        3600
+      ],
+      "unit_required": true,
+      "required": false,
+      "from": "measurements",
+      "group": "fast",
+      "note_zh": "同一视频、同一起点下的时间戳，须与本条件的另一事件成对提供；0–3600 秒仅为工具输入限制。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "只提示招募年龄范围，不参与时间差计算。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female、male、other、unknown；仅作背景，不参与计算。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "ss_step_time_s",
+      "label_zh": "自选步行单步步时",
+      "unit": "s",
+      "note_zh": "下一次异侧着地时间减起始着地时间；未提供该条件时为 null。"
+    },
+    {
+      "key": "fast_step_time_s",
+      "label_zh": "最快舒适步行单步步时",
+      "unit": "s",
+      "note_zh": "下一次异侧着地时间减起始着地时间；未提供该条件时为 null。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已读取 medRxiv v1 全文、29 页 PDF 文本、Table 1 和 Figure 1–4 图注，正文明确相邻异侧足跟着地时间差的定义，但未印出成对着地时间戳及相应步时，不能复现个人步时数值算例。Supplemental Document 1 在补充材料页、正文/XML 和 Data/Code 页均未取得下载链接；作者 GitHub 仓库为空。测试只验证合成输入的计算和错误处理，不宣称复现人群一致性指标或视频识别。"
+  }
+}
