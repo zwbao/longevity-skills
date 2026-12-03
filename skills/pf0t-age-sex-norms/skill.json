@@ -1,0 +1,152 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "pf0t-age-sex-norms",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "声音与喉部老化"
+  ],
+  "topic": [
+    "organ_aging"
+  ],
+  "blurb_zh": "用声学报告中的PF0T半音数值，计算年龄和性别校正的声音震颤z分数。",
+  "intents": [
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "人体横断面研究正文印出男女PF0T对数常模的截距、年龄斜率与残差标准差，可计算个人z分数；未印出配对的个人z分数示例，验证暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02382-w",
+    "title": "The shaky voice of aging localized to the larynx: dissociation of frequency and amplitude tremor.",
+    "title_zh": "衰老声音震颤的喉部定位：频率与振幅震颤的分离",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Bošković 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02382-w",
+    "supplements": [],
+    "card_notes": [
+      "已核对出版社HTML全文、PDF、Table 1和全部图；页面未列补充附件。数据需向通讯作者申请，未提供公开代码仓库。",
+      "声学测量工具：https://www.dysan.cz/；本技能只校正已有PF0T读数，不处理录音，不重建该工具。",
+      "原文没有配对的个人输入与z分数示例，验证状态为暂定；报告不输出PAT或病理诊断。"
+    ],
+    "summary_zh": "这项研究发现，在成年人的横断面声音测量中，基频震颤随年龄增大而增强，振幅震颤没有同样明确的年龄关联。个人报告只把已有的基频震颤测量与年龄和性别常模比较，不推算个人衰老速度或疾病概率。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "population": {
+    "age_years": [
+      18,
+      94
+    ],
+    "note_zh": "克罗地亚母语成人；男性18–94岁、女性20–94岁。常模来自无影响声音疾病、无吸烟史和酒精滥用的对照；具体常模子组年龄端点未另印出。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "pf0t_semitones",
+      "label_zh": "基频震颤突出度（半音刻度）",
+      "aliases": [
+        "PF0T",
+        "PF0T semitones",
+        "基频震颤突出度",
+        "基频震颤显著度",
+        "prominence of fundamental frequency tremor",
+        "prominence of frequency tremor"
+      ],
+      "unit": "score",
+      "accept": {
+        "score": 1
+      },
+      "unit_required": true,
+      "range": [
+        0,
+        24
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原始PF0T数值，刻度为半音。仓库单位表没有半音，使用score承载此半音刻度数值：仅本字段1 score=1半音，无数值换算。必须>0；24为输入错误保护而非临床阈值。不能输入ln(PF0T)、Hz、%、jitter或PAT。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "age",
+        "age in years"
+      ],
+      "unit": "a",
+      "accept": {
+        "years": 1,
+        "岁": 1
+      },
+      "range": [
+        18,
+        94
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "女性另限制20–94岁；不在原研究性别分组年龄范围内则停止。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "模型性别分组",
+      "aliases": [
+        "sex",
+        "性别"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male或female，按已有记录选择原文两套参数，不根据声音推断。"
+    },
+    {
+      "key": "protocol",
+      "label_zh": "PF0T测量方式确认",
+      "required": true,
+      "from": "argument",
+      "flag": "--protocol",
+      "note_zh": "只在已核实为持续元音/a/、使用论文Dysarthria Analyzer追踪方法并经过质量检查的原始PF0T时填写dysan-sustained-a。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "pf0t_z_score",
+      "label_zh": "年龄与性别校正PF0T z分数",
+      "unit": "1"
+    },
+    {
+      "key": "reference_pf0t_semitones",
+      "label_zh": "同年龄同性别PF0T参考中位数（半音刻度）",
+      "unit": "score",
+      "note_zh": "exp(b0+b1×年龄)，1 score=1半音；不是算术均值或治疗目标。"
+    },
+    {
+      "key": "pf0t_reference_band",
+      "label_zh": "上侧参考线比较",
+      "note_zh": "above_reference表示z>1.65，not_above_reference表示z≤1.65；不等于病理分档。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对出版社HTML、13页PDF、Table 1、图形摘要和Fig. 1–4、Dysarthria Analyzer官网。Results印出全部六个PF0T常模参数；Fig. 2印出六人的年龄、性别与PF0T，但没有相应z分数，Fig. 3–4只有散点、回归线及参考线，不能读图编造精确输出。页面未列补充附件，无公开代码或数据链接，Data availability为向作者合理申请。测试按Fig. 2输入和印出公式作工程核对，不声称复现论文个人输出。"
+  }
+}
