@@ -1,0 +1,85 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "ecg-age-deviation",
+  "kind": "paper",
+  "tier": "A",
+  "species": ["human"],
+  "evidence": "cohort",
+  "domains": ["临床年龄与可穿戴", "心血管"],
+  "topic": ["biological_age", "cardiovascular"],
+  "blurb_zh": "用已算出的心电年龄和检查时年龄，计算偏差及是否超过研究界值。",
+  "intents": ["biological_age"],
+  "triage": {
+    "reason_zh": "人群预印本正文和公开代码明确给出心电年龄偏差、绝对偏差及严格大于15年的高偏差界值，可代入个人已有的原始心电预测年龄。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.06.05.26354974",
+    "title": "ECG-derived age deviation predicts cardiovascular diseases across lead configurations and cohorts",
+    "title_zh": "心电年龄偏差与心血管疾病及死亡的关联",
+    "journal": "medRxiv",
+    "year": 2026,
+    "authors": "Aydogdu 等",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.06.05.26354974v1.full",
+    "supplements": [
+      {
+        "label": "补充材料：表S1–S3、图S1–S5",
+        "url": "https://www.medrxiv.org/content/medrxiv/early/2026/06/08/2026.06.05.26354974/DC1/embed/media-1.docx?download=true"
+      }
+    ],
+    "code_url": "https://github.com/BIMSBbioinfo/ECG_age",
+    "card_notes": [
+      "预印本，未经同行评审；本技能仍在验证，未复现论文中的个人输入—输出示例。",
+      "只接受本文方法已算出的原始、未经年龄偏倚校正的心电年龄；不从波形或图片预测年龄，不计算校正后年龄加速。"
+    ],
+    "summary_zh": "这项研究在人群心电图队列中发现，心电年龄偏差与心血管疾病和全因死亡有关，传导异常可能使偏差方向产生混淆。个人报告只计算已有心电预测年龄与实足年龄的差、其绝对值及研究分档，不计算患病概率或死亡风险。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": ["marker", "value", "unit"],
+    "age_flag": "--age",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "raw_ecg_age_years",
+      "label_zh": "原始心电预测年龄",
+      "aliases": ["心电年龄", "心电图年龄", "ECG age", "raw ECG age", "predicted_age", "ECG-derived predicted age", "未经校正心电年龄"],
+      "unit": "a",
+      "accept": {"mo": 0.08333333333333333},
+      "range": [-50, 150],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "必须是本文ECGFounder加ElasticNet方法的原始预测年龄，不是年龄偏差、校正后年龄加速或其他模型的年龄；范围只用于录入防错。"
+    },
+    {
+      "key": "age",
+      "label_zh": "检查时实足年龄",
+      "aliases": ["实足年龄", "实际年龄", "chronological age", "CA"],
+      "unit": "a",
+      "range": [0, 120],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "同一次心电检查时的实足年龄，命令行单位为岁；范围是录入防错范围，不是研究验证范围。"
+    }
+  ],
+  "outputs": [
+    {"key": "age_deviation_years", "label_zh": "原始心电年龄减实足年龄", "unit": "a"},
+    {"key": "absolute_age_deviation_years", "label_zh": "心电年龄绝对偏差", "unit": "a"},
+    {
+      "key": "deviation_group",
+      "label_zh": "研究高偏差分档",
+      "note_zh": "high_deviation表示绝对偏差严格大于15年，not_above_threshold表示未超过；均不是临床风险等级。"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已核查medRxiv v1正文、补充DOCX的表S1–S3及图S1–S5图注、作者ECG_age代码和数据入口；未找到同时印出个人原始预测年龄、实足年龄与偏差结果的可复现示例。阈值与原始差值算法已和Methods及run_high_error_analysis核对；测试为阈值转录及合成边界、输入合同检查，不是论文个例复现。补充图嵌入图片的直接读取受阻，未把图内不可核实的标注当作示例；正文与S3图注富集倍数不一致，未复现疾病富集或死亡模型。"
+  }
+}
