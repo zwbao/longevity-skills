@@ -1,0 +1,170 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "nonexercise-cardiorespiratory-fitness",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "运动与心肺适能"
+  ],
+  "topic": [
+    "physical_activity",
+    "cardiovascular"
+  ],
+  "blurb_zh": "用年龄、性别、BMI、静息心率和活动自评估算心肺适能；原文算例尚未复现。",
+  "intents": [
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "表5和图1提供完整NASA非运动心肺适能方程，可由个人测量计算MET，但正文算例与印出系数不符，暂定。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.amepre.2005.06.004",
+    "title": "Assessing cardiorespiratory fitness without performing exercise testing.",
+    "title_zh": "无需运动测试的心肺适能估算",
+    "journal": "American Journal of Preventive Medicine",
+    "year": 2005,
+    "authors": "Jurca 等",
+    "article_url": "https://doi.org/10.1016/j.amepre.2005.06.004",
+    "supplements": [],
+    "card_notes": [
+      "采用表5 NASA列和图1工作表；正文完整期刊副本：https://www.unm.edu/~lkravitz/Sports%20Physiology/Jurca.pdf",
+      "验证暂定：正文191页的算例印为9.02 MET，印出的公制输入及系数计算约9.46 MET；没有修改常数以强行对齐。"
+    ],
+    "summary_zh": "这项研究对成人的既有测量资料作横断面分析，发现年龄、性别、体型、静息心率和自报活动可用于估计心肺适能，并在其他人群中检验了方程。个人报告只计算非运动测试的心肺适能估计及输入目标情景，不计算个人寿命、疾病概率或运动处方。",
+    "summary_status": "draft"
+  },
+  "population": {
+    "age_years": [
+      20,
+      70
+    ],
+    "note_zh": "NASA美国职工样本，主要为受过高等教育的非西班牙裔白人；未使用影响心率的药物，运动心电图无异常。其他人群的个人准确性未获保证。"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "体重指数"
+      ],
+      "unit": "kg/m^2",
+      "range": [
+        10,
+        70
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "体重kg除以身高m的平方；10–70仅为输入纠错范围，不是原研究验证范围。"
+    },
+    {
+      "key": "resting_hr_per_min",
+      "label_zh": "静息心率",
+      "aliases": [
+        "RHR",
+        "resting HR",
+        "resting heart rate",
+        "静息脉搏"
+      ],
+      "unit": "/min",
+      "range": [
+        25,
+        150
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "原研究为平卧或半卧休息5分钟后的心电图心率；不是运动心率或全天平均心率。25–150仅为输入纠错范围。"
+    },
+    {
+      "key": "activity_level",
+      "label_zh": "活动等级",
+      "aliases": [
+        "physical activity level",
+        "SR-PA level",
+        "活动自评等级"
+      ],
+      "unit": "score",
+      "range": [
+        1,
+        5
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "图1的Level 1至5整数，按通常活动自选最相符的一档；不是SR-PA-0至4编码，也不是MET加分。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "年龄",
+        "age",
+        "Age (years)"
+      ],
+      "unit": "a",
+      "range": [
+        20,
+        70
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "方程性别",
+      "aliases": [
+        "性别",
+        "sex",
+        "gender"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "按原文编码female/女为0，male/男为1；不能从姓名猜测。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "estimated_crf_met",
+      "label_zh": "非运动测试估计心肺适能",
+      "unit": "MET"
+    },
+    {
+      "key": "estimated_vo2_ml_kg_min",
+      "label_zh": "估计最大摄氧量",
+      "unit": "ml/kg/min",
+      "note_zh": "MET乘以3.5，仍为回归估计，不是实测。"
+    },
+    {
+      "key": "activity_score_met",
+      "label_zh": "活动等级对应的方程加分",
+      "unit": "MET"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对全文表1–6、图1及191页唯一完整算例。45岁男性、87.7 kg、172 cm、静息心率72、Level 2，原文印9.02 MET；表5/图1计算9.46045 MET，按原文英制193 lb、68 in及703因子计算9.51180 MET，均不符。未发现可独立验证的更精确系数，不反推截距；仅图1活动逐项得分能对上。期刊检索页和完整PDF未发现补充文件、代码或数据链接，实时出版社页面访问失败。"
+  }
+}
