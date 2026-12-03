@@ -1,0 +1,250 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "advanced-ckm-relative-odds",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "心肾代谢综合征"
+  ],
+  "topic": [
+    "cardiovascular",
+    "body_weight_metabolism",
+    "organ_aging"
+  ],
+  "blurb_zh": "按年龄、BMI和生活史比较晚期心肾代谢综合征的模型相对优势比。",
+  "intents": [
+    "before_after",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "补表S5公布三个中国成人队列的主效应调整OR，可计算相对明确参照人的联合优势比；缺少联合预测实例，暂定验证。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1038/s41514-026-00428-z",
+    "title": "Age- and Sex-specific Prevalence, Longitudinal Trends and Factors of Cardiovascular-Kidney-Metabolic Syndrome Stages among Chinese Adults.",
+    "title_zh": "中国成年人心肾代谢综合征分期的年龄、性别差异及相关因素",
+    "journal": "npj Aging",
+    "year": 2026,
+    "authors": "Liang 等",
+    "article_url": "https://www.nature.com/articles/s41514-026-00428-z",
+    "supplements": [
+      {
+        "label": "Supplementary Material：S1–S11、图S1、STROBE（计算用S5）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41514-026-00428-z/MediaObjects/41514_2026_428_MOESM1_ESM.docx"
+      }
+    ],
+    "card_notes": [
+      "采用补表S5的三个独立主效应模型，不混入补表S6的交互项。论文代码声明为 Not applicable。",
+      "尚无可复现的完整个人输入—联合预测实例；单项OR核对仅验证抄录与编码。",
+      "参照人的年龄和BMI由使用者明确指定；其他特征采用S5参照类别。"
+    ],
+    "summary_zh": "这项研究分析中国成年人的心肾代谢综合征分期，发现年龄、性别、吸烟和体重指数与晚期分期相关，且不同年龄及性别人群的患病分布存在差异。个人报告只按所选队列比较个人资料与明确参照资料的模型相对优势比，不计算绝对患病概率、个人分期或生活方式改变的疗效。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "bmi_kg_m2",
+      "label_zh": "体重指数",
+      "aliases": [
+        "BMI",
+        "Body Mass Index",
+        "体质指数"
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit": "kg/m2",
+      "accept": {},
+      "range": [
+        10,
+        80
+      ],
+      "note_zh": "连续值；10–80是输入防错范围，不是论文拟合范围或健康目标。"
+    },
+    {
+      "key": "not_married",
+      "label_zh": "非已婚类别",
+      "aliases": [
+        "Marriage",
+        "marital status",
+        "婚姻类别"
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "note_zh": "0=Married；1=Not married。未说明状态时不能代填。"
+    },
+    {
+      "key": "education_code",
+      "label_zh": "教育类别",
+      "aliases": [
+        "Education",
+        "教育程度",
+        "受教育程度"
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "note_zh": "0=原文 >=primary high school；1=Illiterate（文盲）；2=Primary school（小学）。保留论文含混的最高类别标签，不按教育年限推断；无法对应时不计算。"
+    },
+    {
+      "key": "smoking_code",
+      "label_zh": "吸烟史类别",
+      "aliases": [
+        "Smoke",
+        "smoking status",
+        "吸烟史"
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "note_zh": "0=Non-smoking；1=S5 Ever Smoking（按S1–S3对应Ex-smoker，既往吸烟、现已停止）；2=Smoking（目前吸烟）。论文未给吸烟量或戒烟时长阈值。"
+    },
+    {
+      "key": "drinking",
+      "label_zh": "饮酒类别",
+      "aliases": [
+        "Drink",
+        "alcohol use",
+        "饮酒史"
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "note_zh": "0=No；1=Yes，需能对应调查类别。论文未给剂量、频次或戒酒者编码；不据此推荐饮酒。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "aliases": [
+        "Age",
+        "年龄"
+      ],
+      "required": true,
+      "from": "profile",
+      "unit": "a",
+      "accept": {},
+      "range": [
+        30,
+        120
+      ],
+      "flag": "--age",
+      "note_zh": "CHNS至少30岁，CHARLS至少45岁，CLHLS至少65岁；120岁为防错上限，非论文上限。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "研究性别类别",
+      "aliases": [
+        "Sex",
+        "性别"
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/女或male/男；计算编码分别为0、1。"
+    },
+    {
+      "key": "reference_age",
+      "label_zh": "参照年龄",
+      "aliases": [
+        "reference age"
+      ],
+      "required": true,
+      "from": "argument",
+      "unit": "a",
+      "accept": {},
+      "range": [
+        30,
+        120
+      ],
+      "flag": "--reference-age",
+      "note_zh": "由使用者指定，不是论文给定的典型人；也须满足队列年龄下限。"
+    },
+    {
+      "key": "reference_bmi_kg_m2",
+      "label_zh": "参照体重指数",
+      "aliases": [
+        "reference BMI"
+      ],
+      "required": true,
+      "from": "argument",
+      "unit": "kg/m2",
+      "accept": {},
+      "range": [
+        10,
+        80
+      ],
+      "flag": "--reference-bmi",
+      "note_zh": "由使用者指定的比较值，不是建议目标。"
+    },
+    {
+      "key": "cohort",
+      "label_zh": "队列",
+      "aliases": [],
+      "required": true,
+      "from": "argument",
+      "flag": "--cohort",
+      "note_zh": "必须明确选择chns、charls或clhls；不同队列不平均，也不自动切换。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "relative_odds",
+      "label_zh": "晚期CKM相对指定参照人的模型优势比",
+      "unit": "1"
+    },
+    {
+      "key": "log_relative_odds",
+      "label_zh": "联合优势比的自然对数",
+      "unit": "1"
+    },
+    {
+      "key": "cohort",
+      "label_zh": "采用的队列主效应模型"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已核对期刊全文、表1–2、图1及唯一补充DOCX内S1–S11、图S1和STROBE。S5只有各项调整OR及区间，没有完整个人资料对应的联合OR或预测概率；图表中的患病率是人群汇总，不能充当个人预测例子。论文Code availability为Not applicable，三个数据入口也未提供本文拟合模型成品。测试只核对S5单项参数和程序行为，尚未独立复现联合个人读出。"
+  }
+}
