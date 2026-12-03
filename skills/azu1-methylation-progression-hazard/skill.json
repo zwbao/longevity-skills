@@ -1,0 +1,240 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "azu1-methylation-progression-hazard",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "认知",
+    "甲基化"
+  ],
+  "topic": [
+    "brain_cognition",
+    "aging_biology"
+  ],
+  "blurb_zh": "用全血 AZU1 位点甲基化、年龄和认知资料，计算相对明确参照资料的进展危险比。",
+  "intents": [
+    "cognition_dementia",
+    "epigenetic_age"
+  ],
+  "triage": {
+    "reason_zh": "表 3 公布六项 Cox 系数及逐项危险比，可用个人资料与明确参照计算相对危险比；无基线生存函数，不计算绝对概率。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1186/s13073-026-01698-8",
+    "title": "From aging to Alzheimer's disease: concordant brain DNA methylation changes in late life.",
+    "title_zh": "从衰老到阿尔茨海默病：晚年脑 DNA 甲基化的同向变化",
+    "journal": "Genome Medicine",
+    "year": 2026,
+    "authors": "Lukacsovich 等",
+    "article_url": "https://link.springer.com/article/10.1186/s13073-026-01698-8",
+    "supplements": [
+      {
+        "label": "补充表 S1–S23",
+        "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs13073-026-01698-8/MediaObjects/13073_2026_1698_MOESM1_ESM.xlsx"
+      },
+      {
+        "label": "补充图 S1–S4",
+        "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs13073-026-01698-8/MediaObjects/13073_2026_1698_MOESM2_ESM.pdf"
+      }
+    ],
+    "code_url": "https://github.com/TransBioInfoLab/AD-aging-brain-samples-analysis",
+    "summary_zh": "这项研究发现，老年人的脑组织中，与衰老相关的甲基化变化常与阿尔茨海默病病理变化同向，外部人群随访还发现一个全血甲基化位点与认知病程进展有关。个人报告只计算你提供的资料相对明确参照资料的模型危险比，不计算脑龄或绝对发病概率。",
+    "summary_status": "draft",
+    "card_notes": [
+      "使用表 3 的连续变量模型；APOE ε4 按等位基因数录入。",
+      "数值复现限于表 3 的逐项危险比，论文没有完整个人预测实例；这不是个人预测准确性的验证。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "cg10752406_beta",
+      "label_zh": "全血 cg10752406 甲基化 β 值",
+      "aliases": [
+        "cg10752406",
+        "AZU1 cg10752406",
+        "cg10752406 beta value",
+        "cg10752406甲基化比例"
+      ],
+      "unit": "1",
+      "accept": {
+        "%": 0.01
+      },
+      "range": [
+        0,
+        1
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "需要已质控、标准化的全血甲基化 β 比例，不收脑组织、M 值或原始芯片强度；% 除以 100。"
+    },
+    {
+      "key": "apoe4_count",
+      "label_zh": "APOE ε4 等位基因数",
+      "aliases": [
+        "APOE4",
+        "APOE ε4 allele count",
+        "APOE e4 count",
+        "APOE ε4等位基因数"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "仅收 0、1、2；按表 3 的 allele count，不能将携带者状态直接代替等位基因数。"
+    },
+    {
+      "key": "mmse_score",
+      "label_zh": "基线简易精神状态检查得分",
+      "aliases": [
+        "MMSE",
+        "MMSE_bl",
+        "Mini-Mental State Examination",
+        "简易精神状态检查",
+        "简易智能精神状态检查"
+      ],
+      "unit": "score",
+      "range": [
+        0,
+        30
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "基线实际测得的 MMSE 总分；不将其他认知量表换算为 MMSE。"
+    },
+    {
+      "key": "education_years",
+      "label_zh": "受教育年数",
+      "aliases": [
+        "PTEDUCAT",
+        "Education, years",
+        "years of education",
+        "教育年限"
+      ],
+      "unit": "a",
+      "range": [
+        0,
+        40
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "age_years",
+      "label_zh": "采血时年龄",
+      "aliases": [
+        "age_at_visit",
+        "Age, years",
+        "age",
+        "年龄"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "范围是输入防错范围，不是研究验证年龄范围；研究以老年人为主。参照文件须包含该项。"
+    },
+    {
+      "key": "male_indicator",
+      "label_zh": "男性指示变量",
+      "aliases": [
+        "Male",
+        "male",
+        "男性指示值"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "--sex 收 female/male 或女/男；参照文件用 0=女性、1=男性。"
+    },
+    {
+      "key": "reference",
+      "label_zh": "完整参照资料文件",
+      "required": true,
+      "from": "argument",
+      "flag": "--reference",
+      "note_zh": "CSV，包含上述六项；参照必须由用户明确提供，不默认人群均值或零值。"
+    },
+    {
+      "key": "baseline_stage",
+      "label_zh": "基线认知阶段",
+      "required": true,
+      "from": "argument",
+      "flag": "--stage",
+      "note_zh": "cu=认知未受损，mci=轻度认知障碍；已确诊 AD 不适用。参照资料也应来自尚未确诊 AD 的 CU/MCI 情境；阶段不作为额外系数。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "relative_hazard",
+      "label_zh": "相对指定参照的模型危险比",
+      "unit": "1"
+    },
+    {
+      "key": "log_hazard_ratio",
+      "label_zh": "相对指定参照的对数危险比",
+      "unit": "1"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 3, six per-term Coefficient and HR cells (unit contrasts; not patient predictions)",
+        "quote": "Model Term | Coefficient | HR (95% CI)\ncg10752406 | -5.853 | 0.003 (0.0000831, 0.099)\nAge, years | 0.054 | 1.056 (1.034, 1.077)\nMale | 0.020 | 1.020 (0.752, 1.383)\nAPOE ε4, allele count | 0.686 | 1.986 (1.596, 2.472)\nMMSE | -0.213 | 0.808 (0.742, 0.881)\nEducation, years | -0.014 | 0.986 (0.932, 1.044)",
+        "values": [
+          0.003,
+          1.056,
+          1.02,
+          1.986,
+          0.808,
+          0.986
+        ],
+        "tolerance": "系数与 HR 均印到小数点后三位：每项绝对容差为 0.0005 + exp(coefficient) × (exp(0.0005) − 1)，覆盖两次四舍五入；未反推或拟合常数。",
+        "test": "tests/test_manifest.py::test_table3_per_term_hazard_ratios"
+      }
+    ]
+  },
+  "data_files": [
+    {
+      "path": "data/table3.json",
+      "source_url": "https://link.springer.com/article/10.1186/s13073-026-01698-8/tables/3",
+      "license": "CC-BY-4.0",
+      "sha256": "aa8ab76b0692b8ee6665eba2b632ddfd59949bb159a840e3fb1cb81b9d741a34",
+      "redistributable": "yes"
+    }
+  ]
+}
