@@ -1,0 +1,209 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "vastus-lateralis-performance-contrast",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "肌肉超声",
+    "身体功能"
+  ],
+  "topic": [
+    "musculoskeletal_frailty"
+  ],
+  "blurb_zh": "用入院股外侧肌超声厚度与指定参照，换算同条件步速差和起立次数比。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "补充表3–4公开肌厚主效应和性别交互项，可计算个人厚度相对参照的同条件对比，并由两项系数复现正文男性每毫米步速差。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1007/s11357-026-02384-8",
+    "title": "Unraveling physical performance over time in hospitalized older patients with walking limitation: the role of ultrasound-derived vastus lateralis muscle thickness.",
+    "title_zh": "住院步行受限老年人的身体功能与股外侧肌超声厚度",
+    "journal": "GeroScience",
+    "year": 2026,
+    "authors": "Phillip 等",
+    "article_url": "https://link.springer.com/article/10.1007/s11357-026-02384-8",
+    "supplements": [
+      {
+        "label": "补充表1（ESM 1）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02384-8/MediaObjects/11357_2026_2384_MOESM1_ESM.docx"
+      },
+      {
+        "label": "补充表2（ESM 2）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02384-8/MediaObjects/11357_2026_2384_MOESM2_ESM.docx"
+      },
+      {
+        "label": "补充表3（ESM 3）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02384-8/MediaObjects/11357_2026_2384_MOESM3_ESM.docx"
+      },
+      {
+        "label": "补充表4（ESM 4）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02384-8/MediaObjects/11357_2026_2384_MOESM4_ESM.docx"
+      },
+      {
+        "label": "补充表5（ESM 5）",
+        "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-026-02384-8/MediaObjects/11357_2026_2384_MOESM5_ESM.docx"
+      }
+    ],
+    "card_notes": [
+      "独立注册的前瞻性观察队列，参与者来自 ROBUST 试验两组；这里评估肌厚关联，不评估随机干预效应。",
+      "使用补充表3–4的调整后系数；未提供公开代码库，原始数据需向作者合理申请。",
+      "复现范围为补充表3两项相加所得男性每毫米步速差，不是对绝对步速、恢复曲线或个人预测精度的验证。"
+    ],
+    "summary_zh": "这项针对急性住院且步行受限老年人的前瞻性队列研究发现，入院股外侧肌较厚与女性步速和男女起立表现较好相关，但与恢复轨迹未见明确关联。个人报告只按肌厚相对指定参照的差异换算同条件步速差和起立次数比，不计算实际表现、恢复速度或临床结局风险。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "vl_thickness_mm",
+      "label_zh": "入院股外侧肌厚度",
+      "aliases": [
+        "股外侧肌厚度",
+        "US-MT",
+        "VL muscle thickness",
+        "vastus lateralis muscle thickness"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10
+      },
+      "range": [
+        1,
+        60
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一论文测量方案的厚度，mm或cm；参照为用户明确选定的比较值，不默认人群均值或健康阈值。1–60 mm为录入检查范围，不是论文实测范围或诊断切点。"
+    },
+    {
+      "key": "reference_vl_thickness_mm",
+      "label_zh": "参照股外侧肌厚度",
+      "aliases": [
+        "参照肌厚",
+        "reference US-MT",
+        "reference VL muscle thickness"
+      ],
+      "unit": "mm",
+      "accept": {
+        "cm": 10
+      },
+      "range": [
+        1,
+        60
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一论文测量方案的厚度，mm或cm；参照为用户明确选定的比较值，不默认人群均值或健康阈值。1–60 mm为录入检查范围，不是论文实测范围或诊断切点。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        65,
+        120
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "研究纳入年龄≥65岁；120岁仅为录入检查上限，不是研究报告的最大年龄。年龄在对比中固定，不进入斜率。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "论文模型使用的性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "female/女 或 male/男；步速斜率按性别区分，起立次数比共用。"
+    },
+    {
+      "key": "eligible",
+      "label_zh": "研究人群与测量条件已核对",
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--eligible",
+      "note_zh": "仅1可计算：急性住院、入院步行受限而住院前仍能步行、符合SKILL.md所列纳排标准，并按论文入院股外侧肌超声方案测量。0=不符合或不确定，不计算；不得默认1。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "thickness_difference_mm",
+      "label_zh": "入院肌厚减参照肌厚",
+      "unit": "mm"
+    },
+    {
+      "key": "gait_speed_difference_m_s",
+      "label_zh": "同条件步速差（个人减参照）",
+      "unit": "m/s"
+    },
+    {
+      "key": "gait_speed_ci_low_m_s",
+      "label_zh": "女性步速差的系数传播区间下限（男性未计算）",
+      "unit": "m/s"
+    },
+    {
+      "key": "gait_speed_ci_high_m_s",
+      "label_zh": "女性步速差的系数传播区间上限（男性未计算）",
+      "unit": "m/s"
+    },
+    {
+      "key": "sts_count_ratio",
+      "label_zh": "同条件30秒起立期望次数比（个人/参照）",
+      "unit": "1"
+    },
+    {
+      "key": "sts_ratio_ci_low",
+      "label_zh": "起立次数比的系数传播区间下限",
+      "unit": "1"
+    },
+    {
+      "key": "sts_ratio_ci_high",
+      "label_zh": "起立次数比的系数传播区间上限",
+      "unit": "1"
+    }
+  ],
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Discussion, Principal findings and interpretation; Supplementary Table 3, Women and US-MT x men (interaction)",
+        "quote": "In men, the effect was smaller (0.011 m/s per 1 mm) and not statistically significant.",
+        "values": [
+          0.011
+        ],
+        "tolerance": "绝对误差≤0.0005 m/s，按正文输出保留三位小数；用补充表3的0.037和−0.026相加，无反推或拟合常数。只验证每1 mm对比，不声称复现绝对预测。",
+        "test": "tests/test_manifest.py::test_printed_male_one_mm_contrast"
+      }
+    ]
+  }
+}
