@@ -1,0 +1,23 @@
+marker,value,unit
+pta_db_hl,30,dB HL
+college,0,1
+stroke,0,1
+diabetes,0,1
+hypertension,0,1
+angina,0,1
+smoking_status,0,1
+bmi,25,kg/m^2
+noise_exposure,0,1
+hearing_aid,0,1
+reference_pta_db_hl,30,dB HL
+reference_age,60,a
+reference_male,0,1
+reference_college,0,1
+reference_stroke,0,1
+reference_diabetes,0,1
+reference_hypertension,0,1
+reference_angina,0,1
+reference_smoking_status,0,1
+reference_bmi,25,kg/m^2
+reference_noise_exposure,0,1
+reference_hearing_aid,0,1

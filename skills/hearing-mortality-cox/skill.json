@@ -1,0 +1,491 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "hearing-mortality-cox",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "听力与死亡风险"
+  ],
+  "topic": [
+    "organ_aging",
+    "cardiovascular"
+  ],
+  "blurb_zh": "用听力检查、年龄和病史比较两种情境的死亡相对危险。",
+  "intents": [
+    "frailty_mortality",
+    "lab_meaning"
+  ],
+  "triage": {
+    "reason_zh": "附表4印出IPD Cox模型的全部已知状态协变量HR，可计算资料完整的两种情境之间的相对危险；无完整个人印出示例，暂定A。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1016/j.lanhl.2026.100903",
+    "title": "Hearing loss, hearing-aid use, and mortality risk: individual participant data meta-analysis of population-based studies from Australia, Iceland, and the USA and a replication study from Norway.",
+    "title_zh": "听力损失、助听器使用与死亡风险的个体数据荟萃分析",
+    "journal": "The Lancet Healthy Longevity",
+    "year": 2026,
+    "authors": "Li 等",
+    "article_url": "https://doi.org/10.1016/j.lanhl.2026.100903",
+    "supplements": [
+      {
+        "label": "Supplementary appendix：Table 1（定义）、Table 4 p13（IPD系数）",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2666756826000875-mmc1.pdf"
+      }
+    ],
+    "card_notes": [
+      "正式全文经LSE Research Online开放存档核对；附录全部3幅图及8张表已读取。",
+      "只实现附表4的IPD模型；不混用正文主分析、按助听器分层模型或挪威复现模型。",
+      "缺少完整个人预测示例、基线生存函数和系数协方差矩阵；不报告绝对概率、寿命或组合置信区间。",
+      "正文称助听器分析限于听力损失者，但附表4列全队列人数；保守限于双方BE PTA至少20 dB HL，保留暂定状态。"
+    ],
+    "summary_zh": "这项研究合并多国人群随访资料，发现听力损失与较高死亡风险相关，使用助听器与较低死亡风险相关，但观察性设计不能证明因果关系。个人报告只用听阈、年龄和病史比较明确指定的两种情境在模型中的相对危险，不算个人绝对死亡概率或寿命。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      20,
+      97
+    ],
+    "note_zh": "澳大利亚、冰岛、美国的IPD模型；本实现保守限定双方BE PTA≥20 dB HL且全部协变量已知。中国人群未作个体预测校准。"
+  },
+  "inputs_status": "draft",
+  "inputs": [
+    {
+      "key": "pta_db_hl",
+      "label_zh": "较好耳四频平均听阈",
+      "aliases": [
+        "BE PTA",
+        "better ear pure-tone average",
+        "较好耳纯音平均听阈"
+      ],
+      "unit": "dB HL",
+      "accept": {},
+      "range": [
+        20,
+        120
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit_required": true,
+      "note_zh": "单位必须为dB HL；0.5、1、2、4 kHz气导听阈在各耳分别平均，再取较小值。本模型保守限于已有听力损失者；20是适用范围下界，120是输入合理性上界。dB SPL不能固定系数转换。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "Age",
+        "年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        20,
+        97
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "college",
+      "label_zh": "大专及以上教育（是=1，否=0）",
+      "aliases": [
+        "Education (college+)",
+        "college education"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按附表1的College+定义填写；教育分类的跨国对应并非严格等价。"
+    },
+    {
+      "key": "stroke",
+      "label_zh": "卒中史（有=1，无=0）",
+      "aliases": [
+        "Stroke",
+        "脑卒中史"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "diabetes",
+      "label_zh": "糖尿病（有=1，无=0）",
+      "aliases": [
+        "Diabetes"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "hypertension",
+      "label_zh": "高血压（有=1，无=0）",
+      "aliases": [
+        "Hypertension",
+        "高血压病史"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "按既往诊断或队列既定高血压状态填写；不要套用挪威复现组160/100 mmHg定义。"
+    },
+    {
+      "key": "angina",
+      "label_zh": "心绞痛史（有=1，无=0）",
+      "aliases": [
+        "Angina",
+        "心绞痛"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "IPD附表4的Angina；按附表1记录已诊断心绞痛，不能将挪威模型的Heart attack系数或单纯心肌梗死状态替入。"
+    },
+    {
+      "key": "smoking_status",
+      "label_zh": "吸烟状态（从不=0，目前=1，过去=2）",
+      "aliases": [
+        "Smoking status",
+        "吸烟情况"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "互斥分类：0从不，1目前，2过去。脚本展开为目前和过去两项指示变量；未知不能填0。"
+    },
+    {
+      "key": "bmi",
+      "label_zh": "体质指数",
+      "aliases": [
+        "BMI",
+        "body mass index",
+        "身体质量指数"
+      ],
+      "unit": "kg/m^2",
+      "accept": {},
+      "range": [
+        10,
+        80
+      ],
+      "required": true,
+      "from": "measurements"
+    },
+    {
+      "key": "noise_exposure",
+      "label_zh": "噪声暴露史（有=1，无=0）",
+      "aliases": [
+        "Noise exposure history",
+        "职业噪声暴露史"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "既往职业或其他噪声暴露史；问卷在队列间不同，不能用当前环境分贝数替代。"
+    },
+    {
+      "key": "hearing_aid",
+      "label_zh": "目前使用助听器（是=1，否=0）",
+      "aliases": [
+        "Use of hearing aids (current)",
+        "hearing aid use",
+        "助听器使用"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "问卷目前是否佩戴；不代表每日佩戴时长。改变该值仅作关联性情境。"
+    },
+    {
+      "key": "reference_pta_db_hl",
+      "label_zh": "参照：较好耳四频平均听阈",
+      "aliases": [
+        "reference BE PTA",
+        "reference better ear pure-tone average",
+        "reference 较好耳纯音平均听阈"
+      ],
+      "unit": "dB HL",
+      "accept": {},
+      "range": [
+        20,
+        120
+      ],
+      "required": true,
+      "from": "measurements",
+      "unit_required": true,
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。单位必须为dB HL；0.5、1、2、4 kHz气导听阈在各耳分别平均，再取较小值。本模型保守限于已有听力损失者；20是适用范围下界，120是输入合理性上界。dB SPL不能固定系数转换。"
+    },
+    {
+      "key": "reference_age",
+      "label_zh": "参照：年龄",
+      "aliases": [
+        "reference Age",
+        "reference 年龄"
+      ],
+      "unit": "a",
+      "accept": {},
+      "range": [
+        20,
+        97
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。"
+    },
+    {
+      "key": "reference_male",
+      "label_zh": "参照：性别（男=1，女=0）",
+      "aliases": [
+        "reference Male"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。"
+    },
+    {
+      "key": "reference_college",
+      "label_zh": "参照：大专及以上教育（是=1，否=0）",
+      "aliases": [
+        "reference Education (college+)",
+        "reference college education"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。按附表1的College+定义填写；教育分类的跨国对应并非严格等价。"
+    },
+    {
+      "key": "reference_stroke",
+      "label_zh": "参照：卒中史（有=1，无=0）",
+      "aliases": [
+        "reference Stroke",
+        "reference 脑卒中史"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。"
+    },
+    {
+      "key": "reference_diabetes",
+      "label_zh": "参照：糖尿病（有=1，无=0）",
+      "aliases": [
+        "reference Diabetes"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。"
+    },
+    {
+      "key": "reference_hypertension",
+      "label_zh": "参照：高血压（有=1，无=0）",
+      "aliases": [
+        "reference Hypertension",
+        "reference 高血压病史"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。按既往诊断或队列既定高血压状态填写；不要套用挪威复现组160/100 mmHg定义。"
+    },
+    {
+      "key": "reference_angina",
+      "label_zh": "参照：心绞痛史（有=1，无=0）",
+      "aliases": [
+        "reference Angina",
+        "reference 心绞痛"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。IPD附表4的Angina；按附表1记录已诊断心绞痛，不能将挪威模型的Heart attack系数或单纯心肌梗死状态替入。"
+    },
+    {
+      "key": "reference_smoking_status",
+      "label_zh": "参照：吸烟状态（从不=0，目前=1，过去=2）",
+      "aliases": [
+        "reference Smoking status",
+        "reference 吸烟情况"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        2
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。互斥分类：0从不，1目前，2过去。脚本展开为目前和过去两项指示变量；未知不能填0。"
+    },
+    {
+      "key": "reference_bmi",
+      "label_zh": "参照：体质指数",
+      "aliases": [
+        "reference BMI",
+        "reference body mass index",
+        "reference 身体质量指数"
+      ],
+      "unit": "kg/m^2",
+      "accept": {},
+      "range": [
+        10,
+        80
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。"
+    },
+    {
+      "key": "reference_noise_exposure",
+      "label_zh": "参照：噪声暴露史（有=1，无=0）",
+      "aliases": [
+        "reference Noise exposure history",
+        "reference 职业噪声暴露史"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。既往职业或其他噪声暴露史；问卷在队列间不同，不能用当前环境分贝数替代。"
+    },
+    {
+      "key": "reference_hearing_aid",
+      "label_zh": "参照：目前使用助听器（是=1，否=0）",
+      "aliases": [
+        "reference Use of hearing aids (current)",
+        "reference hearing aid use",
+        "reference 助听器使用"
+      ],
+      "unit": "1",
+      "accept": {},
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "用户明确指定的参照情境；不自动用健康人群均值或零补齐。问卷目前是否佩戴；不代表每日佩戴时长。改变该值仅作关联性情境。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "male/男或female/女，映射为论文男性指示变量；不推断缺失值。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "all_cause_hr",
+      "label_zh": "当前相对参照的全因死亡危险比",
+      "unit": "1"
+    },
+    {
+      "key": "cvd_hr",
+      "label_zh": "当前相对参照的心血管死亡危险比",
+      "unit": "1"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "已阅读正式全文pp1–11及完整补充附录pp1–25（3图、8表）。附表4 p13提供系数，可核对单项单位差的HR，但没有完整个人输入对应的联合预测值；图2没有数值标注的个人示例，附表6为人群生命表。tests/test_manifest.py核对印出的单项HR和程序行为，不将合成输入或系数回读冒充独立个人示例复现。正文与附表4样本范围表述差异亦保留，不重建常数。"
+  }
+}
