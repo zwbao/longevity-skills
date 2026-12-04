@@ -1,0 +1,240 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "la-remodeling-apoe-ventricular-change",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cohort",
+  "domains": [
+    "心脑影像"
+  ],
+  "topic": [
+    "brain_cognition",
+    "cardiovascular",
+    "genetics"
+  ],
+  "blurb_zh": "用三次超声左房内径和APOE状态，计算相对队列平均变化率的脑室年变化关联差。",
+  "intents": [
+    "imaging",
+    "gene_variant"
+  ],
+  "triage": {
+    "reason_zh": "人体队列的表1B和补表S1提供左房轨迹缩放及分组系数，可算标准化脑室年变化关联差；预印本保持草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.10.14.26365550",
+    "title": "APOE ε4 Modifies the Association of Left Atrial Remodeling With Brain Aging.",
+    "title_zh": "APOE ε4与左房重塑相关的脑室变化",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "Badea 等",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13738898/",
+    "supplements": [
+      {
+        "label": "Supplement 1：补充方法、S1–S11和图S1–S6",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13738898/bin/media-1.pdf"
+      }
+    ],
+    "code_url": "https://github.com/AD-Decode/atrial_brain",
+    "card_notes": [
+      "预印本，未经同行评审。仅实现表1B与补表S1的主随机截距模型。",
+      "Data S1/S2工作簿未取得；本计算不使用其中的区域筛查结果。未取得脑室体积标准差和完整预测系数，不换算mL/年或绝对预测。"
+    ],
+    "summary_zh": "这项研究在人群随访中发现，早先左心房内径变化与后续侧脑室扩大的关联随APOE遗传状态不同而不同。个人报告只计算左房变化率及相对同组队列平均变化率的标准化脑室年变化关联差，不计算脑龄、痴呆概率或个人脑室体积预测。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "la_first_cm",
+      "label_zh": "首次左房内径",
+      "aliases": [
+        "first LA dimension",
+        "首次左心房内径",
+        "首次LAD"
+      ],
+      "unit": "cm",
+      "accept": {
+        "mm": 0.1
+      },
+      "range": [
+        1,
+        10
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一测量方法的 M 型超声左房前后径；不是左房体积或体积指数。"
+    },
+    {
+      "key": "la_second_cm",
+      "label_zh": "第二次左房内径",
+      "aliases": [
+        "second LA dimension",
+        "第二次左心房内径",
+        "第二次LAD"
+      ],
+      "unit": "cm",
+      "accept": {
+        "mm": 0.1
+      },
+      "range": [
+        1,
+        10
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一测量方法的 M 型超声左房前后径；不是左房体积或体积指数。"
+    },
+    {
+      "key": "la_third_cm",
+      "label_zh": "第三次左房内径",
+      "aliases": [
+        "third LA dimension",
+        "第三次左心房内径",
+        "第三次LAD"
+      ],
+      "unit": "cm",
+      "accept": {
+        "mm": 0.1
+      },
+      "range": [
+        1,
+        10
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "同一测量方法的 M 型超声左房前后径；不是左房体积或体积指数。"
+    },
+    {
+      "key": "second_elapsed_years",
+      "label_zh": "第二次距首次检查年数",
+      "aliases": [
+        "second elapsed years"
+      ],
+      "unit": "a",
+      "range": [
+        0.01,
+        30
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "根据实际检查日期，间隔天数除以365.25；不得假设等间隔。"
+    },
+    {
+      "key": "third_elapsed_years",
+      "label_zh": "第三次距首次检查年数",
+      "aliases": [
+        "third elapsed years"
+      ],
+      "unit": "a",
+      "range": [
+        0.01,
+        30
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "根据实际检查日期，间隔天数除以365.25；不得假设等间隔。"
+    },
+    {
+      "key": "apoe4_carrier",
+      "label_zh": "APOE ε4携带状态",
+      "aliases": [
+        "APOE4 carrier",
+        "APOE ε4 carrier",
+        "APOE4携带者"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": true,
+      "from": "measurements",
+      "note_zh": "已有基因报告：至少一个ε4填1，无ε4填0；不是等位基因数，不推断未知基因型。"
+    },
+    {
+      "key": "age",
+      "label_zh": "第三次检查时年龄",
+      "unit": "a",
+      "range": [
+        18,
+        110
+      ],
+      "required": false,
+      "from": "profile",
+      "flag": "--age",
+      "note_zh": "可选背景，不改变同组固定协变量对比。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": false,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "可选背景，不改变同组固定协变量对比。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "la_slope_cm_per_year",
+      "label_zh": "三次左房内径OLS变化率",
+      "unit": "cm/year"
+    },
+    {
+      "key": "la_slope_z",
+      "label_zh": "左房变化率相对研究均值的标准分数",
+      "unit": "1"
+    },
+    {
+      "key": "annual_contrast_sd_per_year",
+      "label_zh": "相对同APOE组平均左房变化率的脑室年变化关联差",
+      "unit": "SD/year"
+    },
+    {
+      "key": "annual_contrast_ci_low",
+      "label_zh": "关联差95%置信区间下限",
+      "unit": "SD/year"
+    },
+    {
+      "key": "annual_contrast_ci_high",
+      "label_zh": "关联差95%置信区间上限",
+      "unit": "SD/year"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已核查正文表1B、图2、补充方法及S1–S11、作者代码；仅复现S1中非携带者系数加交互项得到携带者系数，不是个人预测验证。没有印出三次内径输入对应的完整个人结果；Data S1/S2工作簿未取得，脑室体积标准差未核实，未复现图2A的mL/年换算。",
+    "examples": [
+      {
+        "locator": "Supplementary Table S1, page 7, Panels A/B and Panel B footnote",
+        "quote": "−0.00858 (−0.01300 to −0.00415)\n0.00357 (0.00147 to 0.00567)\n−0.00501 (−0.00890 to −0.00112)\nPanel B: noncarrier slopes are the LA remodeling × MRI time coefficient; carrier slopes add the three-way interaction.",
+        "values": [
+          0.00357,
+          -0.00858,
+          -0.00501
+        ],
+        "tolerance": "绝对误差0.000005；表内系数印至小数点后五位，仅核对系数加法。",
+        "test": "tests/test_manifest.py::test_table_s1_carrier_slope"
+      }
+    ]
+  }
+}
