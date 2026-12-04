@@ -1,0 +1,213 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "d3cr-muscle-mass-tertiles",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "肌量",
+    "身体功能"
+  ],
+  "topic": [
+    "musculoskeletal_frailty",
+    "body_weight_metabolism"
+  ],
+  "blurb_zh": "用 D3Cr 检测肌量和体重，分别查看绝对肌量及相对肌量在研究中的三分位组。",
+  "intents": [
+    "frailty_mortality"
+  ],
+  "triage": {
+    "reason_zh": "正文表1与附表S1印出带等号归属的肌量三分位切点，可将个人D3Cr测量分档。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.1093/gerona/glag200",
+    "title": "Examining the relationship between D3Cr muscle mass, physical performance, and functional limitation in postmenopausal women.",
+    "title_zh": "绝经后女性的 D3Cr 肌量、身体表现与功能受限的关系",
+    "journal": "The Journals of Gerontology, Series A: Biological Sciences and Medical Sciences",
+    "year": 2026,
+    "authors": "Banack 等",
+    "article_url": "https://academic.oup.com/biomedgerontology/article/81/10/glag200/8763687",
+    "supplements": [
+      {
+        "label": "Supplementary Data（S1–S5、S1-A 至 S1-C）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13589783/bin/glag200_supplementary_data.docx"
+      }
+    ],
+    "summary_zh": "这项研究发现，高龄绝经后女性的 D3Cr 肌量与身体表现和功能受限存在横断面关联。个人报告只按研究界值计算绝对与相对肌量分组，不计算个人患病概率或改变肌量后的获益。",
+    "summary_status": "draft",
+    "card_notes": [
+      "全文由 PMC 和 Europe PMC 核对；补充文件由 Europe PMC supplementaryFiles 下载。",
+      "复现表头明确规定的边界值到组别映射；没有个人肌量与体重的完整印出算例，也未重拟合队列。",
+      "正文、摘要及附表部分统计和回归术语不一致，详见 references/claims.md；个人输出只使用无歧义的分档界值。",
+      "未发现公开分析代码链接；WHI 个体数据须申请及方案获批，不用于本离线分档。"
+    ]
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "population": {
+    "age_years": [
+      74.9,
+      101.5
+    ],
+    "note_zh": "美国 WHI 高龄绝经后女性；仅接受女性并明确确认绝经后，年龄超出原样本时提示外推限制。"
+  },
+  "inputs_status": "verified",
+  "validation": {
+    "status": "reproduced",
+    "examples": [
+      {
+        "locator": "Table 1, relative muscle mass tertile column headings",
+        "quote": "T2 (≥0.231-< 0.277, n = 794) T3 (≥0.277, n = 794)",
+        "values": [
+          0.231,
+          0.277,
+          2,
+          3
+        ],
+        "tolerance": "Exact category equality at the printed inclusive lower bounds. Validates explicit boundary-to-category mappings, not a full individual mass/weight worked example.",
+        "test": "tests/test_manifest.py::test_printed_boundary_classifications"
+      },
+      {
+        "locator": "Supplementary Table S1, absolute muscle mass tertile column headings",
+        "quote": "T2 (≥15.6-<18.8, n=794) T3 (≥18.8, n=794)",
+        "values": [
+          15.6,
+          18.8,
+          2,
+          3
+        ],
+        "tolerance": "Exact category equality at printed inclusive lower bounds; no coefficient reconstruction.",
+        "test": "tests/test_manifest.py::test_printed_boundary_classifications"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "key": "d3cr_muscle_mass_kg",
+      "label_zh": "D3Cr肌量",
+      "aliases": [
+        "D3Cr muscle mass",
+        "D3-creatine muscle mass",
+        "D₃Cr muscle mass",
+        "D3Cr肌肉量",
+        "D3肌酸稀释法肌量"
+      ],
+      "unit": "kg",
+      "accept": {
+        "g": 0.001,
+        "lb": 0.45359237
+      },
+      "range": [
+        1,
+        100
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "范围为软件录入检查，不是论文诊断界值；必须注明测量方法和单位。"
+    },
+    {
+      "key": "body_weight_kg",
+      "label_zh": "体重",
+      "aliases": [
+        "Weight",
+        "Body weight",
+        "Body mass",
+        "体质量"
+      ],
+      "unit": "kg",
+      "accept": {
+        "g": 0.001,
+        "lb": 0.45359237
+      },
+      "range": [
+        20,
+        300
+      ],
+      "unit_required": true,
+      "required": true,
+      "from": "measurements",
+      "note_zh": "范围为软件录入检查，不是论文诊断界值；必须注明测量方法和单位。"
+    },
+    {
+      "key": "age",
+      "label_zh": "年龄",
+      "aliases": [
+        "Age",
+        "年龄（岁）"
+      ],
+      "unit": "a",
+      "range": [
+        18,
+        120
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--age",
+      "note_zh": "年龄用于适用范围提示，不改变切点；范围为软件检查。"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "aliases": [
+        "Sex",
+        "性别"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--sex",
+      "note_zh": "仅 female 或女可分档。"
+    },
+    {
+      "key": "postmenopausal",
+      "label_zh": "绝经后状态",
+      "aliases": [
+        "Postmenopausal",
+        "绝经后"
+      ],
+      "required": true,
+      "from": "argument",
+      "flag": "--postmenopausal",
+      "note_zh": "仅 yes 或是可分档；不从年龄推断。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "absolute_tertile",
+      "label_zh": "绝对肌量研究三分位组",
+      "unit": "1"
+    },
+    {
+      "key": "relative_tertile",
+      "label_zh": "相对肌量研究三分位组",
+      "unit": "1"
+    },
+    {
+      "key": "relative_muscle_mass_ratio",
+      "label_zh": "D3Cr肌量除以体重",
+      "unit": "1"
+    },
+    {
+      "key": "relative_muscle_mass_percent",
+      "label_zh": "D3Cr肌量占体重百分比",
+      "unit": "%"
+    }
+  ]
+}
