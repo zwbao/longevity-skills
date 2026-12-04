@@ -1,0 +1,886 @@
+{
+  "schema": "longevity-skill/1",
+  "name": "cnsvs-cognitive-age",
+  "kind": "paper",
+  "tier": "A",
+  "species": [
+    "human"
+  ],
+  "evidence": "cross_sectional",
+  "domains": [
+    "认知与脑"
+  ],
+  "topic": [
+    "brain_cognition"
+  ],
+  "blurb_zh": "把认知测验的标准分换算为各领域认知等效年龄和年龄差。",
+  "intents": [
+    "cognition_dementia"
+  ],
+  "triage": {
+    "reason_zh": "人体研究公开十五个认知领域的每分对应年数及年龄限幅规则，可输入个人 CNS Vital Signs 标准分换算；预印本保持草稿。",
+    "reviewed": false
+  },
+  "paper": {
+    "doi": "10.64898/2026.09.24.26363984",
+    "title": "Partner-inflicted brain injury may cognitively age survivors by over a decade.",
+    "title_zh": "伴侣造成的脑损伤与认知年龄差",
+    "journal": "medRxiv : the preprint server for health sciences",
+    "year": 2026,
+    "authors": "McFarland 与 Valera",
+    "article_url": "https://www.medrxiv.org/content/10.64898/2026.09.24.26363984v1.full",
+    "supplements": [
+      {
+        "label": "方法及补表 S1–S12（PMC）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13622419/bin/NIHPP2026.09.24.26363984v1-supplement-1.pdf"
+      },
+      {
+        "label": "Europe PMC 官方附件下载",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13622419/supplementaryFiles?includeInlineImage=false"
+      }
+    ],
+    "card_notes": [
+      "预印本，未经同行评审。版本发布于 2026-09-27。",
+      "换算系数取自补表 S12；仅接收 CNS Vital Signs 年龄校正标准分，并核对同领域测验有效性。",
+      "作者未列出公开代码链接。补充目录点名 Data S1，但已取得 PDF 中没有个体数据，附件列表未发现单独数据文件；数据可向作者申请，声明计划上传 FITBIR。"
+    ],
+    "summary_zh": "这项研究在经历过伴侣身体暴力的女性中发现，累积伴侣相关脑损伤与较差的多领域认知表现相关。个人报告只把有效的认知测验标准分换算为各领域年龄等效值及与实足年龄的差，不估计损伤次数造成的个人损失或大脑实际衰老。",
+    "summary_status": "draft"
+  },
+  "entry": {
+    "script": "scripts/personal_report.py",
+    "measurements_flag": "--measurements",
+    "measurements_header": [
+      "marker",
+      "value",
+      "unit"
+    ],
+    "age_flag": "--age",
+    "sex_flag": "--sex",
+    "out_flag": "--out",
+    "result_json": true,
+    "targets_flag": "--targets",
+    "levers_json": true
+  },
+  "inputs_status": "verified",
+  "inputs": [
+    {
+      "key": "simple_attention_score",
+      "label_zh": "简单注意标准分",
+      "aliases": [
+        "Simple Attention",
+        "Simple Attention Standard Score",
+        "简单注意"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "simple_attention_valid",
+      "label_zh": "简单注意有效性",
+      "aliases": [
+        "Simple Attention Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "reaction_time_score",
+      "label_zh": "反应时间标准分",
+      "aliases": [
+        "Reaction Time",
+        "Reaction Time Standard Score",
+        "反应时间"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "reaction_time_valid",
+      "label_zh": "反应时间有效性",
+      "aliases": [
+        "Reaction Time Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "verbal_memory_score",
+      "label_zh": "言语记忆标准分",
+      "aliases": [
+        "Verbal Memory",
+        "Verbal Memory Standard Score",
+        "言语记忆"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "verbal_memory_valid",
+      "label_zh": "言语记忆有效性",
+      "aliases": [
+        "Verbal Memory Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "motor_speed_score",
+      "label_zh": "运动速度标准分",
+      "aliases": [
+        "Motor Speed",
+        "Motor Speed Standard Score",
+        "运动速度"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "motor_speed_valid",
+      "label_zh": "运动速度有效性",
+      "aliases": [
+        "Motor Speed Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "composite_memory_score",
+      "label_zh": "复合记忆标准分",
+      "aliases": [
+        "Composite Memory",
+        "Composite Memory Standard Score",
+        "复合记忆"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "composite_memory_valid",
+      "label_zh": "复合记忆有效性",
+      "aliases": [
+        "Composite Memory Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "cognitive_flexibility_score",
+      "label_zh": "认知灵活性标准分",
+      "aliases": [
+        "Cognitive Flexibility",
+        "Cognitive Flexibility Standard Score",
+        "认知灵活性"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "cognitive_flexibility_valid",
+      "label_zh": "认知灵活性有效性",
+      "aliases": [
+        "Cognitive Flexibility Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "executive_function_score",
+      "label_zh": "执行功能标准分",
+      "aliases": [
+        "Executive Function",
+        "Executive Function Standard Score",
+        "执行功能"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "executive_function_valid",
+      "label_zh": "执行功能有效性",
+      "aliases": [
+        "Executive Function Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "psychomotor_speed_score",
+      "label_zh": "精神运动速度标准分",
+      "aliases": [
+        "Psychomotor Speed",
+        "Psychomotor Speed Standard Score",
+        "精神运动速度"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "psychomotor_speed_valid",
+      "label_zh": "精神运动速度有效性",
+      "aliases": [
+        "Psychomotor Speed Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "visual_memory_score",
+      "label_zh": "视觉记忆标准分",
+      "aliases": [
+        "Visual Memory",
+        "Visual Memory Standard Score",
+        "视觉记忆"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "visual_memory_valid",
+      "label_zh": "视觉记忆有效性",
+      "aliases": [
+        "Visual Memory Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "reasoning_score",
+      "label_zh": "推理标准分",
+      "aliases": [
+        "Reasoning",
+        "Reasoning Standard Score",
+        "推理"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "reasoning_valid",
+      "label_zh": "推理有效性",
+      "aliases": [
+        "Reasoning Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "complex_attention_score",
+      "label_zh": "复杂注意标准分",
+      "aliases": [
+        "Complex Attention",
+        "Complex Attention Standard Score",
+        "复杂注意"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "complex_attention_valid",
+      "label_zh": "复杂注意有效性",
+      "aliases": [
+        "Complex Attention Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "processing_speed_score",
+      "label_zh": "处理速度标准分",
+      "aliases": [
+        "Processing Speed",
+        "Processing Speed Standard Score",
+        "处理速度"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "processing_speed_valid",
+      "label_zh": "处理速度有效性",
+      "aliases": [
+        "Processing Speed Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "social_acuity_score",
+      "label_zh": "社会敏锐度标准分",
+      "aliases": [
+        "Social Acuity",
+        "Social Acuity Standard Score",
+        "社会敏锐度"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "social_acuity_valid",
+      "label_zh": "社会敏锐度有效性",
+      "aliases": [
+        "Social Acuity Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "working_memory_score",
+      "label_zh": "工作记忆标准分",
+      "aliases": [
+        "Working Memory",
+        "Working Memory Standard Score",
+        "工作记忆"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "working_memory_valid",
+      "label_zh": "工作记忆有效性",
+      "aliases": [
+        "Working Memory Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "sustained_attention_score",
+      "label_zh": "持续注意标准分",
+      "aliases": [
+        "Sustained Attention",
+        "Sustained Attention Standard Score",
+        "持续注意"
+      ],
+      "unit": "score",
+      "accept": {},
+      "range": [
+        -100.0,
+        200.0
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "仅 CNS Vital Signs 年龄校正标准分；不是原始分、毫秒、百分位、MoCA 或 MMSE。每个已提供分数必须同时提供对应 valid=1。"
+    },
+    {
+      "key": "sustained_attention_valid",
+      "label_zh": "持续注意有效性",
+      "aliases": [
+        "Sustained Attention Validity Indicator"
+      ],
+      "unit": "1",
+      "range": [
+        0,
+        1
+      ],
+      "required": false,
+      "from": "measurements",
+      "note_zh": "按原始报告 Validity Indicator 填 1=有效、0=无效；不明确时不能猜填。无效分数停止换算。"
+    },
+    {
+      "key": "age",
+      "label_zh": "实足年龄",
+      "unit": "a",
+      "range": [
+        18.0,
+        90.0
+      ],
+      "required": true,
+      "from": "profile",
+      "flag": "--age"
+    },
+    {
+      "key": "sex",
+      "label_zh": "性别",
+      "required": true,
+      "from": "profile",
+      "flag": "--sex",
+      "note_zh": "仅女性：female 或女。论文未验证其他性别人群。"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "simple_attention_age_years",
+      "label_zh": "简单注意认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "simple_attention_gap_years",
+      "label_zh": "简单注意限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "simple_attention_unbounded_gap_years",
+      "label_zh": "简单注意限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "simple_attention_bound",
+      "label_zh": "简单注意限幅状态"
+    },
+    {
+      "key": "reaction_time_age_years",
+      "label_zh": "反应时间认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "reaction_time_gap_years",
+      "label_zh": "反应时间限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "reaction_time_unbounded_gap_years",
+      "label_zh": "反应时间限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "reaction_time_bound",
+      "label_zh": "反应时间限幅状态"
+    },
+    {
+      "key": "verbal_memory_age_years",
+      "label_zh": "言语记忆认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "verbal_memory_gap_years",
+      "label_zh": "言语记忆限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "verbal_memory_unbounded_gap_years",
+      "label_zh": "言语记忆限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "verbal_memory_bound",
+      "label_zh": "言语记忆限幅状态"
+    },
+    {
+      "key": "motor_speed_age_years",
+      "label_zh": "运动速度认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "motor_speed_gap_years",
+      "label_zh": "运动速度限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "motor_speed_unbounded_gap_years",
+      "label_zh": "运动速度限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "motor_speed_bound",
+      "label_zh": "运动速度限幅状态"
+    },
+    {
+      "key": "composite_memory_age_years",
+      "label_zh": "复合记忆认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "composite_memory_gap_years",
+      "label_zh": "复合记忆限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "composite_memory_unbounded_gap_years",
+      "label_zh": "复合记忆限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "composite_memory_bound",
+      "label_zh": "复合记忆限幅状态"
+    },
+    {
+      "key": "cognitive_flexibility_age_years",
+      "label_zh": "认知灵活性认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "cognitive_flexibility_gap_years",
+      "label_zh": "认知灵活性限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "cognitive_flexibility_unbounded_gap_years",
+      "label_zh": "认知灵活性限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "cognitive_flexibility_bound",
+      "label_zh": "认知灵活性限幅状态"
+    },
+    {
+      "key": "executive_function_age_years",
+      "label_zh": "执行功能认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "executive_function_gap_years",
+      "label_zh": "执行功能限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "executive_function_unbounded_gap_years",
+      "label_zh": "执行功能限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "executive_function_bound",
+      "label_zh": "执行功能限幅状态"
+    },
+    {
+      "key": "psychomotor_speed_age_years",
+      "label_zh": "精神运动速度认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "psychomotor_speed_gap_years",
+      "label_zh": "精神运动速度限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "psychomotor_speed_unbounded_gap_years",
+      "label_zh": "精神运动速度限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "psychomotor_speed_bound",
+      "label_zh": "精神运动速度限幅状态"
+    },
+    {
+      "key": "visual_memory_age_years",
+      "label_zh": "视觉记忆认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "visual_memory_gap_years",
+      "label_zh": "视觉记忆限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "visual_memory_unbounded_gap_years",
+      "label_zh": "视觉记忆限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "visual_memory_bound",
+      "label_zh": "视觉记忆限幅状态"
+    },
+    {
+      "key": "reasoning_age_years",
+      "label_zh": "推理认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "reasoning_gap_years",
+      "label_zh": "推理限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "reasoning_unbounded_gap_years",
+      "label_zh": "推理限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "reasoning_bound",
+      "label_zh": "推理限幅状态"
+    },
+    {
+      "key": "complex_attention_age_years",
+      "label_zh": "复杂注意认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "complex_attention_gap_years",
+      "label_zh": "复杂注意限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "complex_attention_unbounded_gap_years",
+      "label_zh": "复杂注意限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "complex_attention_bound",
+      "label_zh": "复杂注意限幅状态"
+    },
+    {
+      "key": "processing_speed_age_years",
+      "label_zh": "处理速度认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "processing_speed_gap_years",
+      "label_zh": "处理速度限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "processing_speed_unbounded_gap_years",
+      "label_zh": "处理速度限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "processing_speed_bound",
+      "label_zh": "处理速度限幅状态"
+    },
+    {
+      "key": "social_acuity_age_years",
+      "label_zh": "社会敏锐度认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "social_acuity_gap_years",
+      "label_zh": "社会敏锐度限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "social_acuity_unbounded_gap_years",
+      "label_zh": "社会敏锐度限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "social_acuity_bound",
+      "label_zh": "社会敏锐度限幅状态"
+    },
+    {
+      "key": "working_memory_age_years",
+      "label_zh": "工作记忆认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "working_memory_gap_years",
+      "label_zh": "工作记忆限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "working_memory_unbounded_gap_years",
+      "label_zh": "工作记忆限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "working_memory_bound",
+      "label_zh": "工作记忆限幅状态"
+    },
+    {
+      "key": "sustained_attention_age_years",
+      "label_zh": "持续注意认知等效年龄",
+      "unit": "a"
+    },
+    {
+      "key": "sustained_attention_gap_years",
+      "label_zh": "持续注意限幅后年龄差",
+      "unit": "a"
+    },
+    {
+      "key": "sustained_attention_unbounded_gap_years",
+      "label_zh": "持续注意限幅前年龄差（审计用）",
+      "unit": "a"
+    },
+    {
+      "key": "sustained_attention_bound",
+      "label_zh": "持续注意限幅状态"
+    }
+  ],
+  "validation": {
+    "status": "draft",
+    "gap_zh": "预印本，未经同行评审。已用补表 S3、S12 和方法第 34 页复现精神运动速度两组均分对应的限幅前年龄差；尚未复现逐人限幅后的人群均值或验证个人预测效度。已查 medRxiv 全文和附件页、PMC 全文、Europe PMC 全部补充附件及 FITBIR 首页，未取得点名的 Data S1 个体数据，不能从组均分替代逐人限幅。",
+    "examples": [
+      {
+        "locator": "Table S3 (p. 43), Table S12 (p. 48), Methods: Derivation of cognitive age (p. 34, lines 895–897)",
+        "quote": "Psychomotor speed 63/32 95.8 86.2 0.55 0.12, 0.99 0.015\nPsychomotor speed 1.77 32 20.8 (11.6 to 29.9) <0.0001 11.3 (1.2 to 21.5) 0.033\nBefore bounding, mean gaps across the four bands were 7.4, 7.8, 18.7 and 24.4 years, and after bounding they are 9.5, 8.7, 17.3 and 20.8 years.",
+        "values": [
+          7.4,
+          24.4
+        ],
+        "tolerance": "绝对误差 ≤0.21 年；均分印到一位小数、系数两位、输出一位，最大舍入传播约0.208年；未重新拟合系数。",
+        "test": "tests/test_manifest.py::test_printed_unbounded_psychomotor_gaps"
+      }
+    ]
+  }
+}
